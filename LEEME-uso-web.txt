@@ -1,0 +1,50 @@
+PACK DE LOGO — ANANDA YOGA
+
+ARCHIVOS RECOMENDADOS
+
+• ananda-yoga-logo-completo-web-2048.webp
+  Opción recomendada para la cabecera de la web: transparente y optimizada.
+
+• ananda-yoga-logo-completo-transparente-4096.png
+  Archivo maestro rasterizado, sin fondo y en alta resolución.
+
+• ananda-yoga-logo-completo-fondo-blanco-4096.png
+  Versión de máxima fidelidad respecto al JPG original.
+
+• ananda-yoga-mandala-transparente-2048.png
+  Mandala separado para el hero, animaciones y composiciones.
+
+• ananda-yoga-mandala-web-1024.webp
+  Mandala transparente y optimizado para la web.
+
+• favicon.ico, ananda-yoga-favicon-*.png y apple-touch-icon-180.png
+  Iconos cuadrados preparados para navegador, PWA y móvil.
+
+EJEMPLO HTML
+
+<picture>
+  <source
+    srcset="ananda-yoga-logo-completo-web-2048.webp"
+    type="image/webp"
+  >
+  <img
+    src="ananda-yoga-logo-completo-transparente-4096.png"
+    alt="Ananda Yoga Roses"
+    width="660"
+    height="316"
+  >
+</picture>
+
+PARA EL FAVICON
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/ananda-yoga-favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
+
+IMPORTANTE
+
+El archivo recibido es un JPG de 680 × 351 píxeles. Estas versiones se han
+recortado, limpiado, separado y ampliado fielmente, pero no son un vector real.
+Utiliza el PNG/WebP transparente sobre blanco o fondos azul hielo muy claros.
+Para un SVG perfecto o impresión de gran formato hace falta el original
+vectorial o una vectorización manual completa.

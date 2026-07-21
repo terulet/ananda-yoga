@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ananda-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["servidor-preview.js"],
+      "port": 4173
+    }
+  ]
+}

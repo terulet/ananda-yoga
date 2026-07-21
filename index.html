@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="es" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ananda Yoga Roses — Yoga, masajes y terapias en Roses</title>
+<meta name="description" content="Ananda Yoga Roses · Carrer Pescadors 13, Roses. Hatha, Vinyasa, Yin, terapéutico, meditación, Yoga Nidra, sonoterapia y masajes con cita previa.">
+<!--
+  PROTOTIPO v1 · Dirección creativa «Mandala Viva — El portal de la respiración»
+  ─────────────────────────────────────────────────────────────────────────────
+  PENDIENTE DE VALIDAR CON LA PROPIETARIA:
+  · Mandala: aquí se usa un mandala GENERATIVO de sustitución. El definitivo debe
+    vectorizarse manualmente desde el logo original (SVG/PDF/AI o trazado manual).
+  · Horario, plazas, precios y profesorado: DATOS DE EJEMPLO (array SESIONES).
+  · Servicios por confirmar: Reiki, Sanación LNT, cristaloterapia, 1ª clase gratuita.
+  · Teléfono/WhatsApp reales, textos legales y testimonios (nunca inventados).
+  · Fotografías: los bloques «foto pendiente» describen el plano a rodar.
+-->
+<link rel="icon" href="ananda-assets/favicon.ico" sizes="any">
+<link rel="icon" href="ananda-assets/ananda-yoga-favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="ananda-assets/apple-touch-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.replace('nojs','js');</script>
+<style>
+/* ══════════ BASE ══════════ */
+:root{
+  --azul:#0259AE; --azul-medio:#0974C0; --agua:#0198CE; --turquesa:#10AED2;
+  --cian:#34C5E4; --hielo:#C0EFF7; --tinta:#063B64; --blanco:#FFFFFF;
+  --nube:#F5FAFD; --nube-2:#EDF7FB;
+  --texto:var(--tinta); --texto-suave:rgba(6,59,100,.72); --texto-tenue:rgba(6,59,100,.5);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Karla','Segoe UI',system-ui,-apple-system,sans-serif;
+  --radio-petalo:26px 26px 26px 6px;
+  --sombra:0 18px 50px -18px rgba(2,89,174,.18);
+  --sombra-suave:0 10px 30px -12px rgba(2,89,174,.14);
+  --lenta:1.1s cubic-bezier(.22,.61,.21,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:var(--sans);color:var(--texto);background:var(--blanco);
+  font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:var(--azul-medio);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+::selection{background:var(--hielo);color:var(--tinta)}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:.005em}
+.centrado{text-align:center}
+.contenedor{max-width:1180px;margin-inline:auto;padding-inline:clamp(20px,5vw,56px)}
+section{position:relative;padding-block:clamp(72px,9vw,120px)}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--agua);margin-bottom:18px}
+.titulo{font-size:clamp(2rem,4.4vw,3.1rem);color:var(--tinta);margin-bottom:14px}
+.titulo em{font-style:italic;color:var(--azul-medio)}
+.entradilla{max-width:620px;color:var(--texto-suave);font-size:1.05rem}
+.centrado .entradilla{margin-inline:auto}
+
+/* ══════════ BOTONES ══════════ */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;
+  padding:14px 28px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.02em;
+  transition:background .35s,color .35s,border-color .35s,transform .35s,box-shadow .35s}
+.btn:active{transform:scale(.97)}
+.btn-primario{background:var(--azul);color:#fff;box-shadow:0 10px 26px -10px rgba(2,89,174,.45)}
+.btn-primario:hover{background:var(--tinta);box-shadow:0 14px 30px -10px rgba(6,59,100,.5)}
+.btn-secundario{border:1.5px solid rgba(2,89,174,.32);color:var(--azul)}
+.btn-secundario:hover{border-color:var(--azul);background:rgba(192,239,247,.35)}
+.btn-claro{background:#fff;color:var(--azul)}
+.btn-claro:hover{background:var(--hielo)}
+.onda-btn{position:absolute;border-radius:50%;pointer-events:none;background:rgba(52,197,228,.35);
+  transform:scale(0);animation:ondaBtn .8s ease-out forwards}
+@keyframes ondaBtn{to{transform:scale(3.2);opacity:0}}
+
+/* ══════════ NAV ══════════ */
+#nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:20px;
+  padding:14px clamp(18px,4vw,44px);transition:background .5s,box-shadow .5s,padding .5s}
+#nav.compacta{background:rgba(255,255,255,.96);
+  box-shadow:0 1px 0 rgba(2,89,174,.08),0 12px 30px -18px rgba(2,89,174,.18);padding-block:9px}
+.marca{display:flex;align-items:center;gap:12px;color:var(--tinta)}
+.marca-svg{width:40px;height:40px;flex:none;opacity:0;transform:scale(.5) rotate(-30deg);
+  transition:opacity .8s,transform .8s cubic-bezier(.22,.61,.21,1)}
+#nav.compacta .marca-svg,.nojs .marca-svg{opacity:1;transform:none}
+.marca-nombre{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:.14em}
+.marca-sub{display:block;font-family:var(--sans);font-size:9.5px;font-weight:700;
+  letter-spacing:.3em;color:var(--agua);margin-top:1px;white-space:nowrap}
+.chip-proto{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--nube-2);color:var(--texto-tenue);border:1px solid rgba(2,89,174,.14);
+  padding:3px 9px;border-radius:999px}
+.nav-enlaces{display:flex;align-items:center;gap:clamp(12px,1.5vw,26px);margin-left:auto}
+.nav-enlaces a{color:var(--texto-suave);font-weight:600;font-size:14.5px;position:relative;white-space:nowrap}
+.nav-enlaces a:hover{color:var(--azul)}
+.nav-enlaces a::after{content:"";position:absolute;left:50%;bottom:-6px;width:4px;height:4px;
+  border-radius:50%;background:var(--turquesa);opacity:0;transform:translateX(-50%) scale(0);transition:.3s}
+.nav-enlaces a:hover::after{opacity:1;transform:translateX(-50%) scale(1)}
+.idiomas{display:flex;gap:8px;font-size:12px;font-weight:700;color:var(--texto-tenue);margin-left:6px}
+.idiomas span{opacity:.45;cursor:help}
+.idiomas b{color:var(--azul)}
+.btn-nav{padding:10px 22px;font-size:14px}
+#btnMenu{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.7);box-shadow:var(--sombra-suave);
+  flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#btnMenu i{width:5px;height:5px;border-radius:50%;background:var(--azul);transition:.3s}
+#btnMenu:hover i:nth-child(2){transform:scale(1.5)}
+#menuMovil{position:fixed;inset:0;z-index:55;background:rgba(245,250,253,.99);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  opacity:0;pointer-events:none;transition:opacity .5s}
+#menuMovil.abierto{opacity:1;pointer-events:auto}
+#menuMovil .fondo-mandala{position:absolute;inset:0;display:grid;place-items:center;opacity:.1;pointer-events:none}
+#menuMovil .fondo-mandala svg{width:130vw;max-width:none}
+#menuMovil a{font-family:var(--serif);font-size:clamp(1.7rem,7vw,2.4rem);color:var(--tinta);
+  padding:6px 18px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+#menuMovil.abierto a{opacity:1;transform:none}
+#menuMovil .btn{margin-top:18px}
+
+/* ══════════ HERO ══════════ */
+#hero{min-height:100svh;display:flex;align-items:center;padding-block:110px 40px;overflow:hidden;
+  background:radial-gradient(1200px 700px at 78% 30%,rgba(192,239,247,.4),transparent 60%),#fff}
+.hero-inner{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  align-items:center;gap:clamp(24px,4vw,60px);width:100%;max-width:1240px;
+  margin-inline:auto;padding-inline:clamp(20px,5vw,56px)}
+.hero-copy{max-width:520px}
+.hero-copy .kicker{margin-bottom:12px}
+.hero-copy .kicker small{display:block;letter-spacing:.34em;color:var(--texto-tenue);margin-top:6px;font-size:10.5px}
+#hero h1{font-size:clamp(2.7rem,5.4vw,4.4rem);margin-bottom:20px}
+#hero h1 em{font-style:italic;color:var(--azul-medio)}
+.hero-sub{color:var(--texto-suave);font-size:1.08rem;max-width:420px;margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px}
+.capsula{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.8);
+  border:1px solid rgba(2,89,174,.12);border-radius:999px;padding:9px 18px 9px 12px;
+  box-shadow:var(--sombra-suave);font-size:13.5px;color:var(--texto-suave)}
+.capsula .punto{width:9px;height:9px;border-radius:50%;background:var(--turquesa);
+  box-shadow:0 0 0 4px rgba(16,174,210,.18);animation:late 2.6s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 0 7px rgba(16,174,210,.05)}}
+.capsula b{color:var(--tinta)}
+.capsula small{display:block;font-size:10.5px;color:var(--texto-tenue);letter-spacing:.06em}
+/* elementos de la intro escalonada */
+.js .h-paso{opacity:0;transform:translateY(22px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.22,.61,.21,1)}
+.js .hero-listo .h-paso{opacity:1;transform:none}
+.hero-listo .h-paso:nth-child(2){transition-delay:.12s}
+.hero-listo .h-paso:nth-child(3){transition-delay:.24s}
+.hero-listo .h-paso:nth-child(4){transition-delay:.36s}
+.hero-listo .h-paso:nth-child(5){transition-delay:.5s}
+
+/* mandala */
+.hero-mandala{position:relative;aspect-ratio:1;width:min(600px,100%,72svh);margin-inline:auto}
+.halo{position:absolute;inset:-12%;border-radius:50%;
+  background:radial-gradient(circle,rgba(192,239,247,.55),rgba(192,239,247,0) 65%);z-index:0}
+.respiro{position:relative;z-index:1;width:100%;height:100%}
+.js .respiro{animation:respirar 9s ease-in-out infinite}
+@keyframes respirar{50%{transform:scale(1.016)}}
+.mandala-svg{width:100%;height:100%;
+  filter:hue-rotate(var(--tinte,0deg)) saturate(var(--sat,1));transition:filter 1.2s}
+.anillo{transform-box:view-box;transform-origin:50% 50%}
+.js .anillo{opacity:0;transform:scale(.25) rotate(-14deg);
+  transition:transform 2.3s cubic-bezier(.19,.62,.2,1) var(--d,0s),opacity 1.9s ease var(--d,0s)}
+.js .hero-listo .anillo,.js .florecido .anillo{opacity:1;transform:none}
+.hero-q{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+  pointer-events:none;z-index:3}
+.hero-q p{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2.4vw,1.7rem);
+  color:var(--tinta);background:rgba(255,255,255,.72);
+  padding:10px 22px;border-radius:999px;transition:opacity .6s,transform .6s}
+.hero-q.oculta p{opacity:0;transform:scale(.85)}
+/* opciones pétalo */
+.opciones{position:absolute;inset:0;z-index:4;pointer-events:none}
+.opcion{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(2,89,174,.16);border-radius:22px 22px 22px 5px;
+  padding:10px 18px;font-weight:600;font-size:14px;color:var(--azul);
+  box-shadow:var(--sombra-suave);white-space:nowrap;
+  transition:background .35s,color .35s,box-shadow .35s,opacity .9s,scale .35s}
+.opcion:hover{background:var(--azul);color:#fff;scale:1.06}
+.opcion.activa{background:var(--tinta);color:#fff}
+.js .opcion{opacity:0}
+.js .hero-listo .opcion{opacity:1;transition-delay:var(--d,0s)}
+.opcion.destello{animation:destello 1.1s ease}
+@keyframes destello{30%{scale:1.12;box-shadow:0 0 0 10px rgba(52,197,228,.25)}}
+/* recomendación */
+.recomienda{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:5;width:min(340px,86%);
+  background:rgba(255,255,255,.97);border-radius:28px 28px 28px 8px;
+  box-shadow:var(--sombra);padding:26px 26px 22px;text-align:center;
+  opacity:0;scale:.9;pointer-events:none;transition:opacity .7s,scale .7s}
+.recomienda.visible{opacity:1;scale:1;pointer-events:auto}
+.recomienda .eti{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--agua)}
+.recomienda h3{font-size:1.65rem;margin:8px 0 2px}
+.recomienda h3 b{font-weight:600;color:var(--azul)}
+.recomienda .alt{font-size:13.5px;color:var(--texto-suave);margin-bottom:16px}
+.recomienda .btn{padding:11px 22px;font-size:13.5px}
+.recomienda .otra{display:block;margin-top:12px;font-size:12.5px;color:var(--texto-tenue);text-decoration:underline dotted}
+/* velo de entrada */
+.velo{position:absolute;inset:0;z-index:40;background:#fff;display:grid;place-items:center;
+  transition:opacity 1.6s ease}
+.nojs .velo{display:none}
+.velo.fuera{opacity:0;pointer-events:none}
+.gota{width:14px;height:14px;border-radius:50%;background:var(--agua);
+  box-shadow:0 0 0 0 rgba(1,152,206,.25);transition:transform 1.7s cubic-bezier(.5,0,.2,1),opacity 1.4s}
+.velo-late .gota{animation:gotaLate 1.5s ease-in-out infinite}
+@keyframes gotaLate{50%{box-shadow:0 0 0 18px rgba(1,152,206,.06)}}
+.velo-abre .gota{transform:scale(75);opacity:0;animation:none}
+.respira{position:absolute;margin-top:120px;font-family:var(--serif);font-style:italic;
+  font-size:clamp(1.5rem,3vw,2rem);color:var(--tinta);opacity:0;transform:translateY(8px);
+  transition:opacity 1.1s ease .5s,transform 1.1s ease .5s}
+.velo-late .respira{opacity:1;transform:none}
+.velo-abre .respira{opacity:0;transition-delay:0s}
+/* brillo que sigue al cursor */
+.glare{position:absolute;width:540px;height:540px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(52,197,228,.16),transparent 62%);
+  translate:-50% -50%;left:70%;top:40%}
+.hero-abajo{position:absolute;left:50%;bottom:18px;translate:-50%;z-index:6;
+  font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--texto-tenue);
+  display:flex;flex-direction:column;align-items:center;gap:8px}
+.hero-abajo::after{content:"";width:1px;height:34px;
+  background:linear-gradient(var(--turquesa),transparent);animation:cae 2.2s ease-in-out infinite}
+@keyframes cae{50%{transform:translateY(6px);opacity:.4}}
+
+/* ══════════ SEPARADORES DE OLA ══════════ */
+.ola{display:block;width:100%;height:70px;margin-bottom:-1px}
+.ola path{transition:.3s}
+
+/* ══════════ SECCIÓN PRÁCTICAS ══════════ */
+#practicas{background:var(--nube)}
+.grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;margin-top:44px}
+.grupo{background:#fff;border-radius:var(--radio-petalo);padding:28px 26px 22px;
+  box-shadow:var(--sombra-suave);border:1px solid rgba(2,89,174,.07);
+  display:flex;flex-direction:column;gap:6px;transition:transform .5s,box-shadow .5s}
+.grupo:hover{transform:translateY(-5px);box-shadow:var(--sombra)}
+.grupo .verbo{font-family:var(--serif);font-size:1.7rem;color:var(--tinta);display:flex;align-items:center;gap:12px}
+.grupo .verbo i{width:12px;height:12px;border-radius:50% 50% 50% 0;rotate:-45deg;flex:none;
+  background:linear-gradient(135deg,var(--azul-medio),var(--cian))}
+.grupo .frase{font-size:13.5px;color:var(--texto-tenue);font-style:italic;margin-bottom:8px}
+.grupo ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.grupo li button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:9px 12px;border-radius:12px;font-weight:600;font-size:14.5px;color:var(--azul);
+  transition:background .3s}
+.grupo li button:hover{background:var(--nube-2)}
+.grupo li button small{font-weight:400;color:var(--texto-tenue);font-size:12px}
+.grupo li button::after{content:"→";color:var(--turquesa);transition:translate .3s}
+.grupo li button:hover::after{translate:4px}
+.grupo .ver-clases{margin-top:auto;padding-top:14px;font-size:13px;font-weight:700;
+  letter-spacing:.06em;color:var(--agua);text-align:left}
+.grupo .ver-clases:hover{color:var(--azul)}
+
+/* ══════════ HORARIO ══════════ */
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 26px;align-items:center}
+.chip{padding:8px 18px;border-radius:999px;border:1.5px solid rgba(2,89,174,.2);
+  font-weight:600;font-size:13.5px;color:var(--texto-suave);transition:.3s}
+.chip:hover{border-color:var(--agua);color:var(--azul)}
+.chip.activa{background:var(--azul);border-color:var(--azul);color:#fff}
+.chip-momento{background:var(--turquesa);border-color:var(--turquesa);color:#fff;display:none}
+.chip-momento.activa{display:inline-flex;align-items:center;gap:8px}
+.tabs-dia{display:none;gap:8px;margin:26px 0 18px}
+.tabs-dia .chip{flex:1;text-align:center;justify-content:center;display:inline-flex}
+.horario-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.dia-col{display:flex;flex-direction:column;gap:10px}
+.dia-col h4{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--texto-tenue);text-align:center;padding-bottom:8px;
+  border-bottom:1px solid rgba(2,89,174,.1);margin-bottom:4px}
+.dia-col h4 b{display:block;font-size:14px;color:var(--tinta);letter-spacing:.04em}
+.sesion{background:#fff;border:1px solid rgba(2,89,174,.1);border-radius:16px 16px 16px 4px;
+  padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:3px;width:100%;
+  box-shadow:0 6px 18px -10px rgba(2,89,174,.12);transition:transform .35s,box-shadow .35s,border-color .35s,opacity .5s}
+.sesion:hover{transform:translateY(-3px);border-color:rgba(1,152,206,.45);box-shadow:var(--sombra-suave)}
+.sesion .hora{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--agua)}
+.sesion .nombre{font-weight:700;font-size:14.5px;color:var(--tinta);line-height:1.25}
+.sesion .meta{font-size:11.5px;color:var(--texto-tenue)}
+.sesion .plazas{font-size:11.5px;font-weight:700;color:var(--turquesa)}
+.sesion .plazas.pocas{color:#C77B2B}
+.sesion .plazas.llena{color:var(--texto-tenue)}
+.sesion.apagada{opacity:.22;pointer-events:none;filter:saturate(.2)}
+.sesion-vacia{font-size:12px;color:var(--texto-tenue);text-align:center;padding:14px 6px;font-style:italic}
+.horario-lista{display:none;flex-direction:column;gap:10px}
+.horario-lista .sesion{flex-direction:row;align-items:center;gap:14px;border-radius:18px 18px 18px 5px}
+.horario-lista .sesion .hora{min-width:52px;font-size:14px}
+.horario-lista .sesion .centro{flex:1;display:flex;flex-direction:column}
+.nota-horario{margin-top:26px;font-size:13px;color:var(--texto-tenue);display:flex;flex-wrap:wrap;gap:6px 22px}
+.nota-horario b{color:var(--texto-suave)}
+
+/* ══════════ TERAPIAS ══════════ */
+#terapias{background:linear-gradient(180deg,var(--nube-2),var(--nube) 70%)}
+.terapias-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:40px}
+.terapia{background:#fff;border-radius:var(--radio-petalo);padding:24px;box-shadow:var(--sombra-suave);
+  display:flex;flex-direction:column;gap:8px;border:1px solid rgba(2,89,174,.07);
+  transition:transform .5s,box-shadow .5s}
+.terapia:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
+.terapia h3{font-size:1.35rem}
+.terapia .datos{display:flex;gap:14px;font-size:12.5px;font-weight:700;color:var(--agua);letter-spacing:.04em}
+.terapia p{font-size:14px;color:var(--texto-suave);flex:1}
+.terapia .cta{font-size:13px;font-weight:700;color:var(--azul);text-align:left;padding-top:6px}
+.terapia .cta:hover{color:var(--tinta)}
+.eti-confirmar{align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:#B06A18;background:#FBF1E2;border-radius:999px;padding:3px 10px}
+
+/* ══════════ FOTOS PENDIENTES ══════════ */
+.foto{position:relative;border-radius:28px 28px 28px 8px;overflow:hidden;min-height:220px;
+  background:
+   radial-gradient(120% 90% at 20% 15%,rgba(192,239,247,.9),transparent 55%),
+   radial-gradient(110% 100% at 85% 80%,rgba(52,197,228,.5),transparent 55%),
+   linear-gradient(150deg,#E8F6FB,#BFE6F3 55%,#8FD2EA)}
+.foto::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+.foto figcaption{position:absolute;left:16px;bottom:14px;right:16px;z-index:2;
+  font-size:12px;font-weight:600;letter-spacing:.04em;color:rgba(6,59,100,.75);
+  background:rgba(255,255,255,.85);border-radius:12px;padding:8px 12px;
+  display:flex;gap:8px;align-items:center}
+.foto figcaption::before{content:"✦";color:var(--agua)}
+
+/* ══════════ ESPACIO ══════════ */
+.espacio-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.espacio-grid .foto{min-height:420px}
+.cita-grande{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.6vw,1.9rem);
+  color:var(--azul-medio);margin:22px 0;line-height:1.4}
+.firma{display:flex;align-items:center;gap:14px;margin-top:26px}
+.firma .foto{min-height:0;width:58px;height:58px;border-radius:50%;flex:none}
+.firma b{display:block;font-size:15px}
+.firma small{color:var(--texto-tenue);font-size:12.5px}
+
+/* ══════════ ANANDA ONLINE ══════════ */
+#online{background:linear-gradient(160deg,var(--tinta),var(--azul) 90%);color:#fff}
+#online .kicker{color:var(--cian)}
+#online .titulo{color:#fff}
+#online .entradilla{color:rgba(255,255,255,.75)}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;margin:44px 0 36px}
+.video{display:flex;flex-direction:column;gap:10px;position:relative}
+.video .miniatura{position:relative;aspect-ratio:3/4;clip-path:url(#clipPetalo);
+  background:linear-gradient(160deg,var(--azul-medio),var(--turquesa) 65%,var(--cian));
+  display:grid;place-items:center;transition:transform .6s}
+.video:hover .miniatura{transform:translateY(-6px) scale(1.02)}
+.video .miniatura::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;
+  background:radial-gradient(90% 70% at 30% 20%,#fff,transparent 60%)}
+.video .play{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.9);
+  display:grid;place-items:center;color:var(--azul);font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.video .eti-socios{position:absolute;top:14px;left:50%;translate:-50%;z-index:2;font-size:9.5px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;background:rgba(6,59,100,.72);
+  color:#fff;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.video h4{font-family:var(--serif);font-weight:500;font-size:1.15rem;text-align:center}
+.video .video-meta{display:flex;justify-content:center;gap:12px;font-size:11.5px;font-weight:700;
+  letter-spacing:.06em;color:rgba(255,255,255,.65)}
+.aviso-form{display:flex;gap:10px;max-width:460px;margin-inline:auto}
+.aviso-form input{flex:1;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);
+  border-radius:999px;padding:13px 20px;color:#fff;font-family:inherit;font-size:14.5px;outline:none;
+  transition:border-color .3s}
+.aviso-form input::placeholder{color:rgba(255,255,255,.5)}
+.aviso-form input:focus{border-color:var(--cian)}
+.aviso-ok{display:none;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--cian)}
+
+/* ══════════ TESTIMONIO ══════════ */
+#testimonio{background:var(--nube-2)}
+.testimonio-caja{max-width:760px;margin-inline:auto;text-align:center;position:relative;padding:20px}
+.testimonio-caja .comillas{font-family:var(--serif);font-size:5rem;line-height:.4;color:var(--hielo)}
+.testimonio-caja blockquote{font-family:var(--serif);font-style:italic;
+  font-size:clamp(1.4rem,3vw,2rem);color:var(--texto-suave);line-height:1.45;margin:18px 0}
+.testimonio-caja .quien{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--agua)}
+.nota-testimonio{margin-top:18px;font-size:12.5px;color:var(--texto-tenue)}
+
+/* ══════════ REGALA CALMA ══════════ */
+.regalo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:center}
+.vale{position:relative;max-width:420px;margin-inline:auto;perspective:1200px;width:100%}
+.vale-carta{background:linear-gradient(150deg,var(--azul),var(--azul-medio) 55%,var(--turquesa));
+  border-radius:26px;color:#fff;padding:30px;box-shadow:var(--sombra);position:relative;overflow:hidden;
+  transition:transform .6s}
+.vale:hover .vale-carta{transform:rotate(-1.2deg) translateY(-4px)}
+.vale-carta::before{content:"";position:absolute;inset:-40% -20% auto auto;width:340px;height:340px;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%)}
+.vale-carta .eti{font-size:10.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--hielo)}
+.vale-carta h3{font-size:2rem;margin:10px 0 4px}
+.vale-carta p{font-size:13.5px;color:rgba(255,255,255,.8)}
+.vale-petalo{position:absolute;right:22px;top:22px;width:54px;height:54px;
+  border-radius:50% 50% 50% 0;rotate:-45deg;background:rgba(255,255,255,.2);
+  backdrop-filter:blur(3px);transition:rotate .8s cubic-bezier(.22,.61,.21,1)}
+.vale:hover .vale-petalo{rotate:315deg}
+.vale-opciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.vale-opciones .chip{border-color:rgba(255,255,255,.35);color:#fff;font-size:12.5px;padding:7px 14px}
+.vale-opciones .chip.activa{background:#fff;border-color:#fff;color:var(--azul)}
+
+/* ══════════ CONTACTO ══════════ */
+#contacto{background:var(--nube)}
+.contacto-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,60px)}
+.dato{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(2,89,174,.09)}
+.dato:last-child{border-bottom:0}
+.dato .ic{width:42px;height:42px;flex:none;border-radius:50% 50% 50% 0;rotate:-45deg;
+  background:linear-gradient(135deg,var(--hielo),rgba(52,197,228,.5));display:grid;place-items:center}
+.dato .ic span{rotate:45deg;font-size:17px}
+.dato b{display:block;font-size:15px;margin-bottom:2px}
+.dato p,.dato a{font-size:14px;color:var(--texto-suave)}
+.dato a{text-decoration:underline dotted;color:var(--azul-medio)}
+.mapa{position:relative;border-radius:28px 28px 28px 8px;overflow:hidden;min-height:380px;
+  background:
+   radial-gradient(80% 60% at 70% 30%,rgba(192,239,247,.8),transparent 60%),
+   linear-gradient(140deg,#EAF7FC,#CDEDF7)}
+.mapa .pin{position:absolute;left:56%;top:44%;translate:-50% -100%;text-align:center}
+.mapa .pin i{display:block;width:22px;height:22px;margin-inline:auto;border-radius:50% 50% 50% 0;
+  rotate:-45deg;background:var(--azul);box-shadow:0 6px 16px rgba(2,89,174,.4);animation:late 2.4s infinite}
+.mapa .pin b{display:inline-block;margin-top:10px;background:#fff;border-radius:999px;
+  padding:7px 16px;font-size:12.5px;box-shadow:var(--sombra-suave)}
+.mapa .calles{position:absolute;inset:0;opacity:.5}
+
+/* ══════════ FOOTER ══════════ */
+footer{position:relative;background:linear-gradient(170deg,var(--tinta),#04294a);color:#fff;
+  overflow:hidden;padding:90px 0 40px;text-align:center}
+footer .mandala-footer{position:absolute;left:50%;top:-160px;translate:-50%;width:520px;opacity:.14;
+  filter:brightness(2.6) saturate(.55);pointer-events:none}
+footer .despedida{font-family:var(--serif);font-style:italic;font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:26px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-bottom:26px}
+footer nav a{color:rgba(255,255,255,.7);font-size:13.5px;font-weight:600}
+footer nav a:hover{color:#fff}
+footer .legal{font-size:12px;color:rgba(255,255,255,.45);display:flex;flex-wrap:wrap;
+  justify-content:center;gap:6px 18px;margin-bottom:14px}
+footer .credito{font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.06em}
+
+/* ══════════ FICHA LATERAL ══════════ */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(6,59,100,.4);
+  opacity:0;pointer-events:none;transition:opacity .5s}
+.scrim.visible{opacity:1;pointer-events:auto}
+#ficha{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(440px,94vw);
+  background:#fff;box-shadow:-24px 0 60px rgba(2,43,80,.25);
+  transform:translateX(105%);transition:transform .6s cubic-bezier(.22,.61,.21,1);
+  display:flex;flex-direction:column;overflow-y:auto;border-radius:26px 0 0 26px}
+#ficha.abierta{transform:none}
+.ficha-cab{position:relative;padding:30px 28px 22px;
+  background:linear-gradient(150deg,var(--nube-2),#fff);border-bottom:1px solid rgba(2,89,174,.08)}
+.ficha-cab .kicker{margin-bottom:8px}
+.ficha-cab h3{font-size:1.9rem}
+#fichaCerrar{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;
+  background:var(--nube);display:grid;place-items:center;font-size:16px;color:var(--texto-suave)}
+#fichaCerrar:hover{background:var(--hielo);color:var(--tinta)}
+.ficha-cuerpo{padding:24px 28px 34px;display:flex;flex-direction:column;gap:18px}
+.ficha-fila b{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--agua);margin-bottom:4px}
+.ficha-fila p{font-size:14.5px;color:var(--texto-suave)}
+.intensidad{display:flex;gap:5px;align-items:center}
+.intensidad i{width:9px;height:9px;border-radius:50%;background:var(--hielo)}
+.intensidad i.on{background:var(--azul-medio)}
+.intensidad small{margin-left:8px;font-size:12px;color:var(--texto-tenue)}
+.proximas{display:flex;flex-direction:column;gap:8px}
+.proximas .prox{display:flex;justify-content:space-between;align-items:center;
+  background:var(--nube);border-radius:12px;padding:10px 14px;font-size:13.5px}
+.proximas .prox b{font-size:13.5px;letter-spacing:0;text-transform:none;color:var(--tinta);margin:0}
+.proximas .prox span{color:var(--texto-tenue);font-size:12px}
+#formReserva{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+#formReserva input{border:1.5px solid rgba(2,89,174,.18);border-radius:14px;padding:12px 16px;
+  font-family:inherit;font-size:14.5px;color:var(--tinta);outline:none;transition:border-color .3s}
+#formReserva input:focus{border-color:var(--agua)}
+.nota-demo{font-size:11.5px;color:var(--texto-tenue);font-style:italic}
+.reserva-ok{display:none;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:16px 0}
+.reserva-ok .flor-ok{width:74px;height:74px}
+.reserva-ok p{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--azul)}
+.flor-ok .p{transform-box:fill-box;transform-origin:center;scale:0;
+  animation:florece .9s cubic-bezier(.22,.61,.21,1) forwards}
+@keyframes florece{to{scale:1}}
+
+/* ══════════ FLOTANTES ══════════ */
+.dots-nav{position:fixed;right:22px;top:50%;translate:0 -50%;z-index:50;
+  display:flex;flex-direction:column;gap:12px}
+.dots-nav a{width:9px;height:9px;border-radius:50%;background:rgba(2,89,174,.2);
+  transition:.35s;position:relative}
+.dots-nav a:hover{background:var(--agua)}
+.dots-nav a.activo{background:var(--azul);scale:1.35}
+.dots-nav a::before{content:attr(data-eti);position:absolute;right:20px;top:50%;translate:0 -50%;
+  white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--texto-suave);
+  background:rgba(255,255,255,.9);padding:4px 10px;border-radius:999px;box-shadow:var(--sombra-suave);
+  opacity:0;pointer-events:none;transition:.3s}
+.dots-nav a:hover::before{opacity:1}
+#btnAmbiente{position:fixed;left:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.94);border:1px solid rgba(2,89,174,.14);
+  border-radius:999px;padding:9px 16px;font-size:12px;font-weight:700;letter-spacing:.08em;
+  color:var(--texto-suave);box-shadow:var(--sombra-suave);transition:.3s}
+#btnAmbiente:hover{color:var(--azul);border-color:rgba(1,152,206,.4)}
+#btnAmbiente .oja{width:8px;height:8px;border-radius:50%;background:var(--texto-tenue);transition:.3s}
+#btnAmbiente.on .oja{background:var(--turquesa);box-shadow:0 0 0 4px rgba(16,174,210,.2)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:9px;
+  background:var(--azul);color:#fff;border-radius:999px;padding:11px 18px;font-size:13px;
+  font-weight:700;box-shadow:0 12px 30px -8px rgba(2,89,174,.5);transition:.3s}
+.wa:hover{background:var(--tinta);color:#fff}
+.wa svg{width:16px;height:16px}
+
+/* ══════════ REVEAL ══════════ */
+.js .reveal{opacity:0;transform:translateY(30px);
+  transition:opacity 1s ease calc(var(--i,0)*.1s),transform 1.1s cubic-bezier(.22,.61,.21,1) calc(var(--i,0)*.1s)}
+.js .reveal.visible{opacity:1;transform:none}
+
+/* ══════════ RESPONSIVE ══════════ */
+@media (max-width:1320px){
+  .idiomas{display:none}
+}
+@media (max-width:1100px){
+  .horario-grid{grid-template-columns:repeat(3,1fr)}
+  .dots-nav{display:none}
+  .nav-enlaces{display:none}
+  #btnMenu{display:flex}
+}
+@media (max-width:960px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:12px;padding-top:10px}
+  .hero-copy{margin-inline:auto;order:2}
+  .hero-sub{margin-inline:auto}
+  .hero-cta{justify-content:center}
+  .hero-mandala{order:1;width:min(430px,88vw,52svh)}
+  #hero{padding-top:96px}
+  .opciones{position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:14px}
+  .opcion{position:static;transform:none;white-space:normal;font-size:13px;padding:9px 15px}
+  .recomienda{position:fixed;left:50%;top:auto;bottom:18px;translate:-50% 0;z-index:65;width:min(400px,92vw)}
+  .espacio-grid,.regalo-grid,.contacto-grid{grid-template-columns:1fr}
+  .espacio-grid .foto{min-height:300px}
+  .hero-abajo{display:none}
+}
+@media (max-width:760px){
+  .horario-grid{display:none}
+  .tabs-dia{display:flex}
+  .horario-lista{display:flex}
+  section{padding-block:64px}
+  .aviso-form{flex-direction:column}
+  .capsula{font-size:12.5px}
+  #ambienteTexto{display:none}
+  #btnAmbiente{padding:12px;border-radius:50%}
+  .wa span{display:none}
+  .wa{padding:13px;border-radius:50%}
+  .wa svg{width:20px;height:20px}
+}
+@media (max-width:560px){
+  .chip-proto{display:none}
+  .marca-svg{width:32px;height:32px}
+  .marca-nombre{font-size:18px;letter-spacing:.12em}
+  .marca-sub{font-size:8.5px;letter-spacing:.22em}
+}
+/* pausa de animaciones del hero cuando no está a la vista */
+.dormido .respiro,.dormido .capsula .punto,.dormido .hero-abajo::after{animation-play-state:paused}
+/* ══════════ MOVIMIENTO REDUCIDO ══════════ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .anillo,.js .opcion,.js .h-paso,.js .reveal{opacity:1;transform:none}
+  .velo{display:none}
+}
+/* modo estático manual (?quieto=1): misma experiencia sin movimiento */
+html.quieto *,html.quieto *::before,html.quieto *::after{animation:none!important;transition:none!important}
+html.quieto .anillo,html.quieto .opcion,html.quieto .h-paso,html.quieto .reveal{opacity:1!important;transform:none!important}
+html.quieto .velo{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="clipPetalo" clipPathUnits="objectBoundingBox">
+      <path d="M.5,.015 C .8,.2 .86,.6 .5,.985 C .14,.6 .2,.2 .5,.015 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<header id="nav">
+  <a class="marca" href="#hero" aria-label="Ananda Yoga Roses — inicio">
+    <span class="marca-svg" id="markNav"></span>
+    <span><span class="marca-nombre">ANANDA</span>
+      <span class="marca-sub">YOGA · MASAJES · TERAPIAS</span></span>
+  </a>
+  <span class="chip-proto" title="Prototipo de diseño: contenidos de ejemplo pendientes de validar">prototipo</span>
+  <nav class="nav-enlaces" aria-label="Principal">
+    <a href="#practicas">Prácticas</a>
+    <a href="#terapias">Terapias</a>
+    <a href="#horario">Horarios</a>
+    <a href="#online">Ananda Online</a>
+    <a href="#espacio">El espacio</a>
+    <a href="#contacto">Contacto</a>
+    <span class="idiomas" aria-label="Idiomas"><b>ES</b><span title="Català — próximamente">CA</span><span title="Français — bientôt">FR</span><span title="English — coming soon">EN</span></span>
+    <a class="btn btn-primario btn-nav" href="#horario">Reservar</a>
+  </nav>
+  <button id="btnMenu" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+
+<div id="menuMovil" aria-hidden="true">
+  <div class="fondo-mandala"><span id="markMenu"></span></div>
+  <a href="#practicas" style="transition-delay:.08s">Prácticas</a>
+  <a href="#terapias" style="transition-delay:.14s">Terapias</a>
+  <a href="#horario" style="transition-delay:.2s">Horarios</a>
+  <a href="#online" style="transition-delay:.26s">Ananda Online</a>
+  <a href="#espacio" style="transition-delay:.32s">El espacio</a>
+  <a href="#contacto" style="transition-delay:.38s">Contacto</a>
+  <a class="btn btn-primario" href="#horario" style="transition-delay:.44s">Reservar</a>
+</div>
+
+<nav class="dots-nav" aria-label="Progreso de la página">
+  <a href="#hero" data-eti="Inicio"></a>
+  <a href="#practicas" data-eti="Prácticas"></a>
+  <a href="#horario" data-eti="Horario"></a>
+  <a href="#terapias" data-eti="Terapias"></a>
+  <a href="#espacio" data-eti="El espacio"></a>
+  <a href="#online" data-eti="Ananda Online"></a>
+  <a href="#regalo" data-eti="Regala calma"></a>
+  <a href="#contacto" data-eti="Contacto"></a>
+</nav>
+
+<main>
+<!-- ═══════ HERO · MANDALA VIVA ═══════ -->
+<section id="hero">
+  <div class="glare" id="glare" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="kicker h-paso">Ananda Yoga Roses<small>Yoga · Masajes · Terapias</small></p>
+      <h1 class="h-paso">Tu cuerpo <em>ya sabe</em> el camino.</h1>
+      <p class="hero-sub h-paso">Encuentra la práctica, el masaje o el espacio de calma que necesitas hoy.</p>
+      <div class="hero-cta h-paso">
+        <button class="btn btn-primario" id="btnDescubrir">Descubrir mi práctica</button>
+        <a class="btn btn-secundario" href="#horario">Ver horarios</a>
+      </div>
+      <div class="capsula h-paso" id="capsula">
+        <span class="punto"></span>
+        <span>Próxima clase · <b id="capsulaTexto">—</b>
+          <small>Horario de ejemplo · pendiente de validar</small></span>
+      </div>
+    </div>
+
+    <div class="hero-mandala" id="heroMandala">
+      <div class="halo"></div>
+      <div class="respiro"><svg class="mandala-svg" id="mandalaHero" viewBox="-260 -260 520 520" role="img"
+           aria-label="Mandala de Ananda (versión generativa provisional)"></svg></div>
+      <div class="hero-q" id="heroQ"><p>¿Qué necesitas hoy?</p></div>
+      <div class="opciones" id="opciones">
+        <button class="opcion" data-int="activar" style="--d:.1s">Activarme</button>
+        <button class="opcion" data-int="soltar" style="--d:.2s">Soltar tensión</button>
+        <button class="opcion" data-int="cuidar" style="--d:.3s">Cuidar mi cuerpo</button>
+        <button class="opcion" data-int="descansar" style="--d:.4s">Descansar</button>
+        <button class="opcion" data-int="calmar" style="--d:.5s">Calmar la mente</button>
+      </div>
+      <div class="recomienda" id="recomienda" role="status">
+        <p class="eti">Tu momento</p>
+        <h3>Hoy quizá necesitas<br><b id="recTitulo">—</b></h3>
+        <p class="alt" id="recAlt"></p>
+        <button class="btn btn-primario" id="btnRecVer">Ver próximas clases</button>
+        <button class="otra" id="btnRecOtra">¿No es tu momento? Elige otra opción</button>
+      </div>
+      <div class="velo" id="velo"><div class="gota"></div><p class="respira">Respira.</p></div>
+    </div>
+  </div>
+  <p class="hero-abajo">Baja despacio</p>
+</section>
+
+<!-- ═══════ PRÁCTICAS POR INTENCIÓN ═══════ -->
+<section id="practicas">
+  <div class="contenedor">
+    <p class="kicker reveal">Prácticas de yoga</p>
+    <h2 class="titulo reveal">Una práctica para <em>cada momento</em></h2>
+    <p class="entradilla reveal">No hace falta saber qué significa cada nombre. Empieza por cómo estás hoy:
+      cada grupo reúne las clases que acompañan ese momento.</p>
+    <div class="grupos" id="grupos"></div>
+  </div>
+</section>
+
+<!-- ═══════ HORARIO ═══════ -->
+<section id="horario" style="background:#fff">
+  <div class="contenedor">
+    <p class="kicker reveal">Horario semanal</p>
+    <h2 class="titulo reveal">Clases de esta <em>semana</em></h2>
+    <p class="entradilla reveal">Filtra por lo que buscas y reserva tu plaza en dos toques.
+      Primera clase de prueba gratuita.*</p>
+    <div class="filtros reveal" id="chipsIntencion">
+      <button class="chip activa" data-g="todas">Todas</button>
+      <button class="chip" data-g="activar">Activar</button>
+      <button class="chip" data-g="equilibrar">Equilibrar</button>
+      <button class="chip" data-g="cuidar">Cuidar</button>
+      <button class="chip" data-g="soltar">Soltar</button>
+      <button class="chip" data-g="calmar">Calmar</button>
+      <button class="chip chip-momento" id="chipMomento">Tu momento <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="tabs-dia" id="tabsDia">
+      <button class="chip activa" data-t="hoy">Hoy</button>
+      <button class="chip" data-t="manana">Mañana</button>
+      <button class="chip" data-t="semana">Semana</button>
+    </div>
+    <div class="horario-grid" id="gridHorario"></div>
+    <div class="horario-lista" id="listaHorario"></div>
+    <p class="nota-horario reveal">
+      <span><b>Masajes:</b> con cita previa, fuera del horario de clases.</span>
+      <span><b>*</b> Condiciones de la clase de prueba pendientes de confirmar.</span>
+      <span><b>Nota:</b> horario de demostración; se conectará al calendario real del centro.</span>
+    </p>
+  </div>
+</section>
+<svg class="ola" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:#fff"><path d="M0,38 C240,68 480,6 720,32 C960,58 1200,16 1440,42 L1440,70 L0,70 Z" fill="#EDF7FB"/></svg>
+
+<!-- ═══════ MASAJES Y TERAPIAS ═══════ -->
+<section id="terapias" style="padding-top:56px">
+  <div class="contenedor">
+    <p class="kicker reveal">Masajes y terapias</p>
+    <h2 class="titulo reveal">El cuerpo también necesita <em>ser escuchado</em></h2>
+    <p class="entradilla reveal">Sesiones individuales con cita previa: un tiempo solo para ti, sin prisa.
+      Hablamos de descanso, alivio y acompañamiento — nunca de promesas médicas.</p>
+    <div class="terapias-grid" id="terapiasGrid"></div>
+    <p class="nota-horario reveal" style="margin-top:22px">
+      <span><b>Precios de ejemplo</b> a efectos de diseño.</span>
+      <span>Los servicios marcados «por confirmar» proceden de directorios externos y deben validarse con el centro.</span>
+    </p>
+  </div>
+</section>
+<!-- ═══════ EL ESPACIO ═══════ -->
+<section id="espacio" style="background:#fff">
+  <div class="contenedor espacio-grid">
+    <figure class="foto reveal">
+      <figcaption>Foto pendiente · retrato natural de la profesora y sala con luz de mañana</figcaption>
+    </figure>
+    <div>
+      <p class="kicker reveal">El espacio · La persona</p>
+      <h2 class="titulo reveal">Un lugar para llegar <em>tal como eres</em></h2>
+      <p class="entradilla reveal">Ananda es una sala pequeña y luminosa en el corazón de Roses,
+        a unos pasos del mar. Aquí no se viene a competir ni a demostrar nada:
+        se viene a respirar, moverse y descansar.</p>
+      <p class="cita-grande reveal">«No necesitas saber yoga para empezar.
+        Solo necesitas llegar tal como estás.»</p>
+      <div class="firma reveal">
+        <span class="foto" aria-hidden="true"></span>
+        <span><b>Nombre de la propietaria</b>
+          <small>Formación y especialidades — texto pendiente de la entrevista</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="ola" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:#fff"><path d="M0,44 C260,10 520,64 780,34 C1040,6 1240,52 1440,28 L1440,70 L0,70 Z" fill="#063B64"/></svg>
+
+<!-- ═══════ ANANDA ONLINE ═══════ -->
+<section id="online" style="padding-top:64px">
+  <div class="contenedor centrado">
+    <p class="kicker reveal">Ananda Online · Próximamente</p>
+    <h2 class="titulo reveal">Tu práctica, <em style="color:var(--cian)">estés donde estés</em></h2>
+    <p class="entradilla reveal">Una biblioteca de prácticas en vídeo: incluida para socios del centro,
+      con acceso digital para quien practica a distancia. Sesiones cortas y completas de yoga,
+      meditación, restaurativo y sonoterapia.</p>
+    <div class="videos" id="videos"></div>
+    <form class="aviso-form reveal" id="formAviso" novalidate>
+      <input type="email" id="avisoEmail" placeholder="Tu correo" aria-label="Tu correo electrónico" required>
+      <button class="btn btn-claro" type="submit">Avísame cuando esté disponible</button>
+    </form>
+    <p class="aviso-ok" id="avisoOk">Hecho. Te avisaremos cuando Ananda Online respire. ✿</p>
+    <p class="reveal" style="margin-top:14px;font-size:11.5px;color:rgba(255,255,255,.4)">
+      Demo: este formulario todavía no envía datos.</p>
+  </div>
+</section>
+
+<!-- ═══════ TESTIMONIO ═══════ -->
+<section id="testimonio">
+  <div class="contenedor">
+    <div class="testimonio-caja reveal">
+      <div class="comillas" aria-hidden="true">“</div>
+      <blockquote>Aquí vivirá un testimonio real de una alumna o alumno del centro,
+        con su nombre y su permiso. Nunca opiniones inventadas.</blockquote>
+      <p class="quien">— Reservado para una voz real</p>
+      <p class="nota-testimonio">Se mostrará un testimonio grande cada vez, con una fotografía del espacio de fondo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ REGALA CALMA ═══════ -->
+<section id="regalo" style="background:#fff">
+  <div class="contenedor regalo-grid">
+    <div>
+      <p class="kicker reveal">Vales regalo</p>
+      <h2 class="titulo reveal">Regala <em>calma</em></h2>
+      <p class="entradilla reveal">Una clase, un bono, un masaje o un baño de sonido:
+        un vale digital con fecha y mensaje para la persona que lo recibe.
+        A veces el mejor regalo es una hora de silencio.</p>
+      <div style="margin-top:26px" class="reveal">
+        <button class="btn btn-primario" id="btnVale">Crear un vale regalo</button>
+      </div>
+    </div>
+    <div class="vale reveal" id="vale">
+      <div class="vale-carta">
+        <span class="vale-petalo" aria-hidden="true"></span>
+        <p class="eti">Vale regalo · Ananda</p>
+        <h3 id="valeTitulo">Una hora de calma</h3>
+        <p>Para: <b style="color:#fff">su nombre</b> · De: <b style="color:#fff">el tuyo</b></p>
+        <div class="vale-opciones" id="valeOpciones">
+          <button class="chip activa">Clase suelta</button>
+          <button class="chip">Bono 5 clases</button>
+          <button class="chip">Masaje</button>
+          <button class="chip">Baño de sonido</button>
+          <button class="chip">Importe libre</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACTO ═══════ -->
+<section id="contacto">
+  <div class="contenedor">
+    <p class="kicker reveal">Contacto</p>
+    <h2 class="titulo reveal">Ven a <em>respirar</em> con nosotros</h2>
+    <div class="contacto-grid" style="margin-top:34px">
+      <div class="reveal">
+        <div class="dato"><span class="ic"><span>✦</span></span>
+          <span><b>Dirección</b><p>Carrer Pescadors, 13 · 17480 Roses, Girona</p>
+          <a href="https://maps.google.com/?q=Carrer+Pescadors+13,+Roses,+Girona" target="_blank" rel="noopener">Cómo llegar</a></span></div>
+        <div class="dato"><span class="ic"><span>✆</span></span>
+          <span><b>Teléfono y WhatsApp</b><p>+34 ··· ·· ·· ·· <em style="font-size:12px">(número real pendiente)</em></p></span></div>
+        <div class="dato"><span class="ic"><span>◷</span></span>
+          <span><b>Horario de atención</b><p>Según horario de clases · Masajes y terapias con cita previa</p></span></div>
+        <div class="dato"><span class="ic"><span>❋</span></span>
+          <span><b>Redes</b><p><a href="#" onclick="return false">Instagram</a> · <a href="#" onclick="return false">Facebook</a></p></span></div>
+      </div>
+      <div class="mapa reveal" aria-label="Mapa esquemático (se sustituirá por mapa real)">
+        <svg class="calles" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="#9FD8EC" stroke-width="10" fill="none" opacity=".7">
+            <path d="M-20,120 C160,100 300,150 620,110"/>
+            <path d="M-20,230 C200,210 420,260 620,220"/>
+            <path d="M120,-20 C140,140 100,300 130,420"/>
+            <path d="M330,-20 C310,120 350,300 320,420"/>
+            <path d="M480,-20 C500,160 460,300 500,420"/>
+          </g>
+          <path d="M-20,360 C200,330 400,380 620,340 L620,420 L-20,420 Z" fill="#8FD2EA" opacity=".8"/>
+        </svg>
+        <div class="pin"><i></i><b>Ananda · Carrer Pescadors, 13</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="mandala-footer" id="mandalaFooter" aria-hidden="true"></div>
+  <div class="contenedor">
+    <p class="despedida">Nos vemos en la esterilla.</p>
+    <nav aria-label="Pie de página">
+      <a href="#practicas">Prácticas</a><a href="#terapias">Terapias</a>
+      <a href="#horario">Horarios</a><a href="#online">Ananda Online</a>
+      <a href="#espacio">El espacio</a><a href="#regalo">Vales regalo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <p class="legal"><span>© <span id="anio"></span> Ananda Yoga Roses</span>
+      <span>Aviso legal</span><span>Privacidad</span><span>Cookies</span>
+      <span>ES · CA · FR · EN</span></p>
+    <p class="credito">Prototipo v1 · Dirección creativa «Mandala Viva» · contenidos de ejemplo pendientes de validación</p>
+  </div>
+</footer>
+
+<!-- ═══════ FICHA LATERAL ═══════ -->
+<div class="scrim" id="scrim"></div>
+<aside id="ficha" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fichaTitulo">
+  <div class="ficha-cab">
+    <p class="kicker" id="fichaKicker">Práctica</p>
+    <h3 id="fichaTitulo">—</h3>
+    <button id="fichaCerrar" aria-label="Cerrar ficha">✕</button>
+  </div>
+  <div class="ficha-cuerpo">
+    <div class="ficha-fila"><b>Qué es</b><p id="fichaDesc">—</p></div>
+    <div class="ficha-fila"><b>Intensidad</b>
+      <div class="intensidad" id="fichaInt"></div></div>
+    <div class="ficha-fila"><b>Para quién</b><p id="fichaQuien">—</p></div>
+    <div class="ficha-fila"><b>Qué llevar</b><p>Ropa cómoda y una botella de agua. Esterillas y soportes disponibles en el centro.</p></div>
+    <div class="ficha-fila"><b>Imparte</b><p>Equipo Ananda · <em style="font-size:12.5px">profesorado por confirmar en el horario real</em></p></div>
+    <div class="ficha-fila"><b>Próximas fechas</b>
+      <div class="proximas" id="fichaProximas"></div></div>
+    <div class="ficha-fila" id="fichaReservaCaja"><b>Reserva rápida</b>
+      <form id="formReserva" novalidate>
+        <input type="text" id="resNombre" placeholder="Tu nombre" required>
+        <input type="text" id="resContacto" placeholder="Teléfono o correo" required>
+        <button class="btn btn-primario" type="submit" id="btnConfirmarReserva">Confirmar reserva</button>
+        <p class="nota-demo">Demo: este formulario todavía no envía datos. Después de reservar solo pediremos lo imprescindible.</p>
+      </form>
+      <div class="reserva-ok" id="reservaOk">
+        <svg class="flor-ok" viewBox="-50 -50 100 100" aria-hidden="true">
+          <g fill="#34C5E4" opacity=".85">
+            <path class="p" style="animation-delay:.05s" d="M0,-8 C10,-18 10,-34 0,-44 C-10,-34 -10,-18 0,-8Z"/>
+            <path class="p" style="animation-delay:.15s" transform="rotate(72)" d="M0,-8 C10,-18 10,-34 0,-44 C-10,-34 -10,-18 0,-8Z"/>
+            <path class="p" style="animation-delay:.25s" transform="rotate(144)" d="M0,-8 C10,-18 10,-34 0,-44 C-10,-34 -10,-18 0,-8Z"/>
+            <path class="p" style="animation-delay:.35s" transform="rotate(216)" d="M0,-8 C10,-18 10,-34 0,-44 C-10,-34 -10,-18 0,-8Z"/>
+            <path class="p" style="animation-delay:.45s" transform="rotate(288)" d="M0,-8 C10,-18 10,-34 0,-44 C-10,-34 -10,-18 0,-8Z"/>
+          </g>
+          <circle class="p" style="animation-delay:.55s" r="7" fill="#0259AE"/>
+        </svg>
+        <p>¡Hecho! Te esperamos en la esterilla.</p>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════ FLOTANTES ═══════ -->
+<button id="btnAmbiente" aria-pressed="false"><span class="oja"></span><span id="ambienteTexto">Activar ambiente</span></button>
+<a class="wa" href="https://wa.me/34000000000" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp (número pendiente)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-4-.9L3 20l1-4.7a8.4 8.4 0 1 1 17-3.8Z"/>
+  </svg>
+  <span>WhatsApp</span></a>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+if(new URLSearchParams(location.search).has('quieto'))document.documentElement.classList.add('quieto');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches
+  ||document.documentElement.classList.contains('quieto');
+
+/* ══════════ DATOS DE EJEMPLO (sustituir por el calendario real) ══════════ */
+const PRACTICAS={
+ hatha:{n:'Hatha Yoga',g:'equilibrar',int:2,d:'La raíz de la práctica: posturas sostenidas, respiración consciente y un ritmo amable que construye fuerza y serenidad a la vez.',q:'Para casi cualquier persona, también si es tu primera vez.'},
+ vinyasa:{n:'Hatha Vinyasa',g:'activar',int:3,d:'El movimiento se encadena con la respiración: cada inhalación abre, cada exhalación asienta. Dinámico sin dejar de ser consciente.',q:'Si ya conoces las posturas básicas y te apetece fluir.'},
+ flow:{n:'Hatha Flow',g:'activar',int:3,d:'Secuencias fluidas y continuas que despiertan el cuerpo y encienden la energía sin perder la escucha interna.',q:'Para activarte y sudar con presencia.'},
+ terapeutico:{n:'Yoga terapéutico',g:'cuidar',int:1,d:'Una práctica adaptada a tu cuerpo y a tu momento, con soportes y atención cercana. Acompaña molestias cotidianas y épocas delicadas.',q:'Si buscas una práctica muy cuidada y personalizada.'},
+ yin:{n:'Yin Yoga',g:'soltar',int:1,d:'Posturas pasivas sostenidas varios minutos que llegan al tejido profundo. Quietud que suelta lo que el día ha ido apretando.',q:'Para soltar tensión física y mental, sin exigencia.'},
+ restaurativo:{n:'Yoga restaurativo',g:'soltar',int:1,d:'Mantas, bolsters y tiempo. El cuerpo se apoya por completo y el sistema nervioso entiende, por fin, que puede descansar.',q:'Para épocas de cansancio, estrés o poca energía.'},
+ meditacion:{n:'Meditación',g:'calmar',int:1,d:'Sentarse, respirar y observar. Práctica guiada para entrenar la atención y hacer espacio en la mente.',q:'Para cualquier persona; no hace falta experiencia.'},
+ nidra:{n:'Yoga Nidra',g:'calmar',int:1,d:'El «sueño consciente»: una relajación guiada, tumbada e inmóvil, que descansa tanto como varias horas de sueño.',q:'Si te cuesta desconectar o descansar de verdad.'},
+ sonoterapia:{n:'Sonoterapia',g:'calmar',int:1,d:'Cuencos, gong y voz. La vibración del sonido envuelve el cuerpo y lo lleva a un estado de calma profunda.',q:'Para calmar la mente cuando pensar ya no ayuda.'}
+};
+const SESIONES=[
+ {dia:1,h:'09:30',k:'hatha',dur:75,libres:5},{dia:1,h:'18:30',k:'flow',dur:60,libres:4},{dia:1,h:'20:00',k:'yin',dur:75,libres:7},
+ {dia:2,h:'09:30',k:'vinyasa',dur:60,libres:6},{dia:2,h:'17:30',k:'terapeutico',dur:75,libres:3},{dia:2,h:'19:30',k:'meditacion',dur:45,libres:9},
+ {dia:3,h:'09:30',k:'hatha',dur:75,libres:2},{dia:3,h:'18:30',k:'vinyasa',dur:60,libres:5},{dia:3,h:'20:00',k:'restaurativo',dur:75,libres:8},
+ {dia:4,h:'09:30',k:'terapeutico',dur:75,libres:4},{dia:4,h:'18:30',k:'flow',dur:60,libres:0},{dia:4,h:'20:00',k:'nidra',dur:45,libres:10},
+ {dia:5,h:'09:30',k:'hatha',dur:75,libres:6},{dia:5,h:'18:00',k:'yin',dur:75,libres:3},{dia:5,h:'19:45',k:'sonoterapia',dur:60,libres:0},
+ {dia:6,h:'10:00',k:'flow',dur:60,libres:7},{dia:6,h:'11:30',k:'meditacion',dur:45,libres:12}
+];
+const GRUPOS=[
+ {g:'activar',v:'Activar',f:'Para despertar la energía',ks:['flow','vinyasa']},
+ {g:'equilibrar',v:'Equilibrar',f:'Para volver al centro',ks:['hatha']},
+ {g:'cuidar',v:'Cuidar',f:'Para escuchar lo que duele',ks:['terapeutico']},
+ {g:'soltar',v:'Soltar',f:'Para dejar de sostenerlo todo',ks:['yin','restaurativo']},
+ {g:'calmar',v:'Calmar',f:'Para hacer silencio dentro',ks:['meditacion','nidra','sonoterapia']}
+];
+const INTENCIONES={
+ activar:{ks:['flow','vinyasa'],tinte:'-10deg'},
+ soltar:{ks:['yin','restaurativo'],tinte:'8deg'},
+ cuidar:{ks:['terapeutico'],extra:'un masaje con cita previa',tinte:'0deg'},
+ descansar:{ks:['nidra','restaurativo'],tinte:'14deg'},
+ calmar:{ks:['meditacion','sonoterapia'],tinte:'20deg'}
+};
+const TERAPIAS=[
+ {n:'Masaje terapéutico',dur:'60 min',pr:'45 €',d:'Trabajo manual profundo y a medida para aliviar la tensión acumulada en espalda, cuello y hombros.'},
+ {n:'Masaje relajante',dur:'60 min',pr:'45 €',d:'Presión suave y ritmo lento para calmar el sistema nervioso y recuperar el descanso.'},
+ {n:'Baño de sonido individual',dur:'45 min',pr:'40 €',d:'Cuencos y vibración en sesión personal: el sonido hace el trabajo, tú solo descansas.'},
+ {n:'Reiki',dur:'45 min',pr:'—',d:'Sesión de acompañamiento energético en un espacio de quietud.',conf:true},
+ {n:'Sanación LNT',dur:'—',pr:'—',d:'Descripción pendiente de la conversación con la propietaria.',conf:true},
+ {n:'Cristaloterapia',dur:'—',pr:'—',d:'Descripción pendiente de la conversación con la propietaria.',conf:true}
+];
+const VIDEOS=[
+ {t:'Despertar en 10 minutos',dur:'10 min',niv:'Suave'},
+ {t:'Flow de mediodía',dur:'20 min',niv:'Media'},
+ {t:'Yin para soltar el día',dur:'30 min',niv:'Suave'},
+ {t:'Nidra para dormir profundo',dur:'15 min',niv:'Muy suave'}
+];
+const DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const DIAS_L=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+
+/* ══════════ MANDALA GENERATIVO (sustituto provisional del logo vectorizado) ══════════ */
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function buildMandala(svg,simple){
+ if(!svg)return;
+ const defs=el('defs',{},svg), uid=svg.id||('m'+Math.round(Math.random()*1e5));
+ const g1=el('linearGradient',{id:uid+'gA',x1:'0',y1:'1',x2:'0',y2:'0'},defs);
+ el('stop',{offset:'0','stop-color':'#0974C0'},g1); el('stop',{offset:'1','stop-color':'#34C5E4'},g1);
+ const g2=el('linearGradient',{id:uid+'gB',x1:'0',y1:'1',x2:'0',y2:'0'},defs);
+ el('stop',{offset:'0','stop-color':'#0198CE'},g2); el('stop',{offset:'1','stop-color':'#C0EFF7'},g2);
+ const g3=el('radialGradient',{id:uid+'gC'},defs);
+ el('stop',{offset:'.2','stop-color':'#EAF9FD'},g3); el('stop',{offset:'1','stop-color':'#54C8E4'},g3);
+ let filtro='';
+ if(!simple){
+  const f=el('filter',{id:uid+'ac',x:'-20%',y:'-20%',width:'140%',height:'140%'},defs);
+  el('feTurbulence',{type:'fractalNoise',baseFrequency:'0.012 0.02',numOctaves:'1',seed:'7'},f);
+  el('feDisplacementMap',{in:'SourceGraphic',scale:'9'},f);
+  filtro='url(#'+uid+'ac)';
+ }
+ const petalo=(g,n,off,r0,r1,w,fill,op)=>{
+  for(let i=0;i<n;i++){
+   el('path',{d:'M0,'+(-r0)+' C '+w+','+(-(r0+(r1-r0)*.34))+' '+w+','+(-(r0+(r1-r0)*.78))+' 0,'+(-r1)+
+      ' C '+(-w)+','+(-(r0+(r1-r0)*.78))+' '+(-w)+','+(-(r0+(r1-r0)*.34))+' 0,'+(-r0)+' Z',
+      transform:'rotate('+(off+i*360/n)+')',fill:fill,opacity:(op+(i%3)*.06).toFixed(2)},g);
+  }
+ };
+ const A=el('g',{'class':'anillo',style:'--d:.15s'},svg); if(filtro)A.setAttribute('filter',filtro);
+ petalo(A,12,0,58,196,31,'url(#'+uid+'gA)',.42);
+ const B=el('g',{'class':'anillo',style:'--d:.55s'},svg); if(filtro)B.setAttribute('filter',filtro);
+ petalo(B,12,15,44,142,24,'url(#'+uid+'gB)',.5);
+ const C=el('g',{'class':'anillo',style:'--d:.95s'},svg); if(filtro)C.setAttribute('filter',filtro);
+ petalo(C,8,0,26,86,17,'url(#'+uid+'gA)',.5);
+ const D=el('g',{'class':'anillo',style:'--d:1.25s'},svg);
+ el('circle',{r:'34',fill:'url(#'+uid+'gC)'},D);
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;
+  el('circle',{cx:(46*Math.cos(a)).toFixed(1),cy:(46*Math.sin(a)).toFixed(1),r:'3',fill:'#0974C0',opacity:'.75'},D);}
+ el('circle',{r:'9',fill:'#0259AE'},D);
+ if(!simple){const E=el('g',{'class':'anillo',style:'--d:1.4s'},svg);
+  for(let i=0;i<24;i++){const a=i*Math.PI/12;
+   el('circle',{cx:(216*Math.cos(a)).toFixed(1),cy:(216*Math.sin(a)).toFixed(1),r:i%2?'2.4':'3.4',
+     fill:i%2?'#34C5E4':'#0974C0',opacity:'.6'},E);}}
+}
+buildMandala($('#mandalaHero'),false);
+const mkMini=(cont,size)=>{if(!cont)return;const s=el('svg',{viewBox:'-260 -260 520 520','class':'florecido',
+  width:size,height:size,'aria-hidden':'true'});cont.appendChild(s);buildMandala(s,true);};
+mkMini($('#markNav'),40); mkMini($('#markMenu'),700); mkMini($('#mandalaFooter'),520);
+
+/* ══════════ INTRO «LA GOTA» ══════════ */
+const hero=$('#hero'), velo=$('#velo');
+let timers=[];
+function pasoIntro(fn,ms){timers.push(setTimeout(fn,ms));}
+function heroListo(){
+ timers.forEach(clearTimeout); timers=[];
+ velo.classList.add('velo-abre','fuera');
+ hero.classList.add('hero-listo');
+ setTimeout(()=>velo.remove(),1800);
+}
+if(RM||location.hash){velo.remove();hero.classList.add('hero-listo');}
+else{
+ pasoIntro(()=>velo.classList.add('velo-late'),150);
+ pasoIntro(()=>{velo.classList.add('velo-abre');hero.classList.add('hero-listo');},2100);
+ pasoIntro(()=>velo.classList.add('fuera'),2500);
+ pasoIntro(()=>velo.remove(),4200);
+ ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>
+  addEventListener(ev,heroListo,{once:true,passive:true}));
+}
+
+/* ══════════ POSICIÓN DE LOS PÉTALOS-OPCIÓN ══════════ */
+const wrapMandala=$('#heroMandala'), ops=$$('.opcion');
+function colocaOpciones(){
+ if(innerWidth<=960){ops.forEach(o=>{o.style.left=o.style.top='';});return;}
+ const r=wrapMandala.offsetWidth/2*1.0;
+ ops.forEach((o,i)=>{const a=(-90+i*72)*Math.PI/180;
+  o.style.left=(50+50*1.0*Math.cos(a)*(r*2/wrapMandala.offsetWidth))+'%';
+  o.style.top=(50+50*Math.sin(a)*(r*2/wrapMandala.offsetHeight))+'%';});
+}
+colocaOpciones(); addEventListener('resize',colocaOpciones);
+
+/* ══════════ SELECTOR EMOCIONAL ══════════ */
+const rec=$('#recomienda'), heroQ=$('#heroQ'), mandalaSvg=$('#mandalaHero');
+let momentoActivo=null;
+function eligeIntencion(int){
+ const cfg=INTENCIONES[int]; if(!cfg)return;
+ momentoActivo=int;
+ ops.forEach(o=>o.classList.toggle('activa',o.dataset.int===int));
+ heroQ.classList.add('oculta');
+ const ppal=PRACTICAS[cfg.ks[0]], alt=cfg.ks[1]?PRACTICAS[cfg.ks[1]]:null;
+ $('#recTitulo').textContent=ppal.n;
+ $('#recAlt').textContent=alt?('También podría encajarte '+alt.n+(cfg.extra?' o '+cfg.extra:'')+'.')
+   :(cfg.extra?'También podría encajarte '+cfg.extra+'.':'');
+ mandalaSvg.style.setProperty('--tinte',cfg.tinte);
+ rec.classList.add('visible');
+ tañe(.15);
+}
+ops.forEach(o=>o.addEventListener('click',()=>eligeIntencion(o.dataset.int)));
+$('#btnRecOtra').addEventListener('click',()=>{
+ rec.classList.remove('visible'); heroQ.classList.remove('oculta');
+ ops.forEach(o=>o.classList.remove('activa'));
+ mandalaSvg.style.setProperty('--tinte','0deg'); momentoActivo=null;
+});
+$('#btnRecVer').addEventListener('click',()=>{
+ if(momentoActivo)aplicaMomento(momentoActivo);
+ rec.classList.remove('visible');
+ $('#horario').scrollIntoView({behavior:RM?'auto':'smooth'});
+});
+$('#btnDescubrir').addEventListener('click',()=>{
+ heroListo();
+ wrapMandala.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+ ops.forEach((o,i)=>setTimeout(()=>{o.classList.add('destello');
+  setTimeout(()=>o.classList.remove('destello'),1200);},i*120));
+});
+/* ══════════ UTILIDADES DE FECHA ══════════ */
+function proximas(k,n){
+ const ahora=new Date(),res=[];
+ for(let add=0;add<15&&res.length<n*2;add++){
+  const d=new Date(ahora);d.setDate(d.getDate()+add);
+  const dia=d.getDay()===0?7:d.getDay();
+  SESIONES.forEach(s=>{if(s.k!==k||s.dia!==dia)return;
+   const[hh,mm]=s.h.split(':').map(Number),f=new Date(d);f.setHours(hh,mm,0,0);
+   if(f>ahora)res.push({s,f});});
+ }
+ return res.sort((a,b)=>a.f-b.f).slice(0,n);
+}
+function etiquetaDia(f){
+ const hoy=new Date();hoy.setHours(0,0,0,0);
+ const d=new Date(f);d.setHours(0,0,0,0);
+ const dif=Math.round((d-hoy)/864e5);
+ return dif===0?'Hoy':dif===1?'Mañana':DIAS[f.getDay()]+' '+f.getDate();
+}
+function plazasTxt(libres){
+ return libres===0?{t:'Lista de espera',c:'llena'}
+  :libres<=3?{t:'Quedan '+libres,c:'pocas'}:{t:libres+' plazas',c:''};
+}
+
+/* ══════════ CÁPSULA «PRÓXIMA CLASE» ══════════ */
+(function(){
+ let mejor=null;
+ Object.keys(PRACTICAS).forEach(k=>{const p=proximas(k,1)[0];
+  if(p&&(!mejor||p.f<mejor.f))mejor=p;});
+ if(mejor)$('#capsulaTexto').textContent=
+  PRACTICAS[mejor.s.k].n+' · '+etiquetaDia(mejor.f)+' '+mejor.s.h+
+  (mejor.s.libres>0?' · '+mejor.s.libres+' plazas':' · lista de espera');
+})();
+
+/* ══════════ GRUPOS DE PRÁCTICAS ══════════ */
+$('#grupos').innerHTML=GRUPOS.map(g=>
+ '<article class="grupo reveal"><h3 class="verbo"><i></i>'+g.v+'</h3>'+
+ '<p class="frase">'+g.f+'</p><ul>'+
+ g.ks.map(k=>{const p=proximas(k,1)[0];
+  return '<li><button data-ficha="'+k+'">'+PRACTICAS[k].n+
+   '<small>'+(p?etiquetaDia(p.f)+' '+p.s.h:'')+'</small></button></li>';}).join('')+
+ '</ul><button class="ver-clases" data-grupo="'+g.g+'">Ver sus clases en el horario →</button></article>').join('');
+
+/* ══════════ HORARIO ══════════ */
+let filtro=null, tab='hoy';
+const hoyDia=(new Date()).getDay()===0?7:(new Date()).getDay();
+function cardSesion(s,idx,fila){
+ const p=PRACTICAS[s.k],pl=plazasTxt(s.libres);
+ return '<button class="sesion'+(fila?'':'')+'" data-idx="'+idx+'">'+
+  (fila?'<span class="hora">'+s.h+'</span><span class="centro">':'<span class="hora">'+s.h+'</span>')+
+  '<span class="nombre">'+p.n+'</span>'+
+  '<span class="meta">'+s.dur+' min · intensidad '+'●'.repeat(p.int)+'○'.repeat(3-p.int)+'</span>'+
+  (fila?'</span>':'')+
+  '<span class="plazas '+pl.c+'">'+pl.t+'</span></button>';
+}
+function pintaHorario(){
+ // grid escritorio
+ $('#gridHorario').innerHTML=[1,2,3,4,5,6].map(d=>{
+  const delDia=SESIONES.map((s,i)=>({s,i})).filter(x=>x.s.dia===d)
+    .sort((a,b)=>a.s.h.localeCompare(b.s.h));
+  return '<div class="dia-col"><h4>'+DIAS_L[d===7?0:d].slice(0,3)+
+   (d===hoyDia?'<b>Hoy</b>':'<b>&nbsp;</b>')+'</h4>'+
+   delDia.map(x=>cardSesion(x.s,x.i,false)).join('')+'</div>';
+ }).join('');
+ // lista móvil
+ let items=SESIONES.map((s,i)=>({s,i}));
+ if(tab==='hoy')items=items.filter(x=>x.s.dia===hoyDia);
+ if(tab==='manana'){const m=hoyDia===7?1:hoyDia+1;items=items.filter(x=>x.s.dia===(m>6?1:m));}
+ if(filtro)items=items.filter(x=>filtro.has(x.s.k));
+ items.sort((a,b)=>((a.s.dia-hoyDia+7)%7)-((b.s.dia-hoyDia+7)%7)||a.s.h.localeCompare(b.s.h));
+ $('#listaHorario').innerHTML=items.length?
+  items.map(x=>cardSesion(x.s,x.i,true)).join('')
+  :'<p class="sesion-vacia">Hoy no hay clases programadas. Los masajes se atienden con cita previa ✿</p>';
+ // atenuar en el grid lo que no encaja con el filtro
+ if(filtro)$$('#gridHorario .sesion').forEach(b=>{
+  b.classList.toggle('apagada',!filtro.has(SESIONES[+b.dataset.idx].k));});
+}
+pintaHorario();
+function marcaChips(g){
+ $$('#chipsIntencion .chip').forEach(c=>c.classList.toggle('activa',c.dataset.g===g));
+}
+$('#chipsIntencion').addEventListener('click',e=>{
+ const c=e.target.closest('.chip');if(!c)return;
+ if(c.id==='chipMomento'){filtro=null;c.classList.remove('activa');marcaChips('todas');pintaHorario();return;}
+ $('#chipMomento').classList.remove('activa');
+ marcaChips(c.dataset.g);
+ filtro=c.dataset.g==='todas'?null:new Set((GRUPOS.find(x=>x.g===c.dataset.g)||{ks:[]}).ks);
+ pintaHorario();
+});
+$('#tabsDia').addEventListener('click',e=>{
+ const c=e.target.closest('.chip');if(!c)return;
+ tab=c.dataset.t;$$('#tabsDia .chip').forEach(x=>x.classList.toggle('activa',x===c));
+ pintaHorario();
+});
+function aplicaMomento(int){
+ filtro=new Set(INTENCIONES[int].ks);tab='semana';
+ $$('#tabsDia .chip').forEach(x=>x.classList.toggle('activa',x.dataset.t==='semana'));
+ marcaChips(null);$('#chipMomento').classList.add('activa');
+ pintaHorario();
+}
+$$('.ver-clases,[data-grupo]').forEach(b=>b.addEventListener('click',()=>{
+ const g=b.dataset.grupo;if(!g)return;
+ $('#chipMomento').classList.remove('activa');
+ marcaChips(g);filtro=new Set((GRUPOS.find(x=>x.g===g)||{ks:[]}).ks);
+ tab='semana';$$('#tabsDia .chip').forEach(x=>x.classList.toggle('activa',x.dataset.t==='semana'));
+ pintaHorario();
+ $('#horario').scrollIntoView({behavior:RM?'auto':'smooth'});
+}));
+
+/* ══════════ FICHA LATERAL ══════════ */
+const ficha=$('#ficha'),scrim=$('#scrim');
+let esperaActiva=false;
+function abreFicha(k,ses){
+ const p=PRACTICAS[k];if(!p)return;
+ $('#fichaKicker').textContent=(GRUPOS.find(g=>g.ks.includes(k))||{v:'Práctica'}).v;
+ $('#fichaTitulo').textContent=p.n;
+ $('#fichaDesc').textContent=p.d;
+ $('#fichaQuien').textContent=p.q;
+ $('#fichaInt').innerHTML=[1,2,3].map(i=>'<i class="'+(i<=p.int?'on':'')+'"></i>').join('')+
+  '<small>'+['suave','media','dinámica'][p.int-1]+'</small>';
+ $('#fichaProximas').innerHTML=proximas(k,3).map(x=>{
+  const pl=plazasTxt(x.s.libres);
+  return '<div class="prox"><b>'+etiquetaDia(x.f)+' · '+x.s.h+'</b><span>'+x.s.dur+' min · '+pl.t+'</span></div>';
+ }).join('')||'<div class="prox"><b>Con cita previa</b></div>';
+ esperaActiva=!!(ses&&ses.libres===0);
+ $('#btnConfirmarReserva').textContent=esperaActiva?'Unirme a la lista de espera':'Confirmar reserva';
+ $('#formReserva').style.display='flex';$('#reservaOk').style.display='none';
+ $('#resNombre').value='';$('#resContacto').value='';
+ ficha.classList.add('abierta');ficha.setAttribute('aria-hidden','false');
+ scrim.classList.add('visible');document.body.style.overflow='hidden';
+ $('#fichaCerrar').focus();
+}
+function cierraFicha(){
+ ficha.classList.remove('abierta');ficha.setAttribute('aria-hidden','true');
+ scrim.classList.remove('visible');document.body.style.overflow='';
+}
+$('#fichaCerrar').addEventListener('click',cierraFicha);
+scrim.addEventListener('click',cierraFicha);
+addEventListener('keydown',e=>{if(e.key==='Escape')cierraFicha();});
+document.addEventListener('click',e=>{
+ const s=e.target.closest('.sesion');
+ if(s&&s.dataset.idx!==undefined){const ses=SESIONES[+s.dataset.idx];abreFicha(ses.k,ses);return;}
+ const f=e.target.closest('[data-ficha]');
+ if(f)abreFicha(f.dataset.ficha,null);
+});
+$('#formReserva').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!$('#resNombre').value.trim()||!$('#resContacto').value.trim()){
+  $('#resNombre').focus();return;}
+ $('#formReserva').style.display='none';
+ const ok=$('#reservaOk');ok.style.display='flex';
+ ok.querySelector('p').textContent=esperaActiva?
+  '¡Apuntado! Te avisaremos si se libera una plaza.':'¡Hecho! Te esperamos en la esterilla.';
+ ok.querySelectorAll('.p').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation='';});
+ tañe(.2);
+});
+
+/* ══════════ TERAPIAS Y VÍDEOS ══════════ */
+$('#terapiasGrid').innerHTML=TERAPIAS.map(t=>
+ '<article class="terapia reveal">'+(t.conf?'<span class="eti-confirmar">Por confirmar</span>':'')+
+ '<h3>'+t.n+'</h3><div class="datos"><span>'+t.dur+'</span><span>'+t.pr+'</span><span>Cita previa</span></div>'+
+ '<p>'+t.d+'</p><button class="cta">Pedir cita por WhatsApp →</button></article>').join('');
+$('#videos').innerHTML=VIDEOS.map(v=>
+ '<div class="video reveal"><span class="eti-socios">Incluido para socios</span>'+
+ '<div class="miniatura"><span class="play">▶</span></div><h4>'+v.t+'</h4>'+
+ '<div class="video-meta"><span>'+v.dur+'</span><span>'+v.niv+'</span></div></div>').join('');
+
+/* ══════════ VALE REGALO ══════════ */
+$('#valeOpciones').addEventListener('click',e=>{
+ const c=e.target.closest('.chip');if(!c)return;
+ $$('#valeOpciones .chip').forEach(x=>x.classList.toggle('activa',x===c));
+ $('#valeTitulo').textContent={'Clase suelta':'Una hora de calma','Bono 5 clases':'Cinco encuentros contigo',
+  'Masaje':'Un masaje sin prisa','Baño de sonido':'Un baño de sonido','Importe libre':'Lo que tú elijas'}[c.textContent.trim()]||'Una hora de calma';
+});
+$('#btnVale').addEventListener('click',()=>{
+ $('#vale').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+ $$('#valeOpciones .chip').forEach((c,i)=>setTimeout(()=>{c.classList.add('destello');
+  setTimeout(()=>c.classList.remove('destello'),1100);},i*90));
+});
+
+/* ══════════ AVÍSAME (ONLINE) ══════════ */
+$('#formAviso').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=$('#avisoEmail').value.trim();
+ if(!v||!v.includes('@')){$('#avisoEmail').focus();return;}
+ $('#formAviso').style.display='none';$('#avisoOk').style.display='block';
+});
+
+/* ══════════ REVEALS + PUNTOS DE PROGRESO ══════════ */
+const io=new IntersectionObserver(es=>es.forEach(x=>{
+ if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}
+}),{threshold:.12,rootMargin:'0px 0px -40px'});
+$$('.reveal').forEach(el=>io.observe(el));
+const dots=$$('.dots-nav a');
+const ioSec=new IntersectionObserver(es=>es.forEach(x=>{
+ if(x.isIntersecting)dots.forEach(d=>d.classList.toggle('activo',d.getAttribute('href')==='#'+x.target.id));
+}),{rootMargin:'-45% 0px -45%'});
+dots.forEach(d=>{const s=$(d.getAttribute('href'));if(s)ioSec.observe(s);});
+// el mandala deja de «respirar» cuando el hero sale de pantalla
+new IntersectionObserver(es=>es.forEach(x=>
+ hero.classList.toggle('dormido',!x.isIntersecting)
+)).observe(hero);
+
+/* ══════════ NAV + RECESO DEL MANDALA ══════════ */
+const nav=$('#nav');
+let ticking=false;
+addEventListener('scroll',()=>{
+ if(ticking)return;ticking=true;
+ requestAnimationFrame(()=>{
+  const y=scrollY;
+  nav.classList.toggle('compacta',y>40);
+  if(!RM&&y<innerHeight){
+   const t=Math.min(1,y/innerHeight);
+   wrapMandala.style.transform='translateY('+(y*.16)+'px) scale('+(1-t*.24)+')';
+   wrapMandala.style.opacity=String(1-t*.85);
+  }
+  ticking=false;
+ });
+},{passive:true});
+
+/* ══════════ BRILLO QUE SIGUE AL CURSOR ══════════ */
+if(!RM&&matchMedia('(pointer:fine)').matches){
+ const glare=$('#glare');let gx=innerWidth*.7,gy=innerHeight*.4,tx=gx,ty=gy,rafG=null,quieto=0;
+ function anima(){
+  gx+=(tx-gx)*.06;gy+=(ty-gy)*.06;
+  glare.style.left=gx+'px';glare.style.top=gy+'px';
+  // se duerme cuando el cursor lleva un rato quieto y ya hemos llegado
+  if(Math.abs(tx-gx)<.4&&Math.abs(ty-gy)<.4&&++quieto>30){rafG=null;return;}
+  rafG=requestAnimationFrame(anima);
+ }
+ hero.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;quieto=0;
+  if(!rafG)rafG=requestAnimationFrame(anima);});
+}
+
+/* ══════════ ONDA EN LOS BOTONES ══════════ */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.btn');if(!b||RM)return;
+ const r=b.getBoundingClientRect(),o=document.createElement('span');
+ o.className='onda-btn';const s=Math.max(r.width,r.height);
+ o.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
+ b.appendChild(o);setTimeout(()=>o.remove(),850);
+});
+
+/* ══════════ AMBIENTE SONORO (cuenco, WebAudio, sin archivos) ══════════ */
+let audioCtx=null,sonidoOn=false;
+function tañe(vol){
+ if(!sonidoOn)return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  const t=audioCtx.currentTime,master=audioCtx.createGain(),lp=audioCtx.createBiquadFilter();
+  lp.type='lowpass';lp.frequency.value=1400;
+  master.gain.setValueAtTime(0,t);
+  master.gain.linearRampToValueAtTime(vol,t+.03);
+  master.gain.exponentialRampToValueAtTime(.0001,t+6);
+  master.connect(lp);lp.connect(audioCtx.destination);
+  [[196,1],[294,.5],[541,.22],[866,.1]].forEach(([f,g])=>{
+   const o=audioCtx.createOscillator(),og=audioCtx.createGain();
+   o.type='sine';o.frequency.value=f;og.gain.value=g;
+   o.connect(og);og.connect(master);o.start(t);o.stop(t+6.2);
+  });
+ }catch(err){}
+}
+$('#btnAmbiente').addEventListener('click',function(){
+ sonidoOn=!sonidoOn;
+ this.classList.toggle('on',sonidoOn);
+ this.setAttribute('aria-pressed',String(sonidoOn));
+ $('#ambienteTexto').textContent=sonidoOn?'Ambiente activado':'Activar ambiente';
+ if(sonidoOn)tañe(.25);
+});
+
+/* ══════════ MENÚ MÓVIL ══════════ */
+const menu=$('#menuMovil'),btnMenu=$('#btnMenu');
+function toggleMenu(abrir){
+ menu.classList.toggle('abierto',abrir);
+ menu.setAttribute('aria-hidden',String(!abrir));
+ btnMenu.setAttribute('aria-expanded',String(abrir));
+ document.body.style.overflow=abrir?'hidden':'';
+}
+btnMenu.addEventListener('click',()=>toggleMenu(!menu.classList.contains('abierto')));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))toggleMenu(false);});
+
+$('#anio').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
