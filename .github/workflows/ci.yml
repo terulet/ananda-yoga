@@ -477,6 +477,10 @@ jobs:
               if (isClosing) {
                 const position = stack.map((entry) => entry.name).lastIndexOf(name);
                 if (position === -1) {
+                  // En SVG, <circle/> y <circle></circle> son igual de válidos. Como
+                  // los elementos vacíos no se apilan, su cierre explícito llega aquí
+                  // sin pareja: no es un error, se ignora.
+                  if (EMPTY_FOREIGN_ELEMENTS.has(name)) continue;
                   errors.push(`línea ${lineOf(start)}: </${name}> sin apertura`);
                   continue;
                 }
