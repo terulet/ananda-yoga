@@ -182,6 +182,14 @@ const SALA_DEMO = 'Sala principal';
 export function buildDemoSeed() {
   const ts = nowISO();
   const hoy = todayISO();
+  // Las series arrancan tres semanas atrás, en lunes: así la semana en curso sale
+  // completa en la web y el panel se parece a un centro que ya lleva tiempo abierto.
+  const inicioSeries = (() => {
+    const d = new Date(`${hoy}T00:00:00`);
+    const diaISO = d.getDay() === 0 ? 7 : d.getDay();
+    d.setDate(d.getDate() - (diaISO - 1) - 21);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  })();
 
   const practices = PRACTICAS_DEMO.map((p, i) => ({
     id: newId(),
@@ -244,7 +252,7 @@ export function buildDemoSeed() {
       color_variant: practice.color_variant,
       status: 'active',
       visible: true,
-      start_date: hoy,
+      start_date: inicioSeries,
       end_date: null,
       notes: 'Horario de demostración, sin validar.',
       created_at: ts,

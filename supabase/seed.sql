@@ -143,7 +143,8 @@ select
   p.color_variant,
   'active',
   true,
-  current_date,
+  -- Tres semanas atrás, en lunes: así la semana en curso sale completa en la web.
+  date_trunc('week', current_date)::date - 21,
   'DEMOSTRACIÓN: horario de ejemplo no validado por la propietaria.'
 from demo d
 join public.practices p on p.slug = d.practice_slug

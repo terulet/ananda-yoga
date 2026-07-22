@@ -70,6 +70,7 @@ const CONSULTA_PUBLICADA =
 
 /** Avisos breves en castellano. `null` cuando el dato viene fresco de la red. */
 const AVISOS = Object.freeze({
+  demo: 'Vista de demostración: horario publicado desde el panel en este mismo navegador.',
   cache: 'Mostrando el último horario guardado en este dispositivo.',
   cacheVieja: 'Mostrando un horario guardado hace tiempo. Confírmalo con el centro.',
   estatico: 'Mostrando el horario de la última publicación disponible.',
@@ -285,7 +286,13 @@ function leeDeCache() {
     ? Number(entrada.guardadoEn)
     : Date.parse((entrada && entrada.publishedAt) || snapshot.publishedAt || '');
 
-  return { snapshot, guardadoEn: Number.isFinite(marca) ? marca : 0 };
+  return {
+    snapshot,
+    guardadoEn: Number.isFinite(marca) ? marca : 0,
+    // Lo escribe el panel en modo demostración: sirve para no advertir de nada
+    // cuando lo guardado es, de hecho, lo más reciente que existe.
+    origen: entrada && entrada.origen ? entrada.origen : null,
+  };
 }
 
 /** ¿La entrada guardada sigue estando al día? */
@@ -337,6 +344,11 @@ async function resuelveHorario() {
 
   const enCache = leeDeCache();
   if (esCacheReciente(enCache)) {
+    // El panel en modo demostración publica en esta misma clave. Si la entrada viene
+    // de ahí, es lo más reciente que existe: no tiene sentido advertir de nada.
+    if (enCache.origen === 'demo') {
+      return { snapshot: enCache.snapshot, origen: 'demo', aviso: AVISOS.demo };
+    }
     return { snapshot: enCache.snapshot, origen: 'cache', aviso: AVISOS.cache };
   }
 
