@@ -26,6 +26,35 @@ de construir nada encima. No se rediseñó nada; es trabajo ya validado.
 
 *(se completa al cierre)*
 
+## 1.b Bitácora en curso
+
+| Hecho | Estado |
+|---|---|
+| Rama `feat/admin-horarios` creada y subida | ✅ |
+| Sitio público restaurado a la versión aprobada | ✅ commit `a42537c` |
+| Contrato de datos (normativo) | ✅ `docs/CONTRATO-DATOS.md` |
+| Documentación técnica (4 docs) + guía propietaria + README | ✅ |
+| Migraciones SQL (esquema, RLS, funciones) + semilla | ✅ |
+| Núcleo lógico `schedule-core.js` (1.340 líneas) | ✅ probado con humo |
+| Repositorios (interfaz + Supabase + local + demo) | ✅ |
+| Web pública consumiendo horario publicado | ✅ commit `fd018be`, verificado en navegador |
+| Panel `/admin/` | ⏳ en construcción |
+| Capa `js/public/schedule-data.js` | ⏳ |
+| Tests | ⏳ |
+| CI | ⏳ |
+
+Prueba de humo del núcleo (ejecutada, salida real):
+
+```
+1. sesiones generadas: 3 → 2026-07-22, 2026-07-29, 2026-08-05
+2. 29-jul estado: cancelled  motivo: Festivo
+3. canceladas por cierre: 1 de 3
+4. próxima tras 22-jul: "2026-07-22"
+5. semana de 2026-07-22: {"from":"2026-07-20","to":"2026-07-26"}
+6. validación clase vacía: mensajes en castellano por campo
+7. snapshot: version,publishedAt,range,practices,sessions,closures,events
+```
+
 ---
 
 ## 2. Arquitectura implementada

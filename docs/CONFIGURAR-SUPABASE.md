@@ -63,12 +63,15 @@ ls -1 supabase/migrations
 
 El orden es el alfabético del nombre de archivo, y se corresponde con:
 
-| Orden | Contenido |
-|---|---|
-| 1.ª | Esquema: tablas, tipos, restricciones e índices del contrato de datos |
-| 2.ª | RLS: activación y políticas por rol |
-| 3.ª | Funciones y disparadores: `updated_at`, publicación, auditoría |
-| seed | Prácticas, profesoras y clases de **demostración** (no validadas) |
+| Orden | Archivo | Contenido |
+|---|---|---|
+| 1.º | `0001_schema.sql` | Tablas, tipos, restricciones e índices del contrato de datos |
+| 2.º | `0002_rls.sql` | Activación de RLS y políticas por rol |
+| 3.º | `0003_functions.sql` | Funciones y disparadores: `updated_at`, publicación, auditoría |
+| 4.º | `seed.sql` | Prácticas, profesoras y clases de **demostración** (no validadas). Opcional |
+
+Si al listar la carpeta aparecen archivos con nombres distintos a estos, manda el orden
+alfabético real de la carpeta, no esta tabla.
 
 ### Camino A · SQL Editor (recomendado)
 
@@ -161,14 +164,20 @@ detallado en `docs/SEGURIDAD.md` §7.
 2. Copiar:
    - **Project URL** → algo como `https://abcdefghijklmno.supabase.co`
    - **anon public** (en *Project API keys*) → una cadena larga que empieza por `eyJ…`
-3. Abrir `js/config/supabase-config.js` y sustituir **solo los valores**, sin cambiar los
-   nombres de las exportaciones:
+3. Abrir `js/config/supabase-config.js` y rellenar **solo los dos valores**, sin cambiar
+   el nombre de la exportación ni el de las propiedades. El archivo llega con las dos
+   cadenas vacías, que es lo que activa el modo demostración:
 
 ```js
 // js/config/supabase-config.js
-export const SUPABASE_URL = 'https://abcdefghijklmno.supabase.co';
-export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…';
+export const supabaseConfig = {
+  url: 'https://abcdefghijklmno.supabase.co',
+  anonKey: 'eyJ…',   // la clave real es muy larga: tres bloques separados por puntos
+};
 ```
+
+`js/config/supabase-config.example.js` es la plantilla de referencia: no se toca, sirve
+para recordar la forma del archivo si alguien lo estropea.
 
 > ⚠️ **Copia la clave `anon public`, nunca la `service_role`.** La `service_role` se salta
 > todas las políticas de seguridad y no debe salir jamás del panel de Supabase. Si la
@@ -222,7 +231,7 @@ where schemaname = 'public' and rowsecurity = false;
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| El panel sigue diciendo «modo demostración» | `supabase-config.js` conserva los valores de marcador, o el navegador tiene el archivo en caché | Revisar el archivo y recargar con `Ctrl` + `F5` |
+| El panel sigue diciendo «modo demostración» | `url` o `anonKey` siguen vacíos, o el navegador tiene el archivo en caché | Revisar el archivo y recargar con `Ctrl` + `F5` |
 | `Invalid login credentials` | Contraseña mal copiada, o el usuario no se creó con *Auto Confirm* | Restablecer la contraseña en *Authentication → Users → …→ Send password recovery*, o borrar el usuario y recrearlo marcando **Auto Confirm User** |
 | Entra, pero todas las listas salen vacías | Falta la fila en `profiles`, o el rol no está bien | Ejecutar de nuevo el SQL del Paso 4 y comprobar con `select * from public.profiles;` |
 | `new row violates row-level security policy` | El rol del usuario no permite esa operación | Comprobar la tabla de permisos de `docs/SEGURIDAD.md` §4 y el valor de `profiles.role` |

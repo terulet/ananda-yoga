@@ -22,7 +22,8 @@
 
 export const supabaseConfig = {
   url: 'https://xxxxxxxxxxxxxxxxxxxx.supabase.co',
-  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.PEGA_AQUI_TU_ANON_KEY.firma',
+  // La clave real empieza por «eyJ» y es muy larga (tres bloques separados por puntos).
+  anonKey: 'PEGA_AQUI_TU_ANON_KEY',
 };
 
 export default supabaseConfig;
