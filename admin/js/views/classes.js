@@ -1564,7 +1564,7 @@ export async function montar(contenedor, ctx = {}) {
       el(
         'div',
         { class: 'horarios-cabecera__textos' },
-        el('h2', { class: 'titulo-vista', text: 'Horarios' }),
+        el('h1', { class: 'titulo-vista', text: 'Horarios' }),
         el('p', {
           class: 'entradilla',
           text: 'Las clases que se repiten cada semana. Aquí se cambian el día, la hora, la profesora y todo lo demás.',

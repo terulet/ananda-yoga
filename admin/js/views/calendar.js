@@ -1926,7 +1926,7 @@ export async function montar(contenedor, ctx = {}) {
       el(
         'header',
         { class: 'cal-cabecera' },
-        el('h2', { class: 'cal-titulo', text: 'Calendario' }),
+        el('h1', { class: 'cal-titulo titulo-vista', text: 'Calendario' }),
         el('p', {
           class: 'cal-intro',
           text:

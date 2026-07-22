@@ -735,7 +735,7 @@ export async function montar(contenedor, ctx = {}) {
       el(
         'div',
         null,
-        el('h2', { class: 'eventos-titulo', text: 'Eventos' }),
+        el('h1', { class: 'eventos-titulo titulo-vista', text: 'Eventos' }),
         el('p', {
           class: 'eventos-intro',
           text: 'Talleres, baños de sonido y encuentros puntuales. Los precios son informativos: la web no cobra ni reserva plazas.',

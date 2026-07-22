@@ -398,7 +398,11 @@ function pintarAvisoModo(repo) {
     mostrar(dom.avisoModo, false);
     return;
   }
-  dom.avisoModo.textContent = repo?.aviso || AVISO_DEMOSTRACION;
+  // Un solo mensaje corto: el repositorio y la semilla traen textos largos que,
+  // encadenados, ocupaban media pantalla y repetían la misma idea dos veces.
+  dom.avisoModo.textContent =
+    'Modo demostración: los cambios se guardan solo en este navegador y los datos ' +
+    'son de ejemplo, sin validar por la propietaria.';
   if (!dom.avisoModo.getAttribute('role')) dom.avisoModo.setAttribute('role', 'status');
   mostrar(dom.avisoModo, true);
 }

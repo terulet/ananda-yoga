@@ -822,7 +822,7 @@ export async function montar(contenedor, ctx = {}) {
   const cabecera = el(
     'header',
     { class: 'res-cabecera' },
-    el('h2', { class: 'res-cabecera__titulo', text: 'Resumen' }),
+    el('h1', { class: 'res-cabecera__titulo titulo-vista', text: 'Resumen' }),
     el('p', {
       class: 'res-cabecera__intro',
       text: `${saludo()}${nombreCorto(ctx) ? `, ${nombreCorto(ctx)}` : ''}. Aquí ves de un vistazo lo que viene, lo que está cancelado y lo que te queda por publicar.`,

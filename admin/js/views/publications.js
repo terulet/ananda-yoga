@@ -598,7 +598,7 @@ export async function montar(contenedor, ctx = {}) {
     const bloque = el(
       'section',
       { class: ['pub-bloque', hayCambios || nunca ? 'pub-bloque--atencion' : null] },
-      el('h2', { class: 'pub-titulo', text: 'Publicaciones' }),
+      el('h1', { class: 'pub-titulo titulo-vista', text: 'Publicaciones' }),
       el('p', { class: 'pub-titular', text: titular }),
       nunca
         ? el('p', {
