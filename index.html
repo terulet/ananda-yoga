@@ -319,7 +319,27 @@ section{position:relative;padding-block:clamp(72px,9vw,120px)}
 .sesion .plazas.pocas{color:#C77B2B}
 .sesion .plazas.llena{color:var(--texto-tenue)}
 .sesion.apagada{opacity:.22;pointer-events:none;filter:saturate(.2)}
+/* sesión cancelada: se sigue viendo, pero se lee como anulada */
+.sesion.cancelada{background:var(--nube);border-style:dashed}
+.sesion.cancelada .nombre,.sesion.cancelada .hora{text-decoration:line-through;opacity:.65}
+.sesion.cancelada .cir.on{background:var(--texto-tenue);border-color:var(--texto-tenue)}
 .sesion-vacia{font-size:12px;color:var(--texto-tenue);text-align:center;padding:14px 6px;font-style:italic}
+.ficha-cancelada{margin:0 0 4px;padding:12px 14px;border-radius:14px;
+  background:#FBF1E2;color:#8A5A16;font-size:13.5px;font-weight:600}
+/* aviso discreto cuando el horario mostrado no es el más reciente */
+.aviso-datos{display:flex;align-items:center;gap:9px;margin-top:18px;padding:10px 14px;
+  border-radius:14px;background:var(--nube-2);border:1px solid rgba(2,89,174,.12);
+  font-size:12.5px;color:var(--texto-suave)}
+.aviso-datos::before{content:"◔";color:var(--agua);font-size:15px}
+.aviso-datos[hidden]{display:none}
+/* carga del horario */
+.horario-cargando{display:flex;align-items:center;gap:10px;justify-content:center;
+  padding:22px 0;font-size:13px;color:var(--texto-tenue)}
+.horario-cargando i{width:8px;height:8px;border-radius:50%;background:var(--agua);opacity:.35;
+  animation:latido 1.4s ease-in-out infinite}
+.horario-cargando i:nth-child(2){animation-delay:.2s}
+.horario-cargando i:nth-child(3){animation-delay:.4s}
+@keyframes latido{40%{opacity:1;transform:scale(1.3)}}
 .horario-lista{display:none;flex-direction:column;gap:10px}
 .nota-horario{margin-top:26px;font-size:13px;color:var(--texto-tenue);display:flex;flex-wrap:wrap;gap:6px 22px}
 .nota-horario b{color:var(--texto-suave)}
@@ -765,6 +785,7 @@ html.quieto .velo{display:none}
     </div>
     <div class="horario-grid" id="gridHorario"></div>
     <div class="horario-lista" id="listaHorario"></div>
+    <p class="aviso-datos" id="avisoDatos" hidden role="status"></p>
     <p class="nota-horario reveal">
       <span><b>Masajes:</b> con cita previa, fuera del horario de clases.</span>
       <span><b>*</b> Condiciones de la clase de prueba pendientes de confirmar.</span>
@@ -972,6 +993,7 @@ html.quieto .velo{display:none}
     <div class="ficha-fila"><b>Imparte</b><p>Equipo Ananda · <em style="font-size:12.5px">profesorado por confirmar en el horario real</em></p></div>
     <div class="ficha-fila"><b>Próximas fechas</b>
       <div class="proximas" id="fichaProximas"></div></div>
+    <p class="ficha-cancelada" id="fichaAvisoCancelada" hidden></p>
     <div class="ficha-fila" id="fichaReservaCaja"><b>Reserva rápida</b>
       <form id="formReserva" novalidate>
         <input type="text" id="resNombre" placeholder="Tu nombre" required>
@@ -1019,8 +1041,13 @@ if(_params.has('noche'))document.documentElement.classList.add('noche');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches
   ||document.documentElement.classList.contains('quieto');
 
-/* ══════════ DATOS DE EJEMPLO (sustituir por el calendario real) ══════════ */
-const PRACTICAS={
+/* ══════════ DATOS ══════════
+   El horario real llega de la capa de datos (js/public/schedule-data.js), que lee
+   ÚNICAMENTE la versión publicada desde el panel. Lo de aquí abajo es el último
+   recurso: si no hay red, ni caché, ni el JSON versionado (por ejemplo al abrir el
+   archivo con file://), la web sigue mostrando un horario coherente.
+   DATOS DE EJEMPLO NO VALIDADOS por la propietaria.                              */
+const PRACTICAS_BASE={
  hatha:{n:'Hatha Yoga',g:'equilibrar',int:2,d:'La raíz de la práctica: posturas sostenidas, respiración consciente y un ritmo amable que construye fuerza y serenidad a la vez.',q:'Para casi cualquier persona, también si es tu primera vez.'},
  vinyasa:{n:'Hatha Vinyasa',g:'activar',int:3,d:'El movimiento se encadena con la respiración: cada inhalación abre, cada exhalación asienta. Dinámico sin dejar de ser consciente.',q:'Si ya conoces las posturas básicas y te apetece fluir.'},
  flow:{n:'Hatha Flow',g:'activar',int:3,d:'Secuencias fluidas y continuas que despiertan el cuerpo y encienden la energía sin perder la escucha interna.',q:'Para activarte y sudar con presencia.'},
@@ -1031,7 +1058,7 @@ const PRACTICAS={
  nidra:{n:'Yoga Nidra',g:'calmar',int:1,d:'El «sueño consciente»: una relajación guiada, tumbada e inmóvil, que descansa tanto como varias horas de sueño.',q:'Si te cuesta desconectar o descansar de verdad.'},
  sonoterapia:{n:'Sonoterapia',g:'calmar',int:1,d:'Cuencos, gong y voz. La vibración del sonido envuelve el cuerpo y lo lleva a un estado de calma profunda.',q:'Para calmar la mente cuando pensar ya no ayuda.'}
 };
-const SESIONES=[
+const SEMANA_BASE=[
  {dia:1,h:'09:30',k:'hatha',dur:75,libres:5},{dia:1,h:'18:30',k:'flow',dur:60,libres:4},{dia:1,h:'20:00',k:'yin',dur:75,libres:7},
  {dia:2,h:'09:30',k:'vinyasa',dur:60,libres:6},{dia:2,h:'17:30',k:'terapeutico',dur:75,libres:3},{dia:2,h:'19:30',k:'meditacion',dur:45,libres:9},
  {dia:3,h:'09:30',k:'hatha',dur:75,libres:2},{dia:3,h:'18:30',k:'vinyasa',dur:60,libres:5},{dia:3,h:'20:00',k:'restaurativo',dur:75,libres:8},
@@ -1039,13 +1066,9 @@ const SESIONES=[
  {dia:5,h:'09:30',k:'hatha',dur:75,libres:6},{dia:5,h:'18:00',k:'yin',dur:75,libres:3},{dia:5,h:'19:45',k:'sonoterapia',dur:60,libres:0},
  {dia:6,h:'10:00',k:'flow',dur:60,libres:7},{dia:6,h:'11:30',k:'meditacion',dur:45,libres:12}
 ];
-const GRUPOS=[
- {g:'activar',v:'Activar',f:'Para despertar la energía',ks:['flow','vinyasa']},
- {g:'equilibrar',v:'Equilibrar',f:'Para volver al centro',ks:['hatha']},
- {g:'cuidar',v:'Cuidar',f:'Para escuchar lo que duele',ks:['terapeutico']},
- {g:'soltar',v:'Soltar',f:'Para dejar de sostenerlo todo',ks:['yin','restaurativo']},
- {g:'calmar',v:'Calmar',f:'Para hacer silencio dentro',ks:['meditacion','nidra','sonoterapia']}
-];
+/* Los grupos («Activar», «Soltar»…) ya no se listan a mano: se derivan de la
+   intención de cada práctica con gruposDesde(), para que el panel pueda añadir
+   prácticas nuevas sin tocar el código de la web.                              */
 const INTENCIONES={
  activar:{ks:['flow','vinyasa'],tinte:'-10deg'},
  soltar:{ks:['yin','restaurativo'],tinte:'8deg'},
@@ -1069,6 +1092,75 @@ const VIDEOS=[
 ];
 const DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 const DIAS_L=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+
+/* ══════════ ESTADO DEL HORARIO ══════════
+   PRACTICAS y SESIONES dejan de ser constantes: son el estado vivo que alimenta el
+   horario, las fichas y el recomendador. SESIONES contiene sesiones CON FECHA, de
+   modo que se pueden mostrar cancelaciones, cambios de hora y cierres del centro. */
+let PRACTICAS={...PRACTICAS_BASE};
+let SESIONES=[];
+let GRUPOS=gruposDesde(PRACTICAS);
+let origenDatos='base';   // 'supabase' | 'cache' | 'estatico' | 'base'
+let ioListo=false;        // ¿ya se creó el observador de animaciones de entrada?
+
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const diaISO=d=>d.getDay()===0?7:d.getDay();
+
+/** Agrupa las prácticas por intención, conservando el orden y los textos de marca. */
+function gruposDesde(practicas){
+ const meta=[
+  {g:'activar',v:'Activar',f:'Para despertar la energía'},
+  {g:'equilibrar',v:'Equilibrar',f:'Para volver al centro'},
+  {g:'cuidar',v:'Cuidar',f:'Para escuchar lo que duele'},
+  {g:'soltar',v:'Soltar',f:'Para dejar de sostenerlo todo'},
+  {g:'calmar',v:'Calmar',f:'Para hacer silencio dentro'}
+ ];
+ return meta.map(m=>({...m,ks:Object.keys(practicas).filter(k=>practicas[k].g===m.g)}))
+            .filter(m=>m.ks.length);
+}
+
+/** Expande el patrón semanal de reserva a sesiones con fecha (8 semanas).
+    Arranca en el lunes de esta semana para que la rejilla semanal salga completa. */
+function sesionesDesdeBase(){
+ const inicio=new Date();inicio.setHours(0,0,0,0);
+ inicio.setDate(inicio.getDate()-(diaISO(inicio)-1));
+ const out=[];
+ for(let add=0;add<56;add++){
+  const d=new Date(inicio);d.setDate(d.getDate()+add);
+  const dia=diaISO(d),f=iso(d);
+  SEMANA_BASE.filter(s=>s.dia===dia).forEach(s=>out.push({
+   id:s.k+':'+f+':'+s.h,fecha:f,dia,h:s.h,k:s.k,dur:s.dur,
+   libres:s.libres,estado:s.libres===0?'waitlist':'scheduled',motivo:null,
+   titulo:(PRACTICAS[s.k]||{}).n||s.k
+  }));
+ }
+ return out.sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.h.localeCompare(b.h));
+}
+
+/** Traduce la instantánea publicada al estado interno del sitio. */
+function aplicaSnapshot(snap){
+ if(!snap||!Array.isArray(snap.sessions)||!snap.sessions.length)return false;
+ const pr={};
+ (snap.practices||[]).forEach(p=>{pr[p.slug]={
+  n:p.name,g:p.intention,int:p.intensity||2,
+  d:p.fullDescription||p.shortDescription||'',q:p.shortDescription||''};});
+ // conserva los textos de marca si la instantánea no los trae
+ Object.keys(PRACTICAS_BASE).forEach(k=>{
+  if(pr[k]){pr[k].d=pr[k].d||PRACTICAS_BASE[k].d;pr[k].q=pr[k].q||PRACTICAS_BASE[k].q;}
+ });
+ if(!Object.keys(pr).length)return false;
+ PRACTICAS=pr;
+ GRUPOS=gruposDesde(PRACTICAS);
+ SESIONES=snap.sessions.filter(s=>PRACTICAS[s.practiceSlug]).map(s=>({
+  id:s.id,fecha:s.date,dia:s.weekday,h:(s.startTime||'').slice(0,5),
+  k:s.practiceSlug,dur:s.durationMin,
+  libres:(s.spotsAvailable===null||s.spotsAvailable===undefined)?null:s.spotsAvailable,
+  estado:s.status||'scheduled',motivo:s.reason||null,
+  titulo:s.title||PRACTICAS[s.practiceSlug].n
+ })).sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.h.localeCompare(b.h));
+ return true;
+}
+SESIONES=sesionesDesdeBase();
 
 /* ══════════ MANDALA GENERATIVO (sustituto provisional del logo vectorizado) ══════════ */
 const NS='http://www.w3.org/2000/svg';
@@ -1265,16 +1357,22 @@ $('#btnDescubrir').addEventListener('click',()=>{
   setTimeout(()=>o.classList.remove('destello'),1200);},i*120));
 });
 /* ══════════ UTILIDADES DE FECHA ══════════ */
+/** Convierte una sesión con fecha en objeto Date (hora de inicio). */
+function fechaDe(s){
+ const[a,m,d]=s.fecha.split('-').map(Number),[hh,mm]=s.h.split(':').map(Number);
+ return new Date(a,m-1,d,hh,mm,0,0);
+}
+/** Próximas n sesiones de una práctica, ya descartadas las canceladas. */
 function proximas(k,n){
- const ahora=new Date(),res=[];
- for(let add=0;add<15&&res.length<n*2;add++){
-  const d=new Date(ahora);d.setDate(d.getDate()+add);
-  const dia=d.getDay()===0?7:d.getDay();
-  SESIONES.forEach(s=>{if(s.k!==k||s.dia!==dia)return;
-   const[hh,mm]=s.h.split(':').map(Number),f=new Date(d);f.setHours(hh,mm,0,0);
-   if(f>ahora)res.push({s,f});});
- }
- return res.sort((a,b)=>a.f-b.f).slice(0,n);
+ const ahora=new Date();
+ return SESIONES.filter(s=>s.k===k&&s.estado!=='cancelled'&&fechaDe(s)>ahora)
+   .slice(0,n).map(s=>({s,f:fechaDe(s)}));
+}
+/** Lunes de la semana de una fecha, en ISO. */
+function lunesDe(d){
+ const x=new Date(d);x.setHours(0,0,0,0);
+ x.setDate(x.getDate()-(diaISO(x)-1));
+ return iso(x);
 }
 function etiquetaDia(f){
  const hoy=new Date();hoy.setHours(0,0,0,0);
@@ -1282,65 +1380,92 @@ function etiquetaDia(f){
  const dif=Math.round((d-hoy)/864e5);
  return dif===0?'Hoy':dif===1?'Mañana':DIAS[f.getDay()]+' '+f.getDate();
 }
-function plazasTxt(libres){
- return libres===0?{t:'Lista de espera',c:'llena'}
-  :libres<=3?{t:'Quedan '+libres,c:'pocas'}:{t:libres+' plazas',c:''};
+function plazasTxt(s){
+ if(s.estado==='cancelled')return{t:s.motivo?'Cancelada · '+s.motivo:'Cancelada',c:'llena'};
+ if(s.libres===null||s.libres===undefined)return{t:'Plazas disponibles',c:''};
+ return s.libres===0?{t:'Lista de espera',c:'llena'}
+  :s.libres<=3?{t:'Quedan '+s.libres,c:'pocas'}:{t:s.libres+' plazas',c:''};
 }
 
 /* ══════════ CÁPSULA «PRÓXIMA CLASE» ══════════ */
-(function(){
+function pintaCapsula(){
  let mejor=null;
  Object.keys(PRACTICAS).forEach(k=>{const p=proximas(k,1)[0];
   if(p&&(!mejor||p.f<mejor.f))mejor=p;});
- if(mejor)$('#capsulaTexto').textContent=
-  PRACTICAS[mejor.s.k].n+' · '+etiquetaDia(mejor.f)+' '+mejor.s.h+
-  (mejor.s.libres>0?' · '+mejor.s.libres+' plazas':' · lista de espera');
-})();
+ const cap=$('#capsulaTexto');if(!cap)return;
+ if(!mejor){cap.textContent='Consulta el horario de esta semana';return;}
+ const pl=mejor.s.libres;
+ cap.textContent=(PRACTICAS[mejor.s.k]||{n:mejor.s.titulo}).n+' · '+
+  etiquetaDia(mejor.f)+' '+mejor.s.h+
+  (pl===null||pl===undefined?'':pl>0?' · '+pl+' plazas':' · lista de espera');
+}
 
 /* ══════════ GRUPOS DE PRÁCTICAS ══════════ */
-$('#grupos').innerHTML=GRUPOS.map(g=>
- '<article class="grupo reveal"><h3 class="verbo"><i></i>'+g.v+'</h3>'+
- '<p class="frase">'+g.f+'</p><ul>'+
- g.ks.map(k=>{const p=proximas(k,1)[0];
-  return '<li><button data-ficha="'+k+'">'+PRACTICAS[k].n+
-   '<small>'+(p?etiquetaDia(p.f)+' '+p.s.h:'')+'</small></button></li>';}).join('')+
- '</ul><button class="ver-clases" data-grupo="'+g.g+'">Ver sus clases en el horario →</button></article>').join('');
+function pintaGrupos(){
+ // en el primer pintado dejamos que la animación de entrada haga su trabajo;
+ // al repintar con datos nuevos, el observador ya pasó, así que se muestran directas
+ const cls='grupo reveal'+(ioListo?' visible':'');
+ $('#grupos').innerHTML=GRUPOS.map(g=>
+  '<article class="'+cls+'"><h3 class="verbo"><i></i>'+g.v+'</h3>'+
+  '<p class="frase">'+g.f+'</p><ul>'+
+  g.ks.map(k=>{const p=proximas(k,1)[0];
+   return '<li><button data-ficha="'+k+'">'+PRACTICAS[k].n+
+    '<small>'+(p?etiquetaDia(p.f)+' '+p.s.h:'')+'</small></button></li>';}).join('')+
+  '</ul><button class="ver-clases" data-grupo="'+g.g+'">Ver sus clases en el horario →</button></article>').join('');
+}
 
 /* ══════════ HORARIO ══════════ */
 let filtro=null, tab='hoy';
-const hoyDia=(new Date()).getDay()===0?7:(new Date()).getDay();
+const hoyISO=iso(new Date()), hoyDia=diaISO(new Date());
+const manISO=(()=>{const d=new Date();d.setDate(d.getDate()+1);return iso(d);})();
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function cardSesion(s,idx){
- const p=PRACTICAS[s.k],pl=plazasTxt(s.libres);
- return '<button class="sesion" data-idx="'+idx+'">'+
-  '<span class="s-cab"><span class="nombre">'+p.n+'</span><span class="hora">'+s.h+'</span></span>'+
+ const p=PRACTICAS[s.k]||{n:s.titulo,int:2},pl=plazasTxt(s);
+ const cancelada=s.estado==='cancelled';
+ return '<button class="sesion'+(cancelada?' cancelada':'')+'" data-idx="'+idx+'"'+
+  (cancelada?' aria-label="'+esc(p.n)+', '+s.h+', cancelada"':'')+'>'+
+  '<span class="s-cab"><span class="nombre">'+esc(p.n)+'</span>'+
+   '<span class="hora">'+esc(s.h)+'</span></span>'+
   '<span class="int-fila" aria-label="Intensidad '+p.int+' de 3">'+
    [1,2,3].map(i=>'<i class="cir'+(i<=p.int?' on':'')+'"></i>').join('')+'</span>'+
   '<span class="s-pie"><span>'+s.dur+' min</span>'+
-   '<span class="plazas '+pl.c+'">'+pl.t+'</span></span></button>';
+   '<span class="plazas '+pl.c+'">'+esc(pl.t)+'</span></span></button>';
 }
 function pintaHorario(){
- // grid escritorio
+ const idx=new Map();SESIONES.forEach((s,i)=>idx.set(s,i));
+ // rejilla de escritorio: la semana en curso, con sus fechas reales
+ const lunes=lunesDe(new Date());
+ const finSemana=(()=>{const[a,m,d]=lunes.split('-').map(Number);
+  const x=new Date(a,m-1,d+6);return iso(x);})();
+ const semana=SESIONES.filter(s=>s.fecha>=lunes&&s.fecha<=finSemana);
  $('#gridHorario').innerHTML=[1,2,3,4,5,6].map(d=>{
-  const delDia=SESIONES.map((s,i)=>({s,i})).filter(x=>x.s.dia===d)
-    .sort((a,b)=>a.s.h.localeCompare(b.s.h));
+  const delDia=semana.filter(s=>s.dia===d).sort((a,b)=>a.h.localeCompare(b.h));
+  const fechaDia=delDia.length?delDia[0].fecha:null;
+  const esHoy=fechaDia===hoyISO||(!fechaDia&&d===hoyDia);
   return '<div class="dia-col"><h4>'+DIAS_L[d===7?0:d].slice(0,3)+
-   (d===hoyDia?'<b>Hoy</b>':'<b>&nbsp;</b>')+'</h4>'+
-   delDia.map(x=>cardSesion(x.s,x.i)).join('')+'</div>';
+   (esHoy?'<b>Hoy</b>':'<b>&nbsp;</b>')+'</h4>'+
+   (delDia.length?delDia.map(s=>cardSesion(s,idx.get(s))).join('')
+     :'<p class="sesion-vacia">—</p>')+'</div>';
  }).join('');
- // lista móvil
- let items=SESIONES.map((s,i)=>({s,i}));
- if(tab==='hoy')items=items.filter(x=>x.s.dia===hoyDia);
- if(tab==='manana'){const m=hoyDia===7?1:hoyDia+1;items=items.filter(x=>x.s.dia===(m>6?1:m));}
- if(filtro)items=items.filter(x=>filtro.has(x.s.k));
- items.sort((a,b)=>((a.s.dia-hoyDia+7)%7)-((b.s.dia-hoyDia+7)%7)||a.s.h.localeCompare(b.s.h));
+ // lista de móvil: hoy / mañana / resto de la semana
+ let items=SESIONES.slice();
+ if(tab==='hoy')items=items.filter(s=>s.fecha===hoyISO);
+ else if(tab==='manana')items=items.filter(s=>s.fecha===manISO);
+ else items=items.filter(s=>s.fecha>=hoyISO&&s.fecha<=finSemana);
+ if(filtro)items=items.filter(s=>filtro.has(s.k));
  $('#listaHorario').innerHTML=items.length?
-  items.map(x=>cardSesion(x.s,x.i)).join('')
-  :'<p class="sesion-vacia">Hoy no hay clases programadas. Los masajes se atienden con cita previa ✿</p>';
- // atenuar en el grid lo que no encaja con el filtro
+  items.map(s=>cardSesion(s,idx.get(s))).join('')
+  :'<p class="sesion-vacia">'+(tab==='hoy'
+    ?'Hoy no hay clases programadas. Los masajes se atienden con cita previa ✿'
+    :'No hay clases que encajen con este filtro.')+'</p>';
+ // atenuar en la rejilla lo que no encaja con el filtro
  if(filtro)$$('#gridHorario .sesion').forEach(b=>{
-  b.classList.toggle('apagada',!filtro.has(SESIONES[+b.dataset.idx].k));});
+  const s=SESIONES[+b.dataset.idx];
+  b.classList.toggle('apagada',!s||!filtro.has(s.k));});
 }
-pintaHorario();
+/** Repinta todo lo que depende del horario. */
+function refrescaHorario(){pintaCapsula();pintaGrupos();pintaHorario();}
+refrescaHorario();
 function marcaChips(g){
  $$('#chipsIntencion .chip').forEach(c=>c.classList.toggle('activa',c.dataset.g===g));
 }
@@ -1381,14 +1506,21 @@ function abreFicha(k,ses){
  $('#fichaTitulo').textContent=p.n;
  $('#fichaDesc').textContent=p.d;
  $('#fichaQuien').textContent=p.q;
- $('#fichaInt').innerHTML=[1,2,3].map(i=>'<i class="'+(i<=p.int?'on':'')+'"></i>').join('')+
-  '<small>'+['suave','media','dinámica'][p.int-1]+'</small>';
+ const nivel=Math.min(3,Math.max(1,p.int||2));
+ $('#fichaInt').innerHTML=[1,2,3].map(i=>'<i class="'+(i<=nivel?'on':'')+'"></i>').join('')+
+  '<small>'+['suave','media','dinámica'][nivel-1]+'</small>';
  $('#fichaProximas').innerHTML=proximas(k,3).map(x=>{
-  const pl=plazasTxt(x.s.libres);
-  return '<div class="prox"><b>'+etiquetaDia(x.f)+' · '+x.s.h+'</b><span>'+x.s.dur+' min · '+pl.t+'</span></div>';
- }).join('')||'<div class="prox"><b>Con cita previa</b></div>';
+  const pl=plazasTxt(x.s);
+  return '<div class="prox"><b>'+etiquetaDia(x.f)+' · '+x.s.h+'</b><span>'+x.s.dur+' min · '+esc(pl.t)+'</span></div>';
+ }).join('')||'<div class="prox"><b>Próximas fechas por confirmar</b></div>';
+ const cancelada=!!(ses&&ses.estado==='cancelled');
  esperaActiva=!!(ses&&ses.libres===0);
  $('#btnConfirmarReserva').textContent=esperaActiva?'Unirme a la lista de espera':'Confirmar reserva';
+ // una sesión cancelada no se puede reservar: se explica y se oculta el formulario
+ $('#fichaReservaCaja').hidden=cancelada;
+ $('#fichaAvisoCancelada').hidden=!cancelada;
+ if(cancelada)$('#fichaAvisoCancelada').textContent=
+  'Esta sesión está cancelada'+(ses.motivo?' · '+ses.motivo:'')+'. El resto de semanas se mantiene.';
  $('#formReserva').style.display='flex';$('#reservaOk').style.display='none';
  $('#resNombre').value='';$('#resContacto').value='';
  ficha.classList.add('abierta');ficha.setAttribute('aria-hidden','false');
@@ -1456,6 +1588,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{
  if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}
 }),{threshold:.12,rootMargin:'0px 0px -40px'});
 $$('.reveal').forEach(el=>io.observe(el));
+ioListo=true;
 const dots=$$('.dots-nav a');
 const ioSec=new IntersectionObserver(es=>es.forEach(x=>{
  if(x.isIntersecting)dots.forEach(d=>d.classList.toggle('activo',d.getAttribute('href')==='#'+x.target.id));
@@ -1584,6 +1717,64 @@ function viaja(hash){
 }
 
 $('#anio').textContent=new Date().getFullYear();
+
+/* ══════════ HORARIO PUBLICADO ══════════
+   La capa de datos (módulo aparte) trae la última versión PUBLICADA desde el panel.
+   Nunca lee borradores. Mientras llega, la web ya funciona con el horario de reserva;
+   si llega algo mejor, se sustituye sin recargar y sin saltos bruscos.            */
+const avisoDatos=$('#avisoDatos');
+let cargaVisible=null;
+function marcaCargando(){
+ const cont=$('#listaHorario');if(!cont||RM)return;
+ cargaVisible=setTimeout(()=>{
+  const p=document.createElement('p');
+  p.className='horario-cargando';p.id='horarioCargando';
+  p.setAttribute('role','status');
+  p.innerHTML='<i></i><i></i><i></i><span>Actualizando horario…</span>';
+  $('#horario .contenedor').insertBefore(p,$('#horario .nota-horario'));
+ },450);
+}
+function quitaCargando(){
+ clearTimeout(cargaVisible);
+ const p=$('#horarioCargando');if(p)p.remove();
+}
+let horarioResuelto=false;
+window.__anandaAplicaHorario=function(res){
+ if(horarioResuelto)return;
+ horarioResuelto=true;
+ quitaCargando();
+ const snap=res&&res.snapshot;
+ if(snap&&aplicaSnapshot(snap)){
+  origenDatos=res.origen||'estatico';
+  refrescaHorario();
+ }else{
+  origenDatos=snap?'base':'base';
+ }
+ // aviso discreto, solo cuando de verdad aporta algo al visitante
+ if(!avisoDatos)return;
+ const textos={
+  cache:'Mostrando el último horario guardado en este dispositivo. Puede que no incluya cambios muy recientes.',
+  estatico:'Mostrando el horario de la última publicación disponible.',
+  base:'Horario orientativo. Confirma los cambios recientes con el centro antes de venir.'
+ };
+ const t=textos[origenDatos];
+ if(t){avisoDatos.textContent=t;avisoDatos.hidden=false;}
+ else avisoDatos.hidden=true;
+};
+marcaCargando();
+// red de seguridad: si el módulo de datos no llega a ejecutarse (404, navegador sin
+// soporte de módulos, red caída), la web se queda con el horario de reserva y lo dice
+setTimeout(()=>window.__anandaAplicaHorario({snapshot:null,origen:'base'}),9000);
+</script>
+
+<!-- Capa de datos: módulo aparte para no bloquear el render del hero.
+     Si el navegador no soporta módulos, la web se queda con el horario de reserva. -->
+<script type="module">
+  import { cargarHorario } from './js/public/schedule-data.js';
+  cargarHorario()
+    .then(res => window.__anandaAplicaHorario && window.__anandaAplicaHorario(res))
+    .catch(() => window.__anandaAplicaHorario &&
+      window.__anandaAplicaHorario({ snapshot: null, origen: 'base', aviso: null }));
 </script>
 </body>
 </html>
