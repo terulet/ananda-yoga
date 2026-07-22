@@ -311,9 +311,9 @@ export class SupabaseScheduleRepository extends ScheduleRepository {
     // La firma de la función SQL es rollback_to_version(version_id uuid).
     const { data, error } = await this.client.rpc('rollback_to_version', { version_id: versionId });
     if (!error) {
-      const fila = Array.isArray(data) ? data[0] : data;
-      await this._audit('rollback', ENTITIES.publication, fila?.id ?? versionId, `Restaurada la versión ${fila?.version ?? ''}`.trim());
-      return fila;
+      // rollback_to_version ya deja constancia en audit_log dentro de la
+      // transacción: registrarlo también aquí duplicaría la entrada.
+      return Array.isArray(data) ? data[0] : data;
     }
     if (String(error.code) !== 'PGRST202') throw traducirError(error, 'restaurar la versión');
 
