@@ -1,7 +1,7 @@
 {
   "_aviso": "Datos de demostración no validados por la propietaria. Este archivo es solo la copia de seguridad que se muestra cuando no hay conexión con el panel. Se regenera con scripts/generar-horario-publicado.mjs.",
   "version": 0,
-  "publishedAt": "2026-07-22T08:38:29.546Z",
+  "publishedAt": "2026-07-22T09:28:26.470Z",
   "range": {
     "from": "2026-07-20",
     "to": "2026-10-11"
@@ -91,8 +91,8 @@
   ],
   "sessions": [
     {
-      "id": "07908aa0-8201-4d4c-8aa4-ea83140ba526:2026-07-20",
-      "classId": "07908aa0-8201-4d4c-8aa4-ea83140ba526",
+      "id": "8c439672-2684-458d-b93e-f4ac215c8501:2026-07-20",
+      "classId": "8c439672-2684-458d-b93e-f4ac215c8501",
       "date": "2026-07-20",
       "weekday": 1,
       "startTime": "09:30",
@@ -109,8 +109,8 @@
       "reason": null
     },
     {
-      "id": "136e5c00-9b30-4588-953f-7fcdb9b973f1:2026-07-20",
-      "classId": "136e5c00-9b30-4588-953f-7fcdb9b973f1",
+      "id": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae:2026-07-20",
+      "classId": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae",
       "date": "2026-07-20",
       "weekday": 1,
       "startTime": "18:30",
@@ -127,8 +127,8 @@
       "reason": null
     },
     {
-      "id": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d:2026-07-20",
-      "classId": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d",
+      "id": "a17e692e-3fbe-4a89-9935-26a8beced282:2026-07-20",
+      "classId": "a17e692e-3fbe-4a89-9935-26a8beced282",
       "date": "2026-07-20",
       "weekday": 1,
       "startTime": "20:00",
@@ -145,8 +145,8 @@
       "reason": null
     },
     {
-      "id": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d:2026-07-21",
-      "classId": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d",
+      "id": "ae505d01-dd75-4a66-9162-5682c2ecc9ab:2026-07-21",
+      "classId": "ae505d01-dd75-4a66-9162-5682c2ecc9ab",
       "date": "2026-07-21",
       "weekday": 2,
       "startTime": "09:30",
@@ -163,8 +163,8 @@
       "reason": null
     },
     {
-      "id": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3:2026-07-21",
-      "classId": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3",
+      "id": "879e713c-600c-4b6a-8744-857a3854db1e:2026-07-21",
+      "classId": "879e713c-600c-4b6a-8744-857a3854db1e",
       "date": "2026-07-21",
       "weekday": 2,
       "startTime": "17:30",
@@ -181,8 +181,8 @@
       "reason": null
     },
     {
-      "id": "6fbade0c-98bd-48ae-a955-56ebcd07c068:2026-07-21",
-      "classId": "6fbade0c-98bd-48ae-a955-56ebcd07c068",
+      "id": "00d44ec6-185e-4d7b-b025-37746a22ccc8:2026-07-21",
+      "classId": "00d44ec6-185e-4d7b-b025-37746a22ccc8",
       "date": "2026-07-21",
       "weekday": 2,
       "startTime": "19:30",
@@ -199,8 +199,8 @@
       "reason": null
     },
     {
-      "id": "6937f403-96d4-438a-a946-ae125e9bfc72:2026-07-22",
-      "classId": "6937f403-96d4-438a-a946-ae125e9bfc72",
+      "id": "427ef957-aaf6-41f0-bb1d-35a8b339245f:2026-07-22",
+      "classId": "427ef957-aaf6-41f0-bb1d-35a8b339245f",
       "date": "2026-07-22",
       "weekday": 3,
       "startTime": "09:30",
@@ -217,8 +217,8 @@
       "reason": null
     },
     {
-      "id": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1:2026-07-22",
-      "classId": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1",
+      "id": "e41c4a67-558e-41ce-abf7-add6e198fc95:2026-07-22",
+      "classId": "e41c4a67-558e-41ce-abf7-add6e198fc95",
       "date": "2026-07-22",
       "weekday": 3,
       "startTime": "18:30",
@@ -235,8 +235,8 @@
       "reason": null
     },
     {
-      "id": "f2862322-7650-4e66-9be1-9e64c658545b:2026-07-22",
-      "classId": "f2862322-7650-4e66-9be1-9e64c658545b",
+      "id": "13f23e8a-32d1-49a1-b710-a2b69ba8767c:2026-07-22",
+      "classId": "13f23e8a-32d1-49a1-b710-a2b69ba8767c",
       "date": "2026-07-22",
       "weekday": 3,
       "startTime": "20:00",
@@ -253,8 +253,8 @@
       "reason": null
     },
     {
-      "id": "ab954465-8472-489f-9430-5d2bcdcb5af9:2026-07-23",
-      "classId": "ab954465-8472-489f-9430-5d2bcdcb5af9",
+      "id": "9561194b-c960-4ef9-b199-de9e008ed4af:2026-07-23",
+      "classId": "9561194b-c960-4ef9-b199-de9e008ed4af",
       "date": "2026-07-23",
       "weekday": 4,
       "startTime": "09:30",
@@ -271,8 +271,8 @@
       "reason": null
     },
     {
-      "id": "e8f57999-171a-4a4f-86a2-6d3987d5afdd:2026-07-23",
-      "classId": "e8f57999-171a-4a4f-86a2-6d3987d5afdd",
+      "id": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38:2026-07-23",
+      "classId": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38",
       "date": "2026-07-23",
       "weekday": 4,
       "startTime": "18:30",
@@ -289,8 +289,8 @@
       "reason": null
     },
     {
-      "id": "b932c660-1eb1-4972-b9fc-b206af27540e:2026-07-23",
-      "classId": "b932c660-1eb1-4972-b9fc-b206af27540e",
+      "id": "94deaadc-adde-4731-a81a-4edd3cc09c1e:2026-07-23",
+      "classId": "94deaadc-adde-4731-a81a-4edd3cc09c1e",
       "date": "2026-07-23",
       "weekday": 4,
       "startTime": "20:00",
@@ -307,8 +307,8 @@
       "reason": null
     },
     {
-      "id": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0:2026-07-24",
-      "classId": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0",
+      "id": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5:2026-07-24",
+      "classId": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5",
       "date": "2026-07-24",
       "weekday": 5,
       "startTime": "09:30",
@@ -325,8 +325,8 @@
       "reason": null
     },
     {
-      "id": "4db2c03c-0a0f-4175-b4c1-792b50f2642c:2026-07-24",
-      "classId": "4db2c03c-0a0f-4175-b4c1-792b50f2642c",
+      "id": "fa810b5d-4be5-48af-a11c-7fb51308aaa6:2026-07-24",
+      "classId": "fa810b5d-4be5-48af-a11c-7fb51308aaa6",
       "date": "2026-07-24",
       "weekday": 5,
       "startTime": "18:00",
@@ -343,8 +343,8 @@
       "reason": null
     },
     {
-      "id": "90ede91e-782f-47d8-be6a-fd3a451eca39:2026-07-24",
-      "classId": "90ede91e-782f-47d8-be6a-fd3a451eca39",
+      "id": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e:2026-07-24",
+      "classId": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e",
       "date": "2026-07-24",
       "weekday": 5,
       "startTime": "19:45",
@@ -361,8 +361,8 @@
       "reason": null
     },
     {
-      "id": "d6409822-fb2c-4f5c-91f8-977bb3b1864c:2026-07-25",
-      "classId": "d6409822-fb2c-4f5c-91f8-977bb3b1864c",
+      "id": "62a55f0b-e39c-4161-9723-30944f513e5e:2026-07-25",
+      "classId": "62a55f0b-e39c-4161-9723-30944f513e5e",
       "date": "2026-07-25",
       "weekday": 6,
       "startTime": "10:00",
@@ -379,8 +379,8 @@
       "reason": null
     },
     {
-      "id": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399:2026-07-25",
-      "classId": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399",
+      "id": "db7096a2-13a8-4078-9494-1c9a930023b1:2026-07-25",
+      "classId": "db7096a2-13a8-4078-9494-1c9a930023b1",
       "date": "2026-07-25",
       "weekday": 6,
       "startTime": "11:30",
@@ -397,8 +397,8 @@
       "reason": null
     },
     {
-      "id": "07908aa0-8201-4d4c-8aa4-ea83140ba526:2026-07-27",
-      "classId": "07908aa0-8201-4d4c-8aa4-ea83140ba526",
+      "id": "8c439672-2684-458d-b93e-f4ac215c8501:2026-07-27",
+      "classId": "8c439672-2684-458d-b93e-f4ac215c8501",
       "date": "2026-07-27",
       "weekday": 1,
       "startTime": "09:30",
@@ -415,8 +415,8 @@
       "reason": null
     },
     {
-      "id": "136e5c00-9b30-4588-953f-7fcdb9b973f1:2026-07-27",
-      "classId": "136e5c00-9b30-4588-953f-7fcdb9b973f1",
+      "id": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae:2026-07-27",
+      "classId": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae",
       "date": "2026-07-27",
       "weekday": 1,
       "startTime": "18:30",
@@ -433,8 +433,8 @@
       "reason": null
     },
     {
-      "id": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d:2026-07-27",
-      "classId": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d",
+      "id": "a17e692e-3fbe-4a89-9935-26a8beced282:2026-07-27",
+      "classId": "a17e692e-3fbe-4a89-9935-26a8beced282",
       "date": "2026-07-27",
       "weekday": 1,
       "startTime": "20:00",
@@ -451,8 +451,8 @@
       "reason": null
     },
     {
-      "id": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d:2026-07-28",
-      "classId": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d",
+      "id": "ae505d01-dd75-4a66-9162-5682c2ecc9ab:2026-07-28",
+      "classId": "ae505d01-dd75-4a66-9162-5682c2ecc9ab",
       "date": "2026-07-28",
       "weekday": 2,
       "startTime": "09:30",
@@ -469,8 +469,8 @@
       "reason": null
     },
     {
-      "id": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3:2026-07-28",
-      "classId": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3",
+      "id": "879e713c-600c-4b6a-8744-857a3854db1e:2026-07-28",
+      "classId": "879e713c-600c-4b6a-8744-857a3854db1e",
       "date": "2026-07-28",
       "weekday": 2,
       "startTime": "17:30",
@@ -487,8 +487,8 @@
       "reason": null
     },
     {
-      "id": "6fbade0c-98bd-48ae-a955-56ebcd07c068:2026-07-28",
-      "classId": "6fbade0c-98bd-48ae-a955-56ebcd07c068",
+      "id": "00d44ec6-185e-4d7b-b025-37746a22ccc8:2026-07-28",
+      "classId": "00d44ec6-185e-4d7b-b025-37746a22ccc8",
       "date": "2026-07-28",
       "weekday": 2,
       "startTime": "19:30",
@@ -505,8 +505,8 @@
       "reason": null
     },
     {
-      "id": "6937f403-96d4-438a-a946-ae125e9bfc72:2026-07-29",
-      "classId": "6937f403-96d4-438a-a946-ae125e9bfc72",
+      "id": "427ef957-aaf6-41f0-bb1d-35a8b339245f:2026-07-29",
+      "classId": "427ef957-aaf6-41f0-bb1d-35a8b339245f",
       "date": "2026-07-29",
       "weekday": 3,
       "startTime": "09:30",
@@ -523,8 +523,8 @@
       "reason": null
     },
     {
-      "id": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1:2026-07-29",
-      "classId": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1",
+      "id": "e41c4a67-558e-41ce-abf7-add6e198fc95:2026-07-29",
+      "classId": "e41c4a67-558e-41ce-abf7-add6e198fc95",
       "date": "2026-07-29",
       "weekday": 3,
       "startTime": "18:30",
@@ -541,8 +541,8 @@
       "reason": "Formación del equipo (ejemplo)"
     },
     {
-      "id": "f2862322-7650-4e66-9be1-9e64c658545b:2026-07-29",
-      "classId": "f2862322-7650-4e66-9be1-9e64c658545b",
+      "id": "13f23e8a-32d1-49a1-b710-a2b69ba8767c:2026-07-29",
+      "classId": "13f23e8a-32d1-49a1-b710-a2b69ba8767c",
       "date": "2026-07-29",
       "weekday": 3,
       "startTime": "20:00",
@@ -559,8 +559,8 @@
       "reason": null
     },
     {
-      "id": "ab954465-8472-489f-9430-5d2bcdcb5af9:2026-07-30",
-      "classId": "ab954465-8472-489f-9430-5d2bcdcb5af9",
+      "id": "9561194b-c960-4ef9-b199-de9e008ed4af:2026-07-30",
+      "classId": "9561194b-c960-4ef9-b199-de9e008ed4af",
       "date": "2026-07-30",
       "weekday": 4,
       "startTime": "09:30",
@@ -577,8 +577,8 @@
       "reason": null
     },
     {
-      "id": "e8f57999-171a-4a4f-86a2-6d3987d5afdd:2026-07-30",
-      "classId": "e8f57999-171a-4a4f-86a2-6d3987d5afdd",
+      "id": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38:2026-07-30",
+      "classId": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38",
       "date": "2026-07-30",
       "weekday": 4,
       "startTime": "18:30",
@@ -595,8 +595,8 @@
       "reason": null
     },
     {
-      "id": "b932c660-1eb1-4972-b9fc-b206af27540e:2026-07-30",
-      "classId": "b932c660-1eb1-4972-b9fc-b206af27540e",
+      "id": "94deaadc-adde-4731-a81a-4edd3cc09c1e:2026-07-30",
+      "classId": "94deaadc-adde-4731-a81a-4edd3cc09c1e",
       "date": "2026-07-30",
       "weekday": 4,
       "startTime": "20:00",
@@ -613,8 +613,8 @@
       "reason": null
     },
     {
-      "id": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0:2026-07-31",
-      "classId": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0",
+      "id": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5:2026-07-31",
+      "classId": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5",
       "date": "2026-07-31",
       "weekday": 5,
       "startTime": "09:30",
@@ -631,8 +631,8 @@
       "reason": null
     },
     {
-      "id": "4db2c03c-0a0f-4175-b4c1-792b50f2642c:2026-07-31",
-      "classId": "4db2c03c-0a0f-4175-b4c1-792b50f2642c",
+      "id": "fa810b5d-4be5-48af-a11c-7fb51308aaa6:2026-07-31",
+      "classId": "fa810b5d-4be5-48af-a11c-7fb51308aaa6",
       "date": "2026-07-31",
       "weekday": 5,
       "startTime": "18:00",
@@ -649,8 +649,8 @@
       "reason": null
     },
     {
-      "id": "90ede91e-782f-47d8-be6a-fd3a451eca39:2026-07-31",
-      "classId": "90ede91e-782f-47d8-be6a-fd3a451eca39",
+      "id": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e:2026-07-31",
+      "classId": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e",
       "date": "2026-07-31",
       "weekday": 5,
       "startTime": "19:45",
@@ -667,8 +667,8 @@
       "reason": null
     },
     {
-      "id": "d6409822-fb2c-4f5c-91f8-977bb3b1864c:2026-08-01",
-      "classId": "d6409822-fb2c-4f5c-91f8-977bb3b1864c",
+      "id": "62a55f0b-e39c-4161-9723-30944f513e5e:2026-08-01",
+      "classId": "62a55f0b-e39c-4161-9723-30944f513e5e",
       "date": "2026-08-01",
       "weekday": 6,
       "startTime": "10:00",
@@ -685,8 +685,8 @@
       "reason": null
     },
     {
-      "id": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399:2026-08-01",
-      "classId": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399",
+      "id": "db7096a2-13a8-4078-9494-1c9a930023b1:2026-08-01",
+      "classId": "db7096a2-13a8-4078-9494-1c9a930023b1",
       "date": "2026-08-01",
       "weekday": 6,
       "startTime": "11:30",
@@ -703,7 +703,7 @@
       "reason": null
     },
     {
-      "id": "extra:6e16a333-1b36-4d44-a757-de34f1692517",
+      "id": "extra:0cba34c2-9d5f-4f55-a237-5d8ac2e9e41a",
       "classId": null,
       "date": "2026-08-02",
       "weekday": 7,
@@ -721,8 +721,8 @@
       "reason": "Sesión especial de demostración"
     },
     {
-      "id": "07908aa0-8201-4d4c-8aa4-ea83140ba526:2026-08-03",
-      "classId": "07908aa0-8201-4d4c-8aa4-ea83140ba526",
+      "id": "8c439672-2684-458d-b93e-f4ac215c8501:2026-08-03",
+      "classId": "8c439672-2684-458d-b93e-f4ac215c8501",
       "date": "2026-08-03",
       "weekday": 1,
       "startTime": "09:30",
@@ -739,8 +739,8 @@
       "reason": null
     },
     {
-      "id": "136e5c00-9b30-4588-953f-7fcdb9b973f1:2026-08-03",
-      "classId": "136e5c00-9b30-4588-953f-7fcdb9b973f1",
+      "id": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae:2026-08-03",
+      "classId": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae",
       "date": "2026-08-03",
       "weekday": 1,
       "startTime": "18:30",
@@ -757,8 +757,8 @@
       "reason": null
     },
     {
-      "id": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d:2026-08-03",
-      "classId": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d",
+      "id": "a17e692e-3fbe-4a89-9935-26a8beced282:2026-08-03",
+      "classId": "a17e692e-3fbe-4a89-9935-26a8beced282",
       "date": "2026-08-03",
       "weekday": 1,
       "startTime": "20:00",
@@ -775,8 +775,8 @@
       "reason": null
     },
     {
-      "id": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d:2026-08-04",
-      "classId": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d",
+      "id": "ae505d01-dd75-4a66-9162-5682c2ecc9ab:2026-08-04",
+      "classId": "ae505d01-dd75-4a66-9162-5682c2ecc9ab",
       "date": "2026-08-04",
       "weekday": 2,
       "startTime": "09:30",
@@ -793,8 +793,8 @@
       "reason": null
     },
     {
-      "id": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3:2026-08-04",
-      "classId": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3",
+      "id": "879e713c-600c-4b6a-8744-857a3854db1e:2026-08-04",
+      "classId": "879e713c-600c-4b6a-8744-857a3854db1e",
       "date": "2026-08-04",
       "weekday": 2,
       "startTime": "17:30",
@@ -811,8 +811,8 @@
       "reason": null
     },
     {
-      "id": "6fbade0c-98bd-48ae-a955-56ebcd07c068:2026-08-04",
-      "classId": "6fbade0c-98bd-48ae-a955-56ebcd07c068",
+      "id": "00d44ec6-185e-4d7b-b025-37746a22ccc8:2026-08-04",
+      "classId": "00d44ec6-185e-4d7b-b025-37746a22ccc8",
       "date": "2026-08-04",
       "weekday": 2,
       "startTime": "19:30",
@@ -829,8 +829,8 @@
       "reason": null
     },
     {
-      "id": "6937f403-96d4-438a-a946-ae125e9bfc72:2026-08-05",
-      "classId": "6937f403-96d4-438a-a946-ae125e9bfc72",
+      "id": "427ef957-aaf6-41f0-bb1d-35a8b339245f:2026-08-05",
+      "classId": "427ef957-aaf6-41f0-bb1d-35a8b339245f",
       "date": "2026-08-05",
       "weekday": 3,
       "startTime": "09:30",
@@ -847,8 +847,8 @@
       "reason": null
     },
     {
-      "id": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1:2026-08-05",
-      "classId": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1",
+      "id": "e41c4a67-558e-41ce-abf7-add6e198fc95:2026-08-05",
+      "classId": "e41c4a67-558e-41ce-abf7-add6e198fc95",
       "date": "2026-08-05",
       "weekday": 3,
       "startTime": "18:30",
@@ -865,8 +865,8 @@
       "reason": null
     },
     {
-      "id": "f2862322-7650-4e66-9be1-9e64c658545b:2026-08-05",
-      "classId": "f2862322-7650-4e66-9be1-9e64c658545b",
+      "id": "13f23e8a-32d1-49a1-b710-a2b69ba8767c:2026-08-05",
+      "classId": "13f23e8a-32d1-49a1-b710-a2b69ba8767c",
       "date": "2026-08-05",
       "weekday": 3,
       "startTime": "20:00",
@@ -883,8 +883,8 @@
       "reason": null
     },
     {
-      "id": "ab954465-8472-489f-9430-5d2bcdcb5af9:2026-08-06",
-      "classId": "ab954465-8472-489f-9430-5d2bcdcb5af9",
+      "id": "9561194b-c960-4ef9-b199-de9e008ed4af:2026-08-06",
+      "classId": "9561194b-c960-4ef9-b199-de9e008ed4af",
       "date": "2026-08-06",
       "weekday": 4,
       "startTime": "09:30",
@@ -901,8 +901,8 @@
       "reason": null
     },
     {
-      "id": "e8f57999-171a-4a4f-86a2-6d3987d5afdd:2026-08-06",
-      "classId": "e8f57999-171a-4a4f-86a2-6d3987d5afdd",
+      "id": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38:2026-08-06",
+      "classId": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38",
       "date": "2026-08-06",
       "weekday": 4,
       "startTime": "18:30",
@@ -919,8 +919,8 @@
       "reason": null
     },
     {
-      "id": "b932c660-1eb1-4972-b9fc-b206af27540e:2026-08-06",
-      "classId": "b932c660-1eb1-4972-b9fc-b206af27540e",
+      "id": "94deaadc-adde-4731-a81a-4edd3cc09c1e:2026-08-06",
+      "classId": "94deaadc-adde-4731-a81a-4edd3cc09c1e",
       "date": "2026-08-06",
       "weekday": 4,
       "startTime": "20:00",
@@ -937,8 +937,8 @@
       "reason": null
     },
     {
-      "id": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0:2026-08-07",
-      "classId": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0",
+      "id": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5:2026-08-07",
+      "classId": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5",
       "date": "2026-08-07",
       "weekday": 5,
       "startTime": "09:30",
@@ -955,8 +955,8 @@
       "reason": null
     },
     {
-      "id": "4db2c03c-0a0f-4175-b4c1-792b50f2642c:2026-08-07",
-      "classId": "4db2c03c-0a0f-4175-b4c1-792b50f2642c",
+      "id": "fa810b5d-4be5-48af-a11c-7fb51308aaa6:2026-08-07",
+      "classId": "fa810b5d-4be5-48af-a11c-7fb51308aaa6",
       "date": "2026-08-07",
       "weekday": 5,
       "startTime": "18:00",
@@ -973,8 +973,8 @@
       "reason": null
     },
     {
-      "id": "90ede91e-782f-47d8-be6a-fd3a451eca39:2026-08-07",
-      "classId": "90ede91e-782f-47d8-be6a-fd3a451eca39",
+      "id": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e:2026-08-07",
+      "classId": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e",
       "date": "2026-08-07",
       "weekday": 5,
       "startTime": "19:45",
@@ -991,8 +991,8 @@
       "reason": null
     },
     {
-      "id": "d6409822-fb2c-4f5c-91f8-977bb3b1864c:2026-08-08",
-      "classId": "d6409822-fb2c-4f5c-91f8-977bb3b1864c",
+      "id": "62a55f0b-e39c-4161-9723-30944f513e5e:2026-08-08",
+      "classId": "62a55f0b-e39c-4161-9723-30944f513e5e",
       "date": "2026-08-08",
       "weekday": 6,
       "startTime": "10:00",
@@ -1009,8 +1009,8 @@
       "reason": null
     },
     {
-      "id": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399:2026-08-08",
-      "classId": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399",
+      "id": "db7096a2-13a8-4078-9494-1c9a930023b1:2026-08-08",
+      "classId": "db7096a2-13a8-4078-9494-1c9a930023b1",
       "date": "2026-08-08",
       "weekday": 6,
       "startTime": "11:30",
@@ -1027,8 +1027,8 @@
       "reason": null
     },
     {
-      "id": "07908aa0-8201-4d4c-8aa4-ea83140ba526:2026-08-10",
-      "classId": "07908aa0-8201-4d4c-8aa4-ea83140ba526",
+      "id": "8c439672-2684-458d-b93e-f4ac215c8501:2026-08-10",
+      "classId": "8c439672-2684-458d-b93e-f4ac215c8501",
       "date": "2026-08-10",
       "weekday": 1,
       "startTime": "09:30",
@@ -1045,8 +1045,8 @@
       "reason": null
     },
     {
-      "id": "136e5c00-9b30-4588-953f-7fcdb9b973f1:2026-08-10",
-      "classId": "136e5c00-9b30-4588-953f-7fcdb9b973f1",
+      "id": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae:2026-08-10",
+      "classId": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae",
       "date": "2026-08-10",
       "weekday": 1,
       "startTime": "18:30",
@@ -1063,8 +1063,8 @@
       "reason": null
     },
     {
-      "id": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d:2026-08-10",
-      "classId": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d",
+      "id": "a17e692e-3fbe-4a89-9935-26a8beced282:2026-08-10",
+      "classId": "a17e692e-3fbe-4a89-9935-26a8beced282",
       "date": "2026-08-10",
       "weekday": 1,
       "startTime": "20:00",
@@ -1081,8 +1081,8 @@
       "reason": null
     },
     {
-      "id": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d:2026-08-11",
-      "classId": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d",
+      "id": "ae505d01-dd75-4a66-9162-5682c2ecc9ab:2026-08-11",
+      "classId": "ae505d01-dd75-4a66-9162-5682c2ecc9ab",
       "date": "2026-08-11",
       "weekday": 2,
       "startTime": "09:30",
@@ -1099,8 +1099,8 @@
       "reason": null
     },
     {
-      "id": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3:2026-08-11",
-      "classId": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3",
+      "id": "879e713c-600c-4b6a-8744-857a3854db1e:2026-08-11",
+      "classId": "879e713c-600c-4b6a-8744-857a3854db1e",
       "date": "2026-08-11",
       "weekday": 2,
       "startTime": "17:30",
@@ -1117,8 +1117,8 @@
       "reason": null
     },
     {
-      "id": "6fbade0c-98bd-48ae-a955-56ebcd07c068:2026-08-11",
-      "classId": "6fbade0c-98bd-48ae-a955-56ebcd07c068",
+      "id": "00d44ec6-185e-4d7b-b025-37746a22ccc8:2026-08-11",
+      "classId": "00d44ec6-185e-4d7b-b025-37746a22ccc8",
       "date": "2026-08-11",
       "weekday": 2,
       "startTime": "19:30",
@@ -1135,8 +1135,8 @@
       "reason": null
     },
     {
-      "id": "6937f403-96d4-438a-a946-ae125e9bfc72:2026-08-12",
-      "classId": "6937f403-96d4-438a-a946-ae125e9bfc72",
+      "id": "427ef957-aaf6-41f0-bb1d-35a8b339245f:2026-08-12",
+      "classId": "427ef957-aaf6-41f0-bb1d-35a8b339245f",
       "date": "2026-08-12",
       "weekday": 3,
       "startTime": "09:30",
@@ -1153,8 +1153,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1:2026-08-12",
-      "classId": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1",
+      "id": "e41c4a67-558e-41ce-abf7-add6e198fc95:2026-08-12",
+      "classId": "e41c4a67-558e-41ce-abf7-add6e198fc95",
       "date": "2026-08-12",
       "weekday": 3,
       "startTime": "18:30",
@@ -1171,8 +1171,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "f2862322-7650-4e66-9be1-9e64c658545b:2026-08-12",
-      "classId": "f2862322-7650-4e66-9be1-9e64c658545b",
+      "id": "13f23e8a-32d1-49a1-b710-a2b69ba8767c:2026-08-12",
+      "classId": "13f23e8a-32d1-49a1-b710-a2b69ba8767c",
       "date": "2026-08-12",
       "weekday": 3,
       "startTime": "20:00",
@@ -1189,8 +1189,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "ab954465-8472-489f-9430-5d2bcdcb5af9:2026-08-13",
-      "classId": "ab954465-8472-489f-9430-5d2bcdcb5af9",
+      "id": "9561194b-c960-4ef9-b199-de9e008ed4af:2026-08-13",
+      "classId": "9561194b-c960-4ef9-b199-de9e008ed4af",
       "date": "2026-08-13",
       "weekday": 4,
       "startTime": "09:30",
@@ -1207,8 +1207,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "e8f57999-171a-4a4f-86a2-6d3987d5afdd:2026-08-13",
-      "classId": "e8f57999-171a-4a4f-86a2-6d3987d5afdd",
+      "id": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38:2026-08-13",
+      "classId": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38",
       "date": "2026-08-13",
       "weekday": 4,
       "startTime": "18:30",
@@ -1225,8 +1225,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "b932c660-1eb1-4972-b9fc-b206af27540e:2026-08-13",
-      "classId": "b932c660-1eb1-4972-b9fc-b206af27540e",
+      "id": "94deaadc-adde-4731-a81a-4edd3cc09c1e:2026-08-13",
+      "classId": "94deaadc-adde-4731-a81a-4edd3cc09c1e",
       "date": "2026-08-13",
       "weekday": 4,
       "startTime": "20:00",
@@ -1243,8 +1243,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0:2026-08-14",
-      "classId": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0",
+      "id": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5:2026-08-14",
+      "classId": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5",
       "date": "2026-08-14",
       "weekday": 5,
       "startTime": "09:30",
@@ -1261,8 +1261,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "4db2c03c-0a0f-4175-b4c1-792b50f2642c:2026-08-14",
-      "classId": "4db2c03c-0a0f-4175-b4c1-792b50f2642c",
+      "id": "fa810b5d-4be5-48af-a11c-7fb51308aaa6:2026-08-14",
+      "classId": "fa810b5d-4be5-48af-a11c-7fb51308aaa6",
       "date": "2026-08-14",
       "weekday": 5,
       "startTime": "18:00",
@@ -1279,8 +1279,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "90ede91e-782f-47d8-be6a-fd3a451eca39:2026-08-14",
-      "classId": "90ede91e-782f-47d8-be6a-fd3a451eca39",
+      "id": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e:2026-08-14",
+      "classId": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e",
       "date": "2026-08-14",
       "weekday": 5,
       "startTime": "19:45",
@@ -1297,8 +1297,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "d6409822-fb2c-4f5c-91f8-977bb3b1864c:2026-08-15",
-      "classId": "d6409822-fb2c-4f5c-91f8-977bb3b1864c",
+      "id": "62a55f0b-e39c-4161-9723-30944f513e5e:2026-08-15",
+      "classId": "62a55f0b-e39c-4161-9723-30944f513e5e",
       "date": "2026-08-15",
       "weekday": 6,
       "startTime": "10:00",
@@ -1315,8 +1315,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399:2026-08-15",
-      "classId": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399",
+      "id": "db7096a2-13a8-4078-9494-1c9a930023b1:2026-08-15",
+      "classId": "db7096a2-13a8-4078-9494-1c9a930023b1",
       "date": "2026-08-15",
       "weekday": 6,
       "startTime": "11:30",
@@ -1333,8 +1333,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "07908aa0-8201-4d4c-8aa4-ea83140ba526:2026-08-17",
-      "classId": "07908aa0-8201-4d4c-8aa4-ea83140ba526",
+      "id": "8c439672-2684-458d-b93e-f4ac215c8501:2026-08-17",
+      "classId": "8c439672-2684-458d-b93e-f4ac215c8501",
       "date": "2026-08-17",
       "weekday": 1,
       "startTime": "09:30",
@@ -1351,8 +1351,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "136e5c00-9b30-4588-953f-7fcdb9b973f1:2026-08-17",
-      "classId": "136e5c00-9b30-4588-953f-7fcdb9b973f1",
+      "id": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae:2026-08-17",
+      "classId": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae",
       "date": "2026-08-17",
       "weekday": 1,
       "startTime": "18:30",
@@ -1369,8 +1369,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d:2026-08-17",
-      "classId": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d",
+      "id": "a17e692e-3fbe-4a89-9935-26a8beced282:2026-08-17",
+      "classId": "a17e692e-3fbe-4a89-9935-26a8beced282",
       "date": "2026-08-17",
       "weekday": 1,
       "startTime": "20:00",
@@ -1387,8 +1387,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d:2026-08-18",
-      "classId": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d",
+      "id": "ae505d01-dd75-4a66-9162-5682c2ecc9ab:2026-08-18",
+      "classId": "ae505d01-dd75-4a66-9162-5682c2ecc9ab",
       "date": "2026-08-18",
       "weekday": 2,
       "startTime": "09:30",
@@ -1405,8 +1405,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3:2026-08-18",
-      "classId": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3",
+      "id": "879e713c-600c-4b6a-8744-857a3854db1e:2026-08-18",
+      "classId": "879e713c-600c-4b6a-8744-857a3854db1e",
       "date": "2026-08-18",
       "weekday": 2,
       "startTime": "17:30",
@@ -1423,8 +1423,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "6fbade0c-98bd-48ae-a955-56ebcd07c068:2026-08-18",
-      "classId": "6fbade0c-98bd-48ae-a955-56ebcd07c068",
+      "id": "00d44ec6-185e-4d7b-b025-37746a22ccc8:2026-08-18",
+      "classId": "00d44ec6-185e-4d7b-b025-37746a22ccc8",
       "date": "2026-08-18",
       "weekday": 2,
       "startTime": "19:30",
@@ -1441,8 +1441,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "6937f403-96d4-438a-a946-ae125e9bfc72:2026-08-19",
-      "classId": "6937f403-96d4-438a-a946-ae125e9bfc72",
+      "id": "427ef957-aaf6-41f0-bb1d-35a8b339245f:2026-08-19",
+      "classId": "427ef957-aaf6-41f0-bb1d-35a8b339245f",
       "date": "2026-08-19",
       "weekday": 3,
       "startTime": "09:30",
@@ -1459,8 +1459,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1:2026-08-19",
-      "classId": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1",
+      "id": "e41c4a67-558e-41ce-abf7-add6e198fc95:2026-08-19",
+      "classId": "e41c4a67-558e-41ce-abf7-add6e198fc95",
       "date": "2026-08-19",
       "weekday": 3,
       "startTime": "18:30",
@@ -1477,8 +1477,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "f2862322-7650-4e66-9be1-9e64c658545b:2026-08-19",
-      "classId": "f2862322-7650-4e66-9be1-9e64c658545b",
+      "id": "13f23e8a-32d1-49a1-b710-a2b69ba8767c:2026-08-19",
+      "classId": "13f23e8a-32d1-49a1-b710-a2b69ba8767c",
       "date": "2026-08-19",
       "weekday": 3,
       "startTime": "20:00",
@@ -1495,8 +1495,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "ab954465-8472-489f-9430-5d2bcdcb5af9:2026-08-20",
-      "classId": "ab954465-8472-489f-9430-5d2bcdcb5af9",
+      "id": "9561194b-c960-4ef9-b199-de9e008ed4af:2026-08-20",
+      "classId": "9561194b-c960-4ef9-b199-de9e008ed4af",
       "date": "2026-08-20",
       "weekday": 4,
       "startTime": "09:30",
@@ -1513,8 +1513,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "e8f57999-171a-4a4f-86a2-6d3987d5afdd:2026-08-20",
-      "classId": "e8f57999-171a-4a4f-86a2-6d3987d5afdd",
+      "id": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38:2026-08-20",
+      "classId": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38",
       "date": "2026-08-20",
       "weekday": 4,
       "startTime": "18:30",
@@ -1531,8 +1531,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "b932c660-1eb1-4972-b9fc-b206af27540e:2026-08-20",
-      "classId": "b932c660-1eb1-4972-b9fc-b206af27540e",
+      "id": "94deaadc-adde-4731-a81a-4edd3cc09c1e:2026-08-20",
+      "classId": "94deaadc-adde-4731-a81a-4edd3cc09c1e",
       "date": "2026-08-20",
       "weekday": 4,
       "startTime": "20:00",
@@ -1549,8 +1549,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0:2026-08-21",
-      "classId": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0",
+      "id": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5:2026-08-21",
+      "classId": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5",
       "date": "2026-08-21",
       "weekday": 5,
       "startTime": "09:30",
@@ -1567,8 +1567,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "4db2c03c-0a0f-4175-b4c1-792b50f2642c:2026-08-21",
-      "classId": "4db2c03c-0a0f-4175-b4c1-792b50f2642c",
+      "id": "fa810b5d-4be5-48af-a11c-7fb51308aaa6:2026-08-21",
+      "classId": "fa810b5d-4be5-48af-a11c-7fb51308aaa6",
       "date": "2026-08-21",
       "weekday": 5,
       "startTime": "18:00",
@@ -1585,8 +1585,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "90ede91e-782f-47d8-be6a-fd3a451eca39:2026-08-21",
-      "classId": "90ede91e-782f-47d8-be6a-fd3a451eca39",
+      "id": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e:2026-08-21",
+      "classId": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e",
       "date": "2026-08-21",
       "weekday": 5,
       "startTime": "19:45",
@@ -1603,8 +1603,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "d6409822-fb2c-4f5c-91f8-977bb3b1864c:2026-08-22",
-      "classId": "d6409822-fb2c-4f5c-91f8-977bb3b1864c",
+      "id": "62a55f0b-e39c-4161-9723-30944f513e5e:2026-08-22",
+      "classId": "62a55f0b-e39c-4161-9723-30944f513e5e",
       "date": "2026-08-22",
       "weekday": 6,
       "startTime": "10:00",
@@ -1621,8 +1621,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399:2026-08-22",
-      "classId": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399",
+      "id": "db7096a2-13a8-4078-9494-1c9a930023b1:2026-08-22",
+      "classId": "db7096a2-13a8-4078-9494-1c9a930023b1",
       "date": "2026-08-22",
       "weekday": 6,
       "startTime": "11:30",
@@ -1639,8 +1639,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "07908aa0-8201-4d4c-8aa4-ea83140ba526:2026-08-24",
-      "classId": "07908aa0-8201-4d4c-8aa4-ea83140ba526",
+      "id": "8c439672-2684-458d-b93e-f4ac215c8501:2026-08-24",
+      "classId": "8c439672-2684-458d-b93e-f4ac215c8501",
       "date": "2026-08-24",
       "weekday": 1,
       "startTime": "09:30",
@@ -1657,8 +1657,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "136e5c00-9b30-4588-953f-7fcdb9b973f1:2026-08-24",
-      "classId": "136e5c00-9b30-4588-953f-7fcdb9b973f1",
+      "id": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae:2026-08-24",
+      "classId": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae",
       "date": "2026-08-24",
       "weekday": 1,
       "startTime": "18:30",
@@ -1675,8 +1675,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d:2026-08-24",
-      "classId": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d",
+      "id": "a17e692e-3fbe-4a89-9935-26a8beced282:2026-08-24",
+      "classId": "a17e692e-3fbe-4a89-9935-26a8beced282",
       "date": "2026-08-24",
       "weekday": 1,
       "startTime": "20:00",
@@ -1693,8 +1693,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d:2026-08-25",
-      "classId": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d",
+      "id": "ae505d01-dd75-4a66-9162-5682c2ecc9ab:2026-08-25",
+      "classId": "ae505d01-dd75-4a66-9162-5682c2ecc9ab",
       "date": "2026-08-25",
       "weekday": 2,
       "startTime": "09:30",
@@ -1711,8 +1711,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3:2026-08-25",
-      "classId": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3",
+      "id": "879e713c-600c-4b6a-8744-857a3854db1e:2026-08-25",
+      "classId": "879e713c-600c-4b6a-8744-857a3854db1e",
       "date": "2026-08-25",
       "weekday": 2,
       "startTime": "17:30",
@@ -1729,8 +1729,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "6fbade0c-98bd-48ae-a955-56ebcd07c068:2026-08-25",
-      "classId": "6fbade0c-98bd-48ae-a955-56ebcd07c068",
+      "id": "00d44ec6-185e-4d7b-b025-37746a22ccc8:2026-08-25",
+      "classId": "00d44ec6-185e-4d7b-b025-37746a22ccc8",
       "date": "2026-08-25",
       "weekday": 2,
       "startTime": "19:30",
@@ -1747,8 +1747,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "6937f403-96d4-438a-a946-ae125e9bfc72:2026-08-26",
-      "classId": "6937f403-96d4-438a-a946-ae125e9bfc72",
+      "id": "427ef957-aaf6-41f0-bb1d-35a8b339245f:2026-08-26",
+      "classId": "427ef957-aaf6-41f0-bb1d-35a8b339245f",
       "date": "2026-08-26",
       "weekday": 3,
       "startTime": "09:30",
@@ -1765,8 +1765,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1:2026-08-26",
-      "classId": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1",
+      "id": "e41c4a67-558e-41ce-abf7-add6e198fc95:2026-08-26",
+      "classId": "e41c4a67-558e-41ce-abf7-add6e198fc95",
       "date": "2026-08-26",
       "weekday": 3,
       "startTime": "18:30",
@@ -1783,8 +1783,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "f2862322-7650-4e66-9be1-9e64c658545b:2026-08-26",
-      "classId": "f2862322-7650-4e66-9be1-9e64c658545b",
+      "id": "13f23e8a-32d1-49a1-b710-a2b69ba8767c:2026-08-26",
+      "classId": "13f23e8a-32d1-49a1-b710-a2b69ba8767c",
       "date": "2026-08-26",
       "weekday": 3,
       "startTime": "20:00",
@@ -1801,8 +1801,8 @@
       "reason": "Vacaciones de verano (ejemplo)"
     },
     {
-      "id": "ab954465-8472-489f-9430-5d2bcdcb5af9:2026-08-27",
-      "classId": "ab954465-8472-489f-9430-5d2bcdcb5af9",
+      "id": "9561194b-c960-4ef9-b199-de9e008ed4af:2026-08-27",
+      "classId": "9561194b-c960-4ef9-b199-de9e008ed4af",
       "date": "2026-08-27",
       "weekday": 4,
       "startTime": "09:30",
@@ -1819,8 +1819,8 @@
       "reason": null
     },
     {
-      "id": "e8f57999-171a-4a4f-86a2-6d3987d5afdd:2026-08-27",
-      "classId": "e8f57999-171a-4a4f-86a2-6d3987d5afdd",
+      "id": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38:2026-08-27",
+      "classId": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38",
       "date": "2026-08-27",
       "weekday": 4,
       "startTime": "18:30",
@@ -1837,8 +1837,8 @@
       "reason": null
     },
     {
-      "id": "b932c660-1eb1-4972-b9fc-b206af27540e:2026-08-27",
-      "classId": "b932c660-1eb1-4972-b9fc-b206af27540e",
+      "id": "94deaadc-adde-4731-a81a-4edd3cc09c1e:2026-08-27",
+      "classId": "94deaadc-adde-4731-a81a-4edd3cc09c1e",
       "date": "2026-08-27",
       "weekday": 4,
       "startTime": "20:00",
@@ -1855,8 +1855,8 @@
       "reason": null
     },
     {
-      "id": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0:2026-08-28",
-      "classId": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0",
+      "id": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5:2026-08-28",
+      "classId": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5",
       "date": "2026-08-28",
       "weekday": 5,
       "startTime": "09:30",
@@ -1873,8 +1873,8 @@
       "reason": null
     },
     {
-      "id": "4db2c03c-0a0f-4175-b4c1-792b50f2642c:2026-08-28",
-      "classId": "4db2c03c-0a0f-4175-b4c1-792b50f2642c",
+      "id": "fa810b5d-4be5-48af-a11c-7fb51308aaa6:2026-08-28",
+      "classId": "fa810b5d-4be5-48af-a11c-7fb51308aaa6",
       "date": "2026-08-28",
       "weekday": 5,
       "startTime": "18:00",
@@ -1891,8 +1891,8 @@
       "reason": null
     },
     {
-      "id": "90ede91e-782f-47d8-be6a-fd3a451eca39:2026-08-28",
-      "classId": "90ede91e-782f-47d8-be6a-fd3a451eca39",
+      "id": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e:2026-08-28",
+      "classId": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e",
       "date": "2026-08-28",
       "weekday": 5,
       "startTime": "19:45",
@@ -1909,8 +1909,8 @@
       "reason": null
     },
     {
-      "id": "d6409822-fb2c-4f5c-91f8-977bb3b1864c:2026-08-29",
-      "classId": "d6409822-fb2c-4f5c-91f8-977bb3b1864c",
+      "id": "62a55f0b-e39c-4161-9723-30944f513e5e:2026-08-29",
+      "classId": "62a55f0b-e39c-4161-9723-30944f513e5e",
       "date": "2026-08-29",
       "weekday": 6,
       "startTime": "10:00",
@@ -1927,8 +1927,8 @@
       "reason": null
     },
     {
-      "id": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399:2026-08-29",
-      "classId": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399",
+      "id": "db7096a2-13a8-4078-9494-1c9a930023b1:2026-08-29",
+      "classId": "db7096a2-13a8-4078-9494-1c9a930023b1",
       "date": "2026-08-29",
       "weekday": 6,
       "startTime": "11:30",
@@ -1945,8 +1945,8 @@
       "reason": null
     },
     {
-      "id": "07908aa0-8201-4d4c-8aa4-ea83140ba526:2026-08-31",
-      "classId": "07908aa0-8201-4d4c-8aa4-ea83140ba526",
+      "id": "8c439672-2684-458d-b93e-f4ac215c8501:2026-08-31",
+      "classId": "8c439672-2684-458d-b93e-f4ac215c8501",
       "date": "2026-08-31",
       "weekday": 1,
       "startTime": "09:30",
@@ -1963,8 +1963,8 @@
       "reason": null
     },
     {
-      "id": "136e5c00-9b30-4588-953f-7fcdb9b973f1:2026-08-31",
-      "classId": "136e5c00-9b30-4588-953f-7fcdb9b973f1",
+      "id": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae:2026-08-31",
+      "classId": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae",
       "date": "2026-08-31",
       "weekday": 1,
       "startTime": "18:30",
@@ -1981,8 +1981,8 @@
       "reason": null
     },
     {
-      "id": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d:2026-08-31",
-      "classId": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d",
+      "id": "a17e692e-3fbe-4a89-9935-26a8beced282:2026-08-31",
+      "classId": "a17e692e-3fbe-4a89-9935-26a8beced282",
       "date": "2026-08-31",
       "weekday": 1,
       "startTime": "20:00",
@@ -1999,8 +1999,8 @@
       "reason": null
     },
     {
-      "id": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d:2026-09-01",
-      "classId": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d",
+      "id": "ae505d01-dd75-4a66-9162-5682c2ecc9ab:2026-09-01",
+      "classId": "ae505d01-dd75-4a66-9162-5682c2ecc9ab",
       "date": "2026-09-01",
       "weekday": 2,
       "startTime": "09:30",
@@ -2017,8 +2017,8 @@
       "reason": null
     },
     {
-      "id": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3:2026-09-01",
-      "classId": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3",
+      "id": "879e713c-600c-4b6a-8744-857a3854db1e:2026-09-01",
+      "classId": "879e713c-600c-4b6a-8744-857a3854db1e",
       "date": "2026-09-01",
       "weekday": 2,
       "startTime": "17:30",
@@ -2035,8 +2035,8 @@
       "reason": null
     },
     {
-      "id": "6fbade0c-98bd-48ae-a955-56ebcd07c068:2026-09-01",
-      "classId": "6fbade0c-98bd-48ae-a955-56ebcd07c068",
+      "id": "00d44ec6-185e-4d7b-b025-37746a22ccc8:2026-09-01",
+      "classId": "00d44ec6-185e-4d7b-b025-37746a22ccc8",
       "date": "2026-09-01",
       "weekday": 2,
       "startTime": "19:30",
@@ -2053,8 +2053,8 @@
       "reason": null
     },
     {
-      "id": "6937f403-96d4-438a-a946-ae125e9bfc72:2026-09-02",
-      "classId": "6937f403-96d4-438a-a946-ae125e9bfc72",
+      "id": "427ef957-aaf6-41f0-bb1d-35a8b339245f:2026-09-02",
+      "classId": "427ef957-aaf6-41f0-bb1d-35a8b339245f",
       "date": "2026-09-02",
       "weekday": 3,
       "startTime": "09:30",
@@ -2071,8 +2071,8 @@
       "reason": null
     },
     {
-      "id": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1:2026-09-02",
-      "classId": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1",
+      "id": "e41c4a67-558e-41ce-abf7-add6e198fc95:2026-09-02",
+      "classId": "e41c4a67-558e-41ce-abf7-add6e198fc95",
       "date": "2026-09-02",
       "weekday": 3,
       "startTime": "18:30",
@@ -2089,8 +2089,8 @@
       "reason": null
     },
     {
-      "id": "f2862322-7650-4e66-9be1-9e64c658545b:2026-09-02",
-      "classId": "f2862322-7650-4e66-9be1-9e64c658545b",
+      "id": "13f23e8a-32d1-49a1-b710-a2b69ba8767c:2026-09-02",
+      "classId": "13f23e8a-32d1-49a1-b710-a2b69ba8767c",
       "date": "2026-09-02",
       "weekday": 3,
       "startTime": "20:00",
@@ -2107,8 +2107,8 @@
       "reason": null
     },
     {
-      "id": "ab954465-8472-489f-9430-5d2bcdcb5af9:2026-09-03",
-      "classId": "ab954465-8472-489f-9430-5d2bcdcb5af9",
+      "id": "9561194b-c960-4ef9-b199-de9e008ed4af:2026-09-03",
+      "classId": "9561194b-c960-4ef9-b199-de9e008ed4af",
       "date": "2026-09-03",
       "weekday": 4,
       "startTime": "09:30",
@@ -2125,8 +2125,8 @@
       "reason": null
     },
     {
-      "id": "e8f57999-171a-4a4f-86a2-6d3987d5afdd:2026-09-03",
-      "classId": "e8f57999-171a-4a4f-86a2-6d3987d5afdd",
+      "id": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38:2026-09-03",
+      "classId": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38",
       "date": "2026-09-03",
       "weekday": 4,
       "startTime": "18:30",
@@ -2143,8 +2143,8 @@
       "reason": null
     },
     {
-      "id": "b932c660-1eb1-4972-b9fc-b206af27540e:2026-09-03",
-      "classId": "b932c660-1eb1-4972-b9fc-b206af27540e",
+      "id": "94deaadc-adde-4731-a81a-4edd3cc09c1e:2026-09-03",
+      "classId": "94deaadc-adde-4731-a81a-4edd3cc09c1e",
       "date": "2026-09-03",
       "weekday": 4,
       "startTime": "20:00",
@@ -2161,8 +2161,8 @@
       "reason": null
     },
     {
-      "id": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0:2026-09-04",
-      "classId": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0",
+      "id": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5:2026-09-04",
+      "classId": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5",
       "date": "2026-09-04",
       "weekday": 5,
       "startTime": "09:30",
@@ -2179,8 +2179,8 @@
       "reason": null
     },
     {
-      "id": "4db2c03c-0a0f-4175-b4c1-792b50f2642c:2026-09-04",
-      "classId": "4db2c03c-0a0f-4175-b4c1-792b50f2642c",
+      "id": "fa810b5d-4be5-48af-a11c-7fb51308aaa6:2026-09-04",
+      "classId": "fa810b5d-4be5-48af-a11c-7fb51308aaa6",
       "date": "2026-09-04",
       "weekday": 5,
       "startTime": "18:00",
@@ -2197,8 +2197,8 @@
       "reason": null
     },
     {
-      "id": "90ede91e-782f-47d8-be6a-fd3a451eca39:2026-09-04",
-      "classId": "90ede91e-782f-47d8-be6a-fd3a451eca39",
+      "id": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e:2026-09-04",
+      "classId": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e",
       "date": "2026-09-04",
       "weekday": 5,
       "startTime": "19:45",
@@ -2215,8 +2215,8 @@
       "reason": null
     },
     {
-      "id": "d6409822-fb2c-4f5c-91f8-977bb3b1864c:2026-09-05",
-      "classId": "d6409822-fb2c-4f5c-91f8-977bb3b1864c",
+      "id": "62a55f0b-e39c-4161-9723-30944f513e5e:2026-09-05",
+      "classId": "62a55f0b-e39c-4161-9723-30944f513e5e",
       "date": "2026-09-05",
       "weekday": 6,
       "startTime": "10:00",
@@ -2233,8 +2233,8 @@
       "reason": null
     },
     {
-      "id": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399:2026-09-05",
-      "classId": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399",
+      "id": "db7096a2-13a8-4078-9494-1c9a930023b1:2026-09-05",
+      "classId": "db7096a2-13a8-4078-9494-1c9a930023b1",
       "date": "2026-09-05",
       "weekday": 6,
       "startTime": "11:30",
@@ -2251,8 +2251,8 @@
       "reason": null
     },
     {
-      "id": "07908aa0-8201-4d4c-8aa4-ea83140ba526:2026-09-07",
-      "classId": "07908aa0-8201-4d4c-8aa4-ea83140ba526",
+      "id": "8c439672-2684-458d-b93e-f4ac215c8501:2026-09-07",
+      "classId": "8c439672-2684-458d-b93e-f4ac215c8501",
       "date": "2026-09-07",
       "weekday": 1,
       "startTime": "09:30",
@@ -2269,8 +2269,8 @@
       "reason": null
     },
     {
-      "id": "136e5c00-9b30-4588-953f-7fcdb9b973f1:2026-09-07",
-      "classId": "136e5c00-9b30-4588-953f-7fcdb9b973f1",
+      "id": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae:2026-09-07",
+      "classId": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae",
       "date": "2026-09-07",
       "weekday": 1,
       "startTime": "18:30",
@@ -2287,8 +2287,8 @@
       "reason": null
     },
     {
-      "id": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d:2026-09-07",
-      "classId": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d",
+      "id": "a17e692e-3fbe-4a89-9935-26a8beced282:2026-09-07",
+      "classId": "a17e692e-3fbe-4a89-9935-26a8beced282",
       "date": "2026-09-07",
       "weekday": 1,
       "startTime": "20:00",
@@ -2305,8 +2305,8 @@
       "reason": null
     },
     {
-      "id": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d:2026-09-08",
-      "classId": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d",
+      "id": "ae505d01-dd75-4a66-9162-5682c2ecc9ab:2026-09-08",
+      "classId": "ae505d01-dd75-4a66-9162-5682c2ecc9ab",
       "date": "2026-09-08",
       "weekday": 2,
       "startTime": "09:30",
@@ -2323,8 +2323,8 @@
       "reason": null
     },
     {
-      "id": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3:2026-09-08",
-      "classId": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3",
+      "id": "879e713c-600c-4b6a-8744-857a3854db1e:2026-09-08",
+      "classId": "879e713c-600c-4b6a-8744-857a3854db1e",
       "date": "2026-09-08",
       "weekday": 2,
       "startTime": "17:30",
@@ -2341,8 +2341,8 @@
       "reason": null
     },
     {
-      "id": "6fbade0c-98bd-48ae-a955-56ebcd07c068:2026-09-08",
-      "classId": "6fbade0c-98bd-48ae-a955-56ebcd07c068",
+      "id": "00d44ec6-185e-4d7b-b025-37746a22ccc8:2026-09-08",
+      "classId": "00d44ec6-185e-4d7b-b025-37746a22ccc8",
       "date": "2026-09-08",
       "weekday": 2,
       "startTime": "19:30",
@@ -2359,8 +2359,8 @@
       "reason": null
     },
     {
-      "id": "6937f403-96d4-438a-a946-ae125e9bfc72:2026-09-09",
-      "classId": "6937f403-96d4-438a-a946-ae125e9bfc72",
+      "id": "427ef957-aaf6-41f0-bb1d-35a8b339245f:2026-09-09",
+      "classId": "427ef957-aaf6-41f0-bb1d-35a8b339245f",
       "date": "2026-09-09",
       "weekday": 3,
       "startTime": "09:30",
@@ -2377,8 +2377,8 @@
       "reason": null
     },
     {
-      "id": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1:2026-09-09",
-      "classId": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1",
+      "id": "e41c4a67-558e-41ce-abf7-add6e198fc95:2026-09-09",
+      "classId": "e41c4a67-558e-41ce-abf7-add6e198fc95",
       "date": "2026-09-09",
       "weekday": 3,
       "startTime": "18:30",
@@ -2395,8 +2395,8 @@
       "reason": null
     },
     {
-      "id": "f2862322-7650-4e66-9be1-9e64c658545b:2026-09-09",
-      "classId": "f2862322-7650-4e66-9be1-9e64c658545b",
+      "id": "13f23e8a-32d1-49a1-b710-a2b69ba8767c:2026-09-09",
+      "classId": "13f23e8a-32d1-49a1-b710-a2b69ba8767c",
       "date": "2026-09-09",
       "weekday": 3,
       "startTime": "20:00",
@@ -2413,8 +2413,8 @@
       "reason": null
     },
     {
-      "id": "ab954465-8472-489f-9430-5d2bcdcb5af9:2026-09-10",
-      "classId": "ab954465-8472-489f-9430-5d2bcdcb5af9",
+      "id": "9561194b-c960-4ef9-b199-de9e008ed4af:2026-09-10",
+      "classId": "9561194b-c960-4ef9-b199-de9e008ed4af",
       "date": "2026-09-10",
       "weekday": 4,
       "startTime": "09:30",
@@ -2431,8 +2431,8 @@
       "reason": null
     },
     {
-      "id": "e8f57999-171a-4a4f-86a2-6d3987d5afdd:2026-09-10",
-      "classId": "e8f57999-171a-4a4f-86a2-6d3987d5afdd",
+      "id": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38:2026-09-10",
+      "classId": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38",
       "date": "2026-09-10",
       "weekday": 4,
       "startTime": "18:30",
@@ -2449,8 +2449,8 @@
       "reason": null
     },
     {
-      "id": "b932c660-1eb1-4972-b9fc-b206af27540e:2026-09-10",
-      "classId": "b932c660-1eb1-4972-b9fc-b206af27540e",
+      "id": "94deaadc-adde-4731-a81a-4edd3cc09c1e:2026-09-10",
+      "classId": "94deaadc-adde-4731-a81a-4edd3cc09c1e",
       "date": "2026-09-10",
       "weekday": 4,
       "startTime": "20:00",
@@ -2467,8 +2467,8 @@
       "reason": null
     },
     {
-      "id": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0:2026-09-11",
-      "classId": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0",
+      "id": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5:2026-09-11",
+      "classId": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5",
       "date": "2026-09-11",
       "weekday": 5,
       "startTime": "09:30",
@@ -2485,8 +2485,8 @@
       "reason": null
     },
     {
-      "id": "4db2c03c-0a0f-4175-b4c1-792b50f2642c:2026-09-11",
-      "classId": "4db2c03c-0a0f-4175-b4c1-792b50f2642c",
+      "id": "fa810b5d-4be5-48af-a11c-7fb51308aaa6:2026-09-11",
+      "classId": "fa810b5d-4be5-48af-a11c-7fb51308aaa6",
       "date": "2026-09-11",
       "weekday": 5,
       "startTime": "18:00",
@@ -2503,8 +2503,8 @@
       "reason": null
     },
     {
-      "id": "90ede91e-782f-47d8-be6a-fd3a451eca39:2026-09-11",
-      "classId": "90ede91e-782f-47d8-be6a-fd3a451eca39",
+      "id": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e:2026-09-11",
+      "classId": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e",
       "date": "2026-09-11",
       "weekday": 5,
       "startTime": "19:45",
@@ -2521,8 +2521,8 @@
       "reason": null
     },
     {
-      "id": "d6409822-fb2c-4f5c-91f8-977bb3b1864c:2026-09-12",
-      "classId": "d6409822-fb2c-4f5c-91f8-977bb3b1864c",
+      "id": "62a55f0b-e39c-4161-9723-30944f513e5e:2026-09-12",
+      "classId": "62a55f0b-e39c-4161-9723-30944f513e5e",
       "date": "2026-09-12",
       "weekday": 6,
       "startTime": "10:00",
@@ -2539,8 +2539,8 @@
       "reason": null
     },
     {
-      "id": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399:2026-09-12",
-      "classId": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399",
+      "id": "db7096a2-13a8-4078-9494-1c9a930023b1:2026-09-12",
+      "classId": "db7096a2-13a8-4078-9494-1c9a930023b1",
       "date": "2026-09-12",
       "weekday": 6,
       "startTime": "11:30",
@@ -2557,8 +2557,8 @@
       "reason": null
     },
     {
-      "id": "07908aa0-8201-4d4c-8aa4-ea83140ba526:2026-09-14",
-      "classId": "07908aa0-8201-4d4c-8aa4-ea83140ba526",
+      "id": "8c439672-2684-458d-b93e-f4ac215c8501:2026-09-14",
+      "classId": "8c439672-2684-458d-b93e-f4ac215c8501",
       "date": "2026-09-14",
       "weekday": 1,
       "startTime": "09:30",
@@ -2575,8 +2575,8 @@
       "reason": null
     },
     {
-      "id": "136e5c00-9b30-4588-953f-7fcdb9b973f1:2026-09-14",
-      "classId": "136e5c00-9b30-4588-953f-7fcdb9b973f1",
+      "id": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae:2026-09-14",
+      "classId": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae",
       "date": "2026-09-14",
       "weekday": 1,
       "startTime": "18:30",
@@ -2593,8 +2593,8 @@
       "reason": null
     },
     {
-      "id": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d:2026-09-14",
-      "classId": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d",
+      "id": "a17e692e-3fbe-4a89-9935-26a8beced282:2026-09-14",
+      "classId": "a17e692e-3fbe-4a89-9935-26a8beced282",
       "date": "2026-09-14",
       "weekday": 1,
       "startTime": "20:00",
@@ -2611,8 +2611,8 @@
       "reason": null
     },
     {
-      "id": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d:2026-09-15",
-      "classId": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d",
+      "id": "ae505d01-dd75-4a66-9162-5682c2ecc9ab:2026-09-15",
+      "classId": "ae505d01-dd75-4a66-9162-5682c2ecc9ab",
       "date": "2026-09-15",
       "weekday": 2,
       "startTime": "09:30",
@@ -2629,8 +2629,8 @@
       "reason": null
     },
     {
-      "id": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3:2026-09-15",
-      "classId": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3",
+      "id": "879e713c-600c-4b6a-8744-857a3854db1e:2026-09-15",
+      "classId": "879e713c-600c-4b6a-8744-857a3854db1e",
       "date": "2026-09-15",
       "weekday": 2,
       "startTime": "17:30",
@@ -2647,8 +2647,8 @@
       "reason": null
     },
     {
-      "id": "6fbade0c-98bd-48ae-a955-56ebcd07c068:2026-09-15",
-      "classId": "6fbade0c-98bd-48ae-a955-56ebcd07c068",
+      "id": "00d44ec6-185e-4d7b-b025-37746a22ccc8:2026-09-15",
+      "classId": "00d44ec6-185e-4d7b-b025-37746a22ccc8",
       "date": "2026-09-15",
       "weekday": 2,
       "startTime": "19:30",
@@ -2665,8 +2665,8 @@
       "reason": null
     },
     {
-      "id": "6937f403-96d4-438a-a946-ae125e9bfc72:2026-09-16",
-      "classId": "6937f403-96d4-438a-a946-ae125e9bfc72",
+      "id": "427ef957-aaf6-41f0-bb1d-35a8b339245f:2026-09-16",
+      "classId": "427ef957-aaf6-41f0-bb1d-35a8b339245f",
       "date": "2026-09-16",
       "weekday": 3,
       "startTime": "09:30",
@@ -2683,8 +2683,8 @@
       "reason": null
     },
     {
-      "id": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1:2026-09-16",
-      "classId": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1",
+      "id": "e41c4a67-558e-41ce-abf7-add6e198fc95:2026-09-16",
+      "classId": "e41c4a67-558e-41ce-abf7-add6e198fc95",
       "date": "2026-09-16",
       "weekday": 3,
       "startTime": "18:30",
@@ -2701,8 +2701,8 @@
       "reason": null
     },
     {
-      "id": "f2862322-7650-4e66-9be1-9e64c658545b:2026-09-16",
-      "classId": "f2862322-7650-4e66-9be1-9e64c658545b",
+      "id": "13f23e8a-32d1-49a1-b710-a2b69ba8767c:2026-09-16",
+      "classId": "13f23e8a-32d1-49a1-b710-a2b69ba8767c",
       "date": "2026-09-16",
       "weekday": 3,
       "startTime": "20:00",
@@ -2719,8 +2719,8 @@
       "reason": null
     },
     {
-      "id": "ab954465-8472-489f-9430-5d2bcdcb5af9:2026-09-17",
-      "classId": "ab954465-8472-489f-9430-5d2bcdcb5af9",
+      "id": "9561194b-c960-4ef9-b199-de9e008ed4af:2026-09-17",
+      "classId": "9561194b-c960-4ef9-b199-de9e008ed4af",
       "date": "2026-09-17",
       "weekday": 4,
       "startTime": "09:30",
@@ -2737,8 +2737,8 @@
       "reason": null
     },
     {
-      "id": "e8f57999-171a-4a4f-86a2-6d3987d5afdd:2026-09-17",
-      "classId": "e8f57999-171a-4a4f-86a2-6d3987d5afdd",
+      "id": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38:2026-09-17",
+      "classId": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38",
       "date": "2026-09-17",
       "weekday": 4,
       "startTime": "18:30",
@@ -2755,8 +2755,8 @@
       "reason": null
     },
     {
-      "id": "b932c660-1eb1-4972-b9fc-b206af27540e:2026-09-17",
-      "classId": "b932c660-1eb1-4972-b9fc-b206af27540e",
+      "id": "94deaadc-adde-4731-a81a-4edd3cc09c1e:2026-09-17",
+      "classId": "94deaadc-adde-4731-a81a-4edd3cc09c1e",
       "date": "2026-09-17",
       "weekday": 4,
       "startTime": "20:00",
@@ -2773,8 +2773,8 @@
       "reason": null
     },
     {
-      "id": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0:2026-09-18",
-      "classId": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0",
+      "id": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5:2026-09-18",
+      "classId": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5",
       "date": "2026-09-18",
       "weekday": 5,
       "startTime": "09:30",
@@ -2791,8 +2791,8 @@
       "reason": null
     },
     {
-      "id": "4db2c03c-0a0f-4175-b4c1-792b50f2642c:2026-09-18",
-      "classId": "4db2c03c-0a0f-4175-b4c1-792b50f2642c",
+      "id": "fa810b5d-4be5-48af-a11c-7fb51308aaa6:2026-09-18",
+      "classId": "fa810b5d-4be5-48af-a11c-7fb51308aaa6",
       "date": "2026-09-18",
       "weekday": 5,
       "startTime": "18:00",
@@ -2809,8 +2809,8 @@
       "reason": null
     },
     {
-      "id": "90ede91e-782f-47d8-be6a-fd3a451eca39:2026-09-18",
-      "classId": "90ede91e-782f-47d8-be6a-fd3a451eca39",
+      "id": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e:2026-09-18",
+      "classId": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e",
       "date": "2026-09-18",
       "weekday": 5,
       "startTime": "19:45",
@@ -2827,8 +2827,8 @@
       "reason": null
     },
     {
-      "id": "d6409822-fb2c-4f5c-91f8-977bb3b1864c:2026-09-19",
-      "classId": "d6409822-fb2c-4f5c-91f8-977bb3b1864c",
+      "id": "62a55f0b-e39c-4161-9723-30944f513e5e:2026-09-19",
+      "classId": "62a55f0b-e39c-4161-9723-30944f513e5e",
       "date": "2026-09-19",
       "weekday": 6,
       "startTime": "10:00",
@@ -2845,8 +2845,8 @@
       "reason": null
     },
     {
-      "id": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399:2026-09-19",
-      "classId": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399",
+      "id": "db7096a2-13a8-4078-9494-1c9a930023b1:2026-09-19",
+      "classId": "db7096a2-13a8-4078-9494-1c9a930023b1",
       "date": "2026-09-19",
       "weekday": 6,
       "startTime": "11:30",
@@ -2863,8 +2863,8 @@
       "reason": null
     },
     {
-      "id": "07908aa0-8201-4d4c-8aa4-ea83140ba526:2026-09-21",
-      "classId": "07908aa0-8201-4d4c-8aa4-ea83140ba526",
+      "id": "8c439672-2684-458d-b93e-f4ac215c8501:2026-09-21",
+      "classId": "8c439672-2684-458d-b93e-f4ac215c8501",
       "date": "2026-09-21",
       "weekday": 1,
       "startTime": "09:30",
@@ -2881,8 +2881,8 @@
       "reason": null
     },
     {
-      "id": "136e5c00-9b30-4588-953f-7fcdb9b973f1:2026-09-21",
-      "classId": "136e5c00-9b30-4588-953f-7fcdb9b973f1",
+      "id": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae:2026-09-21",
+      "classId": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae",
       "date": "2026-09-21",
       "weekday": 1,
       "startTime": "18:30",
@@ -2899,8 +2899,8 @@
       "reason": null
     },
     {
-      "id": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d:2026-09-21",
-      "classId": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d",
+      "id": "a17e692e-3fbe-4a89-9935-26a8beced282:2026-09-21",
+      "classId": "a17e692e-3fbe-4a89-9935-26a8beced282",
       "date": "2026-09-21",
       "weekday": 1,
       "startTime": "20:00",
@@ -2917,8 +2917,8 @@
       "reason": null
     },
     {
-      "id": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d:2026-09-22",
-      "classId": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d",
+      "id": "ae505d01-dd75-4a66-9162-5682c2ecc9ab:2026-09-22",
+      "classId": "ae505d01-dd75-4a66-9162-5682c2ecc9ab",
       "date": "2026-09-22",
       "weekday": 2,
       "startTime": "09:30",
@@ -2935,8 +2935,8 @@
       "reason": null
     },
     {
-      "id": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3:2026-09-22",
-      "classId": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3",
+      "id": "879e713c-600c-4b6a-8744-857a3854db1e:2026-09-22",
+      "classId": "879e713c-600c-4b6a-8744-857a3854db1e",
       "date": "2026-09-22",
       "weekday": 2,
       "startTime": "17:30",
@@ -2953,8 +2953,8 @@
       "reason": null
     },
     {
-      "id": "6fbade0c-98bd-48ae-a955-56ebcd07c068:2026-09-22",
-      "classId": "6fbade0c-98bd-48ae-a955-56ebcd07c068",
+      "id": "00d44ec6-185e-4d7b-b025-37746a22ccc8:2026-09-22",
+      "classId": "00d44ec6-185e-4d7b-b025-37746a22ccc8",
       "date": "2026-09-22",
       "weekday": 2,
       "startTime": "19:30",
@@ -2971,8 +2971,8 @@
       "reason": null
     },
     {
-      "id": "6937f403-96d4-438a-a946-ae125e9bfc72:2026-09-23",
-      "classId": "6937f403-96d4-438a-a946-ae125e9bfc72",
+      "id": "427ef957-aaf6-41f0-bb1d-35a8b339245f:2026-09-23",
+      "classId": "427ef957-aaf6-41f0-bb1d-35a8b339245f",
       "date": "2026-09-23",
       "weekday": 3,
       "startTime": "09:30",
@@ -2989,8 +2989,8 @@
       "reason": null
     },
     {
-      "id": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1:2026-09-23",
-      "classId": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1",
+      "id": "e41c4a67-558e-41ce-abf7-add6e198fc95:2026-09-23",
+      "classId": "e41c4a67-558e-41ce-abf7-add6e198fc95",
       "date": "2026-09-23",
       "weekday": 3,
       "startTime": "18:30",
@@ -3007,8 +3007,8 @@
       "reason": null
     },
     {
-      "id": "f2862322-7650-4e66-9be1-9e64c658545b:2026-09-23",
-      "classId": "f2862322-7650-4e66-9be1-9e64c658545b",
+      "id": "13f23e8a-32d1-49a1-b710-a2b69ba8767c:2026-09-23",
+      "classId": "13f23e8a-32d1-49a1-b710-a2b69ba8767c",
       "date": "2026-09-23",
       "weekday": 3,
       "startTime": "20:00",
@@ -3025,8 +3025,8 @@
       "reason": null
     },
     {
-      "id": "ab954465-8472-489f-9430-5d2bcdcb5af9:2026-09-24",
-      "classId": "ab954465-8472-489f-9430-5d2bcdcb5af9",
+      "id": "9561194b-c960-4ef9-b199-de9e008ed4af:2026-09-24",
+      "classId": "9561194b-c960-4ef9-b199-de9e008ed4af",
       "date": "2026-09-24",
       "weekday": 4,
       "startTime": "09:30",
@@ -3043,8 +3043,8 @@
       "reason": null
     },
     {
-      "id": "e8f57999-171a-4a4f-86a2-6d3987d5afdd:2026-09-24",
-      "classId": "e8f57999-171a-4a4f-86a2-6d3987d5afdd",
+      "id": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38:2026-09-24",
+      "classId": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38",
       "date": "2026-09-24",
       "weekday": 4,
       "startTime": "18:30",
@@ -3061,8 +3061,8 @@
       "reason": null
     },
     {
-      "id": "b932c660-1eb1-4972-b9fc-b206af27540e:2026-09-24",
-      "classId": "b932c660-1eb1-4972-b9fc-b206af27540e",
+      "id": "94deaadc-adde-4731-a81a-4edd3cc09c1e:2026-09-24",
+      "classId": "94deaadc-adde-4731-a81a-4edd3cc09c1e",
       "date": "2026-09-24",
       "weekday": 4,
       "startTime": "20:00",
@@ -3079,8 +3079,8 @@
       "reason": null
     },
     {
-      "id": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0:2026-09-25",
-      "classId": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0",
+      "id": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5:2026-09-25",
+      "classId": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5",
       "date": "2026-09-25",
       "weekday": 5,
       "startTime": "09:30",
@@ -3097,8 +3097,8 @@
       "reason": null
     },
     {
-      "id": "4db2c03c-0a0f-4175-b4c1-792b50f2642c:2026-09-25",
-      "classId": "4db2c03c-0a0f-4175-b4c1-792b50f2642c",
+      "id": "fa810b5d-4be5-48af-a11c-7fb51308aaa6:2026-09-25",
+      "classId": "fa810b5d-4be5-48af-a11c-7fb51308aaa6",
       "date": "2026-09-25",
       "weekday": 5,
       "startTime": "18:00",
@@ -3115,8 +3115,8 @@
       "reason": null
     },
     {
-      "id": "90ede91e-782f-47d8-be6a-fd3a451eca39:2026-09-25",
-      "classId": "90ede91e-782f-47d8-be6a-fd3a451eca39",
+      "id": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e:2026-09-25",
+      "classId": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e",
       "date": "2026-09-25",
       "weekday": 5,
       "startTime": "19:45",
@@ -3133,8 +3133,8 @@
       "reason": null
     },
     {
-      "id": "d6409822-fb2c-4f5c-91f8-977bb3b1864c:2026-09-26",
-      "classId": "d6409822-fb2c-4f5c-91f8-977bb3b1864c",
+      "id": "62a55f0b-e39c-4161-9723-30944f513e5e:2026-09-26",
+      "classId": "62a55f0b-e39c-4161-9723-30944f513e5e",
       "date": "2026-09-26",
       "weekday": 6,
       "startTime": "10:00",
@@ -3151,8 +3151,8 @@
       "reason": null
     },
     {
-      "id": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399:2026-09-26",
-      "classId": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399",
+      "id": "db7096a2-13a8-4078-9494-1c9a930023b1:2026-09-26",
+      "classId": "db7096a2-13a8-4078-9494-1c9a930023b1",
       "date": "2026-09-26",
       "weekday": 6,
       "startTime": "11:30",
@@ -3169,8 +3169,8 @@
       "reason": null
     },
     {
-      "id": "07908aa0-8201-4d4c-8aa4-ea83140ba526:2026-09-28",
-      "classId": "07908aa0-8201-4d4c-8aa4-ea83140ba526",
+      "id": "8c439672-2684-458d-b93e-f4ac215c8501:2026-09-28",
+      "classId": "8c439672-2684-458d-b93e-f4ac215c8501",
       "date": "2026-09-28",
       "weekday": 1,
       "startTime": "09:30",
@@ -3187,8 +3187,8 @@
       "reason": null
     },
     {
-      "id": "136e5c00-9b30-4588-953f-7fcdb9b973f1:2026-09-28",
-      "classId": "136e5c00-9b30-4588-953f-7fcdb9b973f1",
+      "id": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae:2026-09-28",
+      "classId": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae",
       "date": "2026-09-28",
       "weekday": 1,
       "startTime": "18:30",
@@ -3205,8 +3205,8 @@
       "reason": null
     },
     {
-      "id": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d:2026-09-28",
-      "classId": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d",
+      "id": "a17e692e-3fbe-4a89-9935-26a8beced282:2026-09-28",
+      "classId": "a17e692e-3fbe-4a89-9935-26a8beced282",
       "date": "2026-09-28",
       "weekday": 1,
       "startTime": "20:00",
@@ -3223,8 +3223,8 @@
       "reason": null
     },
     {
-      "id": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d:2026-09-29",
-      "classId": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d",
+      "id": "ae505d01-dd75-4a66-9162-5682c2ecc9ab:2026-09-29",
+      "classId": "ae505d01-dd75-4a66-9162-5682c2ecc9ab",
       "date": "2026-09-29",
       "weekday": 2,
       "startTime": "09:30",
@@ -3241,8 +3241,8 @@
       "reason": null
     },
     {
-      "id": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3:2026-09-29",
-      "classId": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3",
+      "id": "879e713c-600c-4b6a-8744-857a3854db1e:2026-09-29",
+      "classId": "879e713c-600c-4b6a-8744-857a3854db1e",
       "date": "2026-09-29",
       "weekday": 2,
       "startTime": "17:30",
@@ -3259,8 +3259,8 @@
       "reason": null
     },
     {
-      "id": "6fbade0c-98bd-48ae-a955-56ebcd07c068:2026-09-29",
-      "classId": "6fbade0c-98bd-48ae-a955-56ebcd07c068",
+      "id": "00d44ec6-185e-4d7b-b025-37746a22ccc8:2026-09-29",
+      "classId": "00d44ec6-185e-4d7b-b025-37746a22ccc8",
       "date": "2026-09-29",
       "weekday": 2,
       "startTime": "19:30",
@@ -3277,8 +3277,8 @@
       "reason": null
     },
     {
-      "id": "6937f403-96d4-438a-a946-ae125e9bfc72:2026-09-30",
-      "classId": "6937f403-96d4-438a-a946-ae125e9bfc72",
+      "id": "427ef957-aaf6-41f0-bb1d-35a8b339245f:2026-09-30",
+      "classId": "427ef957-aaf6-41f0-bb1d-35a8b339245f",
       "date": "2026-09-30",
       "weekday": 3,
       "startTime": "09:30",
@@ -3295,8 +3295,8 @@
       "reason": null
     },
     {
-      "id": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1:2026-09-30",
-      "classId": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1",
+      "id": "e41c4a67-558e-41ce-abf7-add6e198fc95:2026-09-30",
+      "classId": "e41c4a67-558e-41ce-abf7-add6e198fc95",
       "date": "2026-09-30",
       "weekday": 3,
       "startTime": "18:30",
@@ -3313,8 +3313,8 @@
       "reason": null
     },
     {
-      "id": "f2862322-7650-4e66-9be1-9e64c658545b:2026-09-30",
-      "classId": "f2862322-7650-4e66-9be1-9e64c658545b",
+      "id": "13f23e8a-32d1-49a1-b710-a2b69ba8767c:2026-09-30",
+      "classId": "13f23e8a-32d1-49a1-b710-a2b69ba8767c",
       "date": "2026-09-30",
       "weekday": 3,
       "startTime": "20:00",
@@ -3331,8 +3331,8 @@
       "reason": null
     },
     {
-      "id": "ab954465-8472-489f-9430-5d2bcdcb5af9:2026-10-01",
-      "classId": "ab954465-8472-489f-9430-5d2bcdcb5af9",
+      "id": "9561194b-c960-4ef9-b199-de9e008ed4af:2026-10-01",
+      "classId": "9561194b-c960-4ef9-b199-de9e008ed4af",
       "date": "2026-10-01",
       "weekday": 4,
       "startTime": "09:30",
@@ -3349,8 +3349,8 @@
       "reason": null
     },
     {
-      "id": "e8f57999-171a-4a4f-86a2-6d3987d5afdd:2026-10-01",
-      "classId": "e8f57999-171a-4a4f-86a2-6d3987d5afdd",
+      "id": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38:2026-10-01",
+      "classId": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38",
       "date": "2026-10-01",
       "weekday": 4,
       "startTime": "18:30",
@@ -3367,8 +3367,8 @@
       "reason": null
     },
     {
-      "id": "b932c660-1eb1-4972-b9fc-b206af27540e:2026-10-01",
-      "classId": "b932c660-1eb1-4972-b9fc-b206af27540e",
+      "id": "94deaadc-adde-4731-a81a-4edd3cc09c1e:2026-10-01",
+      "classId": "94deaadc-adde-4731-a81a-4edd3cc09c1e",
       "date": "2026-10-01",
       "weekday": 4,
       "startTime": "20:00",
@@ -3385,8 +3385,8 @@
       "reason": null
     },
     {
-      "id": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0:2026-10-02",
-      "classId": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0",
+      "id": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5:2026-10-02",
+      "classId": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5",
       "date": "2026-10-02",
       "weekday": 5,
       "startTime": "09:30",
@@ -3403,8 +3403,8 @@
       "reason": null
     },
     {
-      "id": "4db2c03c-0a0f-4175-b4c1-792b50f2642c:2026-10-02",
-      "classId": "4db2c03c-0a0f-4175-b4c1-792b50f2642c",
+      "id": "fa810b5d-4be5-48af-a11c-7fb51308aaa6:2026-10-02",
+      "classId": "fa810b5d-4be5-48af-a11c-7fb51308aaa6",
       "date": "2026-10-02",
       "weekday": 5,
       "startTime": "18:00",
@@ -3421,8 +3421,8 @@
       "reason": null
     },
     {
-      "id": "90ede91e-782f-47d8-be6a-fd3a451eca39:2026-10-02",
-      "classId": "90ede91e-782f-47d8-be6a-fd3a451eca39",
+      "id": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e:2026-10-02",
+      "classId": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e",
       "date": "2026-10-02",
       "weekday": 5,
       "startTime": "19:45",
@@ -3439,8 +3439,8 @@
       "reason": null
     },
     {
-      "id": "d6409822-fb2c-4f5c-91f8-977bb3b1864c:2026-10-03",
-      "classId": "d6409822-fb2c-4f5c-91f8-977bb3b1864c",
+      "id": "62a55f0b-e39c-4161-9723-30944f513e5e:2026-10-03",
+      "classId": "62a55f0b-e39c-4161-9723-30944f513e5e",
       "date": "2026-10-03",
       "weekday": 6,
       "startTime": "10:00",
@@ -3457,8 +3457,8 @@
       "reason": null
     },
     {
-      "id": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399:2026-10-03",
-      "classId": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399",
+      "id": "db7096a2-13a8-4078-9494-1c9a930023b1:2026-10-03",
+      "classId": "db7096a2-13a8-4078-9494-1c9a930023b1",
       "date": "2026-10-03",
       "weekday": 6,
       "startTime": "11:30",
@@ -3475,8 +3475,8 @@
       "reason": null
     },
     {
-      "id": "07908aa0-8201-4d4c-8aa4-ea83140ba526:2026-10-05",
-      "classId": "07908aa0-8201-4d4c-8aa4-ea83140ba526",
+      "id": "8c439672-2684-458d-b93e-f4ac215c8501:2026-10-05",
+      "classId": "8c439672-2684-458d-b93e-f4ac215c8501",
       "date": "2026-10-05",
       "weekday": 1,
       "startTime": "09:30",
@@ -3493,8 +3493,8 @@
       "reason": null
     },
     {
-      "id": "136e5c00-9b30-4588-953f-7fcdb9b973f1:2026-10-05",
-      "classId": "136e5c00-9b30-4588-953f-7fcdb9b973f1",
+      "id": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae:2026-10-05",
+      "classId": "89d0cc9b-1de5-4fb9-9b37-88ff4155f8ae",
       "date": "2026-10-05",
       "weekday": 1,
       "startTime": "18:30",
@@ -3511,8 +3511,8 @@
       "reason": null
     },
     {
-      "id": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d:2026-10-05",
-      "classId": "0323cc3b-a8c4-4b84-aecf-cd67fa88865d",
+      "id": "a17e692e-3fbe-4a89-9935-26a8beced282:2026-10-05",
+      "classId": "a17e692e-3fbe-4a89-9935-26a8beced282",
       "date": "2026-10-05",
       "weekday": 1,
       "startTime": "20:00",
@@ -3529,8 +3529,8 @@
       "reason": null
     },
     {
-      "id": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d:2026-10-06",
-      "classId": "26cbe93f-0b37-4e25-80e3-ba980b7fbc9d",
+      "id": "ae505d01-dd75-4a66-9162-5682c2ecc9ab:2026-10-06",
+      "classId": "ae505d01-dd75-4a66-9162-5682c2ecc9ab",
       "date": "2026-10-06",
       "weekday": 2,
       "startTime": "09:30",
@@ -3547,8 +3547,8 @@
       "reason": null
     },
     {
-      "id": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3:2026-10-06",
-      "classId": "b6b2243d-a71d-4cc1-b01f-a972ac85ffa3",
+      "id": "879e713c-600c-4b6a-8744-857a3854db1e:2026-10-06",
+      "classId": "879e713c-600c-4b6a-8744-857a3854db1e",
       "date": "2026-10-06",
       "weekday": 2,
       "startTime": "17:30",
@@ -3565,8 +3565,8 @@
       "reason": null
     },
     {
-      "id": "6fbade0c-98bd-48ae-a955-56ebcd07c068:2026-10-06",
-      "classId": "6fbade0c-98bd-48ae-a955-56ebcd07c068",
+      "id": "00d44ec6-185e-4d7b-b025-37746a22ccc8:2026-10-06",
+      "classId": "00d44ec6-185e-4d7b-b025-37746a22ccc8",
       "date": "2026-10-06",
       "weekday": 2,
       "startTime": "19:30",
@@ -3583,8 +3583,8 @@
       "reason": null
     },
     {
-      "id": "6937f403-96d4-438a-a946-ae125e9bfc72:2026-10-07",
-      "classId": "6937f403-96d4-438a-a946-ae125e9bfc72",
+      "id": "427ef957-aaf6-41f0-bb1d-35a8b339245f:2026-10-07",
+      "classId": "427ef957-aaf6-41f0-bb1d-35a8b339245f",
       "date": "2026-10-07",
       "weekday": 3,
       "startTime": "09:30",
@@ -3601,8 +3601,8 @@
       "reason": null
     },
     {
-      "id": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1:2026-10-07",
-      "classId": "35cb2237-05d2-46b9-b3bd-1a7fe75fc3b1",
+      "id": "e41c4a67-558e-41ce-abf7-add6e198fc95:2026-10-07",
+      "classId": "e41c4a67-558e-41ce-abf7-add6e198fc95",
       "date": "2026-10-07",
       "weekday": 3,
       "startTime": "18:30",
@@ -3619,8 +3619,8 @@
       "reason": null
     },
     {
-      "id": "f2862322-7650-4e66-9be1-9e64c658545b:2026-10-07",
-      "classId": "f2862322-7650-4e66-9be1-9e64c658545b",
+      "id": "13f23e8a-32d1-49a1-b710-a2b69ba8767c:2026-10-07",
+      "classId": "13f23e8a-32d1-49a1-b710-a2b69ba8767c",
       "date": "2026-10-07",
       "weekday": 3,
       "startTime": "20:00",
@@ -3637,8 +3637,8 @@
       "reason": null
     },
     {
-      "id": "ab954465-8472-489f-9430-5d2bcdcb5af9:2026-10-08",
-      "classId": "ab954465-8472-489f-9430-5d2bcdcb5af9",
+      "id": "9561194b-c960-4ef9-b199-de9e008ed4af:2026-10-08",
+      "classId": "9561194b-c960-4ef9-b199-de9e008ed4af",
       "date": "2026-10-08",
       "weekday": 4,
       "startTime": "09:30",
@@ -3655,8 +3655,8 @@
       "reason": null
     },
     {
-      "id": "e8f57999-171a-4a4f-86a2-6d3987d5afdd:2026-10-08",
-      "classId": "e8f57999-171a-4a4f-86a2-6d3987d5afdd",
+      "id": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38:2026-10-08",
+      "classId": "3bd7cb56-e885-4ecb-bf58-3a5403d24e38",
       "date": "2026-10-08",
       "weekday": 4,
       "startTime": "18:30",
@@ -3673,8 +3673,8 @@
       "reason": null
     },
     {
-      "id": "b932c660-1eb1-4972-b9fc-b206af27540e:2026-10-08",
-      "classId": "b932c660-1eb1-4972-b9fc-b206af27540e",
+      "id": "94deaadc-adde-4731-a81a-4edd3cc09c1e:2026-10-08",
+      "classId": "94deaadc-adde-4731-a81a-4edd3cc09c1e",
       "date": "2026-10-08",
       "weekday": 4,
       "startTime": "20:00",
@@ -3691,8 +3691,8 @@
       "reason": null
     },
     {
-      "id": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0:2026-10-09",
-      "classId": "e7a8b809-ef2e-477d-aaac-a3adcde9f5d0",
+      "id": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5:2026-10-09",
+      "classId": "1dbb1c38-48b4-4c3f-9b36-bbc300a72da5",
       "date": "2026-10-09",
       "weekday": 5,
       "startTime": "09:30",
@@ -3709,8 +3709,8 @@
       "reason": null
     },
     {
-      "id": "4db2c03c-0a0f-4175-b4c1-792b50f2642c:2026-10-09",
-      "classId": "4db2c03c-0a0f-4175-b4c1-792b50f2642c",
+      "id": "fa810b5d-4be5-48af-a11c-7fb51308aaa6:2026-10-09",
+      "classId": "fa810b5d-4be5-48af-a11c-7fb51308aaa6",
       "date": "2026-10-09",
       "weekday": 5,
       "startTime": "18:00",
@@ -3727,8 +3727,8 @@
       "reason": null
     },
     {
-      "id": "90ede91e-782f-47d8-be6a-fd3a451eca39:2026-10-09",
-      "classId": "90ede91e-782f-47d8-be6a-fd3a451eca39",
+      "id": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e:2026-10-09",
+      "classId": "b8d42ff9-dfb4-46a4-947d-a103fb300a2e",
       "date": "2026-10-09",
       "weekday": 5,
       "startTime": "19:45",
@@ -3745,8 +3745,8 @@
       "reason": null
     },
     {
-      "id": "d6409822-fb2c-4f5c-91f8-977bb3b1864c:2026-10-10",
-      "classId": "d6409822-fb2c-4f5c-91f8-977bb3b1864c",
+      "id": "62a55f0b-e39c-4161-9723-30944f513e5e:2026-10-10",
+      "classId": "62a55f0b-e39c-4161-9723-30944f513e5e",
       "date": "2026-10-10",
       "weekday": 6,
       "startTime": "10:00",
@@ -3763,8 +3763,8 @@
       "reason": null
     },
     {
-      "id": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399:2026-10-10",
-      "classId": "e21137cb-c2f4-4fc9-9ccc-44e44c4d3399",
+      "id": "db7096a2-13a8-4078-9494-1c9a930023b1:2026-10-10",
+      "classId": "db7096a2-13a8-4078-9494-1c9a930023b1",
       "date": "2026-10-10",
       "weekday": 6,
       "startTime": "11:30",

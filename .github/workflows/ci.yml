@@ -1,0 +1,586 @@
+# ============================================================================
+# Integración continua · Ananda Yoga
+#
+# Todas las comprobaciones se resuelven con el Node que trae el runner: sin
+# dependencias externas, sin acciones de terceros y sin ningún secreto.
+#
+# No despliega nada. GitHub Pages se publica al fusionar en «main» con su
+# propio flujo («pages build and deployment»), así que este archivo se
+# mantiene fuera de las subidas a «main» para no interferir con él.
+# ============================================================================
+name: CI
+
+on:
+  push:
+    branches-ignore:
+      - main
+  # Las pull requests sí se revisan aunque apunten a «main»: una PR no
+  # despliega, solo valida lo que se pretende fusionar.
+  pull_request:
+  workflow_dispatch:
+
+# Solo lectura. Este flujo nunca escribe en el repositorio.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # --------------------------------------------------------------------------
+  # Tests del núcleo de horarios (node:test, sin framework externo).
+  # --------------------------------------------------------------------------
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Ejecutar los tests
+        run: |
+          if [ ! -d tests ]; then
+            echo "::error::no existe la carpeta tests/"
+            exit 1
+          fi
+          node --test tests/
+
+  # --------------------------------------------------------------------------
+  # Sintaxis de todos los .js versionados.
+  # --------------------------------------------------------------------------
+  syntax:
+    name: Sintaxis de JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Comprobar que todo el JavaScript parsea
+        run: |
+          cat > "$RUNNER_TEMP/comprobar-sintaxis.mjs" <<'SCRIPT'
+          // Solo se revisan archivos reales del repositorio: el JavaScript
+          // incrustado en index.html no existe como archivo y no se toca.
+          import { execFileSync, spawnSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+
+          const files = execFileSync('git', ['ls-files', '-z', '*.js', '*.mjs', '*.cjs'], {
+            encoding: 'utf8',
+          })
+            .split('\0')
+            .filter(Boolean)
+            .filter((file) => !file.includes('node_modules/'));
+
+          // Un módulo ES no parsea como script clásico y viceversa: el archivo
+          // se acepta si parsea en alguno de los dos modos que le corresponden.
+          const modesFor = (file) => {
+            if (file.endsWith('.mjs')) return ['module'];
+            if (file.endsWith('.cjs')) return ['commonjs'];
+            return ['commonjs', 'module'];
+          };
+
+          const parses = (source, mode) =>
+            spawnSync(process.execPath, [`--input-type=${mode}`, '--check'], {
+              input: source,
+              encoding: 'utf8',
+            });
+
+          let failed = 0;
+          for (const file of files) {
+            const source = readFileSync(file, 'utf8');
+            const attempts = modesFor(file).map((mode) => ({ mode, result: parses(source, mode) }));
+            const passed = attempts.find(({ result }) => result.status === 0);
+
+            if (passed) {
+              const kind = passed.mode === 'module' ? 'módulo ES' : 'script clásico';
+              console.log(`OK    ${file}  (${kind})`);
+              continue;
+            }
+
+            failed++;
+            console.log(`FALLA ${file}`);
+            const blamed = attempts.find(({ mode }) => mode === 'module') || attempts[0];
+            const detail = (blamed.result.stderr || '')
+              .split('\n')
+              .filter((line) => /Error/.test(line))
+              .slice(0, 2)
+              .join(' · ')
+              .trim();
+            console.log(`::error file=${file}::error de sintaxis: ${detail || 'no parsea'}`);
+          }
+
+          console.log(`Revisados ${files.length} archivos JavaScript · ${failed} con errores.`);
+          process.exit(failed > 0 ? 1 : 0);
+          SCRIPT
+          node "$RUNNER_TEMP/comprobar-sintaxis.mjs"
+
+  # --------------------------------------------------------------------------
+  # Detección de secretos. Busca valores reales, no la mención de una palabra:
+  # la documentación habla de «service_role» a propósito para advertir de ella.
+  # --------------------------------------------------------------------------
+  secrets-scan:
+    name: Secretos
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Buscar credenciales en los archivos versionados
+        run: |
+          cat > "$RUNNER_TEMP/buscar-secretos.mjs" <<'SCRIPT'
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync, statSync } from 'node:fs';
+
+          const MAX_BYTES = 1_500_000;
+          const BINARY =
+            /\.(png|jpe?g|webp|gif|ico|svgz|mp4|webm|mov|mp3|wav|woff2?|ttf|otf|eot|pdf|zip|gz|bz2|7z|rar|psd)$/i;
+
+          // Archivos que nunca deben versionarse.
+          const FORBIDDEN_FILES =
+            /(^|\/)(\.env(\.[^/]+)?|id_rsa|id_dsa|id_ecdsa|id_ed25519|.*\.(pem|pfx|p12|keystore|jks))$/i;
+          const ALLOWED_FILES = /(^|\/)\.env\.(example|sample|template)$/i;
+
+          // Textos que delatan un marcador de posición, no una credencial real.
+          const PLACEHOLDER =
+            /(x{4,}|your|tu[-_]|aqui|aquí|ejemplo|example|sample|placeholder|replace|changeme|cambia|pega|dummy|<|\.\.\.|…|^postgres$|^password$)/i;
+
+          const RULES = [
+            {
+              label: 'clave privada (PEM/SSH/PGP)',
+              regex: /-----BEGIN [A-Z0-9 ]*PRIVATE KEY/g,
+              group: 0,
+              allowPlaceholder: false,
+            },
+            {
+              label: 'clave de Stripe en vivo',
+              regex: /\b[sr]k_live_[0-9a-zA-Z]{16,}/g,
+              group: 0,
+            },
+            {
+              label: 'token de GitHub',
+              regex: /\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{30,}/g,
+              group: 0,
+            },
+            {
+              label: 'clave de acceso de AWS',
+              regex: /\bAKIA[0-9A-Z]{16}/g,
+              group: 0,
+            },
+            {
+              // Exige un valor asignado: la palabra suelta en la documentación no cuenta.
+              label: 'valor asignado a service_role / SUPABASE_SERVICE',
+              regex:
+                /(?:service_role(?:_?key)?|SUPABASE_SERVICE[A-Z_]*)\s*["']?\s*[:=]\s*["']?([A-Za-z0-9._+/-]{20,})/g,
+              group: 1,
+            },
+            {
+              label: 'cadena de conexión de Postgres con contraseña',
+              regex: /\bpostgres(?:ql)?:\/\/[A-Za-z0-9._-]+:([^\s@/'"`]{8,})@/g,
+              group: 1,
+            },
+          ];
+
+          // Las claves de Supabase son JWT: se mira el rol dentro del token.
+          // «service_role» es un fallo grave; «anon» es pública por diseño.
+          const JWT = /\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g;
+
+          const errors = [];
+          const warnings = [];
+
+          const mask = (value) => {
+            const text = String(value);
+            if (text.length <= 8) return '********';
+            return `${text.slice(0, 4)}…${text.slice(-2)} (${text.length} caracteres)`;
+          };
+
+          const lineOf = (content, index) => {
+            let line = 1;
+            for (let k = 0; k < index; k++) if (content[k] === '\n') line++;
+            return line;
+          };
+
+          const decodePayload = (token) => {
+            try {
+              return Buffer.from(token.split('.')[1], 'base64url').toString('utf8');
+            } catch {
+              return '';
+            }
+          };
+
+          const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
+            .split('\0')
+            .filter(Boolean);
+
+          for (const file of files) {
+            if (FORBIDDEN_FILES.test(file) && !ALLOWED_FILES.test(file)) {
+              errors.push({ file, line: 1, message: 'este archivo no debería estar versionado' });
+            }
+            if (BINARY.test(file)) continue;
+
+            let content;
+            try {
+              if (statSync(file).size > MAX_BYTES) continue;
+              content = readFileSync(file, 'utf8');
+            } catch {
+              continue;
+            }
+            if (content.includes('\0')) continue;
+
+            for (const rule of RULES) {
+              rule.regex.lastIndex = 0;
+              let match;
+              while ((match = rule.regex.exec(content)) !== null) {
+                const value = match[rule.group] ?? match[0];
+                if (rule.allowPlaceholder !== false && PLACEHOLDER.test(value)) continue;
+                errors.push({
+                  file,
+                  line: lineOf(content, match.index),
+                  message: `${rule.label} → ${mask(value)}`,
+                });
+              }
+            }
+
+            JWT.lastIndex = 0;
+            let token;
+            while ((token = JWT.exec(content)) !== null) {
+              const payload = decodePayload(token[0]);
+              const line = lineOf(content, token.index);
+              if (/"role"\s*:\s*"service_role"/.test(payload)) {
+                errors.push({ file, line, message: `clave service_role de Supabase → ${mask(token[0])}` });
+              } else if (/"role"\s*:\s*"anon"/.test(payload)) {
+                warnings.push({
+                  file,
+                  line,
+                  message: 'anon key incrustada: es pública por diseño, comprueba que sea la correcta',
+                });
+              } else {
+                warnings.push({ file, line, message: `cadena con forma de JWT → ${mask(token[0])}` });
+              }
+            }
+          }
+
+          for (const item of warnings) {
+            console.log(`::warning file=${item.file},line=${item.line}::${item.message}`);
+          }
+          for (const item of errors) {
+            console.log(`::error file=${item.file},line=${item.line}::${item.message}`);
+          }
+
+          console.log(
+            `Revisados ${files.length} archivos versionados · ${errors.length} hallazgos · ${warnings.length} avisos.`,
+          );
+          process.exit(errors.length > 0 ? 1 : 0);
+          SCRIPT
+          node "$RUNNER_TEMP/buscar-secretos.mjs"
+
+  # --------------------------------------------------------------------------
+  # Archivos pesados: el sitio es estático y se sirve tal cual desde Pages.
+  # --------------------------------------------------------------------------
+  heavy-files:
+    name: Archivos pesados
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Comprobar que ningún archivo supera los 5 MB
+        run: |
+          cat > "$RUNNER_TEMP/archivos-pesados.mjs" <<'SCRIPT'
+          import { execFileSync } from 'node:child_process';
+          import { statSync } from 'node:fs';
+
+          const LIMIT_MB = 5;
+          const LIMIT = LIMIT_MB * 1024 * 1024;
+
+          const sizes = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
+            .split('\0')
+            .filter(Boolean)
+            .map((file) => {
+              try {
+                return { file, size: statSync(file).size };
+              } catch {
+                return null;
+              }
+            })
+            .filter(Boolean)
+            .sort((a, b) => b.size - a.size);
+
+          const mb = (bytes) => (bytes / 1024 / 1024).toFixed(2);
+
+          console.log(`Los ${Math.min(5, sizes.length)} archivos más grandes:`);
+          for (const entry of sizes.slice(0, 5)) {
+            console.log(`  ${mb(entry.size).padStart(7)} MB  ${entry.file}`);
+          }
+
+          const heavy = sizes.filter((entry) => entry.size > LIMIT);
+          for (const entry of heavy) {
+            console.log(`::error file=${entry.file}::pesa ${mb(entry.size)} MB y el límite son ${LIMIT_MB} MB`);
+          }
+
+          console.log(
+            heavy.length === 0
+              ? `Ningún archivo supera los ${LIMIT_MB} MB (${sizes.length} archivos revisados).`
+              : `${heavy.length} archivo(s) por encima de ${LIMIT_MB} MB.`,
+          );
+          process.exit(heavy.length > 0 ? 1 : 0);
+          SCRIPT
+          node "$RUNNER_TEMP/archivos-pesados.mjs"
+
+  # --------------------------------------------------------------------------
+  # Validación básica del HTML público y del panel.
+  # --------------------------------------------------------------------------
+  html:
+    name: HTML
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validar index.html y admin/index.html
+        run: |
+          cat > "$RUNNER_TEMP/validar-html.mjs" <<'SCRIPT'
+          // Comprueba doctype, etiquetas balanceadas, lang, title y viewport.
+          import { readFileSync, existsSync } from 'node:fs';
+
+          const VOID_ELEMENTS = new Set([
+            'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
+            'link', 'meta', 'param', 'source', 'track', 'wbr',
+          ]);
+
+          // Elementos SVG sin contenido que a veces se escriben sin barra final.
+          const EMPTY_FOREIGN_ELEMENTS = new Set([
+            'path', 'circle', 'rect', 'line', 'ellipse', 'polygon', 'polyline', 'use',
+            'stop', 'image', 'animate', 'animatetransform', 'animatemotion', 'set',
+            'mpath', 'feblend', 'fecolormatrix', 'fecomposite', 'fedropshadow',
+            'fedisplacementmap', 'feflood', 'fegaussianblur', 'feoffset',
+            'feturbulence', 'fefuncr', 'fefuncg', 'fefuncb', 'fefunca',
+          ]);
+
+          // Contenido literal: dentro no se interpretan etiquetas.
+          const RAW_TEXT_ELEMENTS = new Set(['script', 'style', 'textarea', 'title']);
+
+          // Elementos cuyo cierre es opcional en HTML.
+          const OPTIONAL_END_ELEMENTS = new Set([
+            'p', 'li', 'dt', 'dd', 'option', 'optgroup', 'thead', 'tbody', 'tfoot',
+            'tr', 'td', 'th', 'rt', 'rp', 'colgroup', 'caption',
+          ]);
+
+          const ATTRIBUTE_RE =
+            /([a-zA-Z_:@][-a-zA-Z0-9_:.]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+
+          function parseAttributes(inner) {
+            const attributes = new Map();
+            ATTRIBUTE_RE.lastIndex = 0;
+            let match;
+            while ((match = ATTRIBUTE_RE.exec(inner)) !== null) {
+              const name = match[1].toLowerCase();
+              const value = match[2] ?? match[3] ?? match[4] ?? '';
+              if (!attributes.has(name)) attributes.set(name, value);
+            }
+            return attributes;
+          }
+
+          function analyse(html) {
+            const lower = html.toLowerCase();
+            const errors = [];
+            const stack = [];
+            const metas = [];
+            let htmlAttributes = null;
+            let titleText = null;
+            let titleCount = 0;
+            let index = 0;
+
+            const lineOf = (position) => {
+              let line = 1;
+              for (let k = 0; k < position; k++) if (html[k] === '\n') line++;
+              return line;
+            };
+
+            while (index < html.length) {
+              const start = html.indexOf('<', index);
+              if (start === -1) break;
+
+              if (lower.startsWith('<!--', start)) {
+                const end = html.indexOf('-->', start + 4);
+                index = end === -1 ? html.length : end + 3;
+                continue;
+              }
+              if (html[start + 1] === '!' || html[start + 1] === '?') {
+                const end = html.indexOf('>', start);
+                index = end === -1 ? html.length : end + 1;
+                continue;
+              }
+
+              let cursor = start + 1;
+              const isClosing = html[cursor] === '/';
+              if (isClosing) cursor++;
+
+              const nameMatch = /^[a-zA-Z][a-zA-Z0-9:._-]*/.exec(html.slice(cursor, cursor + 64));
+              if (!nameMatch) {
+                index = start + 1; // Un «<» suelto en el texto, no es una etiqueta.
+                continue;
+              }
+              const name = nameMatch[0].toLowerCase();
+              cursor += nameMatch[0].length;
+
+              let quote = null;
+              let end = -1;
+              for (let k = cursor; k < html.length; k++) {
+                const character = html[k];
+                if (quote) {
+                  if (character === quote) quote = null;
+                  continue;
+                }
+                if (character === '"' || character === "'") {
+                  quote = character;
+                  continue;
+                }
+                if (character === '>') {
+                  end = k;
+                  break;
+                }
+              }
+              if (end === -1) {
+                errors.push(`línea ${lineOf(start)}: etiqueta <${name}> sin cerrar con «>»`);
+                break;
+              }
+
+              const inner = html.slice(cursor, end);
+              const selfClosing = /\/\s*$/.test(inner);
+              index = end + 1;
+
+              if (isClosing) {
+                const position = stack.map((entry) => entry.name).lastIndexOf(name);
+                if (position === -1) {
+                  errors.push(`línea ${lineOf(start)}: </${name}> sin apertura`);
+                  continue;
+                }
+                const dangling = stack
+                  .slice(position + 1)
+                  .filter((entry) => !OPTIONAL_END_ELEMENTS.has(entry.name));
+                for (const entry of dangling) {
+                  errors.push(
+                    `línea ${lineOf(entry.start)}: <${entry.name}> sin cerrar (aparece </${name}> en la línea ${lineOf(start)})`,
+                  );
+                }
+                stack.length = position;
+                continue;
+              }
+
+              if (name === 'html' && !htmlAttributes) htmlAttributes = parseAttributes(inner);
+              if (name === 'meta') metas.push(parseAttributes(inner));
+
+              const isVoid =
+                VOID_ELEMENTS.has(name) || (!selfClosing && EMPTY_FOREIGN_ELEMENTS.has(name));
+
+              if (RAW_TEXT_ELEMENTS.has(name) && !selfClosing && !isVoid) {
+                const closeAt = lower.indexOf(`</${name}`, index);
+                if (closeAt === -1) {
+                  errors.push(`línea ${lineOf(start)}: <${name}> sin cierre`);
+                  break;
+                }
+                if (name === 'title') {
+                  titleCount++;
+                  if (titleText === null) titleText = html.slice(index, closeAt).trim();
+                }
+                const closeEnd = html.indexOf('>', closeAt);
+                index = closeEnd === -1 ? html.length : closeEnd + 1;
+                continue;
+              }
+
+              if (!selfClosing && !isVoid) stack.push({ name, start });
+            }
+
+            for (const entry of stack) {
+              if (OPTIONAL_END_ELEMENTS.has(entry.name)) continue;
+              errors.push(`línea ${lineOf(entry.start)}: <${entry.name}> queda sin cerrar`);
+            }
+
+            const viewport = metas.find((meta) => (meta.get('name') || '').toLowerCase() === 'viewport');
+            const charset = metas.find((meta) => meta.has('charset'));
+
+            return { errors, htmlAttributes, titleText, titleCount, viewport, charset };
+          }
+
+          function validate(file) {
+            const problems = [];
+            const warnings = [];
+
+            if (!existsSync(file)) return { problems: [`no existe el archivo ${file}`], warnings };
+
+            const html = readFileSync(file, 'utf8').replace(/^﻿/, '');
+            const report = analyse(html);
+            problems.push(...report.errors);
+
+            if (!/^\s*<!doctype\s+html\s*>/i.test(html)) {
+              problems.push('falta «<!DOCTYPE html>» al principio del documento');
+            }
+            if (!report.htmlAttributes) {
+              problems.push('falta la etiqueta <html>');
+            } else if (!(report.htmlAttributes.get('lang') || '').trim()) {
+              problems.push('la etiqueta <html> no declara «lang»');
+            }
+            if (report.titleCount === 0) {
+              problems.push('falta <title>');
+            } else if (report.titleCount > 1) {
+              problems.push(`hay ${report.titleCount} etiquetas <title>, debe haber una`);
+            } else if (!report.titleText) {
+              problems.push('el <title> está vacío');
+            }
+            if (!report.viewport) {
+              problems.push('falta <meta name="viewport">');
+            } else if (!/width\s*=\s*device-width/i.test(report.viewport.get('content') || '')) {
+              problems.push('el «viewport» no incluye «width=device-width»');
+            }
+            if (!report.charset) {
+              warnings.push('no se declara <meta charset>');
+            }
+
+            return { problems, warnings };
+          }
+
+          const files = process.argv.slice(2);
+          let failed = false;
+          for (const file of files) {
+            const { problems, warnings } = validate(file);
+            for (const warning of warnings) console.log(`::warning file=${file}::${warning}`);
+            if (problems.length === 0) {
+              console.log(`OK    ${file}`);
+              continue;
+            }
+            failed = true;
+            console.log(`FALLA ${file}`);
+            for (const problem of problems) console.log(`::error file=${file}::${problem}`);
+          }
+
+          process.exit(failed ? 1 : 0);
+          SCRIPT
+          # Los dos documentos obligatorios, más cualquier otro HTML versionado
+          # que se añada en el futuro.
+          extra=$(git ls-files '*.html' | grep -vx -e 'index.html' -e 'admin/index.html' || true)
+          node "$RUNNER_TEMP/validar-html.mjs" index.html admin/index.html $extra

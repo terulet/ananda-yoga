@@ -951,8 +951,16 @@ export function buildSnapshot({
     to: rangeTo
   });
 
+  // Una práctica retirada del catálogo (active=false) puede seguir teniendo clases
+  // activas en el horario. Si se excluyera, la instantánea publicaría sesiones cuyo
+  // practiceSlug no existe en practices[] y la web pública, que solo lee la
+  // instantánea, no sabría cómo llamarlas. Así que se incluye toda práctica que
+  // alguna sesión publicada esté usando, esté activa o no.
+  const slugsEnUso = new Set(sessions.map((s) => s.practiceSlug).filter(Boolean));
+
   const practiceList = (Array.isArray(practices) ? practices : [])
-    .filter((practice) => practice && practice.active !== false && practice.slug)
+    .filter((practice) => practice && practice.slug &&
+      (practice.active !== false || slugsEnUso.has(practice.slug)))
     .slice()
     .sort((a, b) => {
       const orderA = toIntOrNull(field(a, 'sort_order', 'sortOrder')) ?? 999;
@@ -1138,7 +1146,9 @@ export function diffAgainstSnapshot(current, snapshot) {
     sessionLabel,
     SESSION_DIFF_FIELDS
   );
-  compareCollection('closure', now.closures, published.closures, closureKey, closureLabel, null);
+  // El motivo del cierre se muestra en la web («Vacaciones», «Obras»), así que
+  // cambiarlo sin tocar las fechas también es un cambio pendiente de publicar.
+  compareCollection('closure', now.closures, published.closures, closureKey, closureLabel, ['reason']);
   compareCollection(
     'event',
     now.events,
