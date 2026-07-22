@@ -27,8 +27,8 @@ node --test --test-name-pattern "cierre"   # filtrar por nombre
 > `node --test "tests/*.test.js"`, que funciona en Node 22+ (el propio Node
 > expande el patrón, así que también en Windows).
 
-Salida esperada hoy: **163 tests, 161 en verde y 2 saltados** (los dos saltados
-documentan sendos fallos del núcleo; ver más abajo).
+Salida esperada hoy: **163 tests, 162 en verde y 1 saltado** (el saltado
+documenta un fallo del núcleo todavía sin corregir; ver más abajo).
 
 ## Qué cubre cada archivo
 
@@ -96,24 +96,31 @@ documentan sendos fallos del núcleo; ver más abajo).
   importan el núcleo con rutas relativas (`../js/shared/schedule-core.js`).
 - **Sin red, sin DOM, sin dependencias.** El núcleo es puro y los tests también.
 
-## Fallos detectados y no corregidos
+## Fallo detectado y no corregido
 
-Dos tests están marcados con `{ skip: 'BUG: …' }`. Describen el comportamiento
-correcto, no el actual: quitar el `skip` los pone en rojo hasta que se arregle
-`js/shared/schedule-core.js`. No se han corregido aquí porque ese archivo lo
+Un test está marcado con `{ skip: 'BUG: …' }`. Describe el comportamiento
+correcto, no el actual: quitar el `skip` lo pone en rojo hasta que se arregle
+`js/shared/schedule-core.js`. No se corrige desde aquí porque ese archivo lo
 mantiene otra parte del equipo.
 
-1. **`publication.test.js` · «detecta el cambio de motivo de un cierre que
-   mantiene las fechas».** `diffAgainstSnapshot` compara los cierres solo por su
-   rango (`compareCollection` recibe `fields = null`). Si se cambia el motivo de
-   un cierre sin tocar las fechas, el panel dirá que no hay nada que publicar y
-   la web seguirá mostrando el motivo antiguo.
+**`publication.test.js` · «detecta el cambio de motivo de un cierre que mantiene
+las fechas».** `diffAgainstSnapshot` compara los cierres pasando
+`fields = ['reason']`, una lista plana, mientras que `compareFields` espera pares
+`[clave, etiqueta]` y desestructura cada elemento: de la cadena `'reason'` saca
+clave `'r'` y etiqueta `'e'`. Termina comparando `before['r']` con `after['r']`,
+siempre indefinidos, así que cambiar «Vacaciones» por «Obras» sin tocar las
+fechas no se detecta: el panel diría que no hay nada que publicar y la web
+seguiría mostrando el motivo antiguo. Arreglo: pasar `[['reason', 'motivo']]`.
 
-2. **`publication.test.js` · «toda sesión publicada tiene su práctica en la lista
-   de prácticas».** `buildSnapshot` descarta las prácticas con `active = false`,
-   pero sigue expandiendo las clases activas que las usan. La instantánea puede
-   quedar con `sessions[].practiceSlug` sin entrada en `practices[]`, y la web
-   pública solo lee la instantánea.
+Cuidado al escribir este tipo de test: si el cierre pisa una sesión, el cambio se
+detecta igualmente por el motivo de **la sesión** y el test pasa sin comprobar la
+comparación de cierres. Por eso el cierre de prueba cae en martes y miércoles y
+la única sesión de la semana es del jueves.
+
+Ya corregido en el núcleo (el test se queda como red de seguridad): la
+instantánea publicaba sesiones cuyo `practiceSlug` no existía en `practices[]`
+cuando la práctica estaba marcada como `active = false`; lo cubre «toda sesión
+publicada tiene su práctica en la lista de prácticas».
 
 ## Añadir tests
 

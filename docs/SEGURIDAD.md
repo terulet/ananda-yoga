@@ -57,6 +57,12 @@ from pg_tables
 where schemaname = 'public' and rowsecurity = false;
 ```
 
+La migración `0002_rls.sql` termina con un bloque de verificación que **hace fallar la
+propia migración** si alguna tabla del esquema se queda sin RLS o si el rol anónimo puede
+leer algo que no sea la versión publicada. Es decir: no se puede desplegar el esquema en
+un estado inseguro sin que la instalación dé error. La consulta de arriba sirve para
+volver a comprobarlo más adelante, cuando se añadan tablas nuevas.
+
 La clave que **jamás** puede aparecer en el navegador es la `service_role`: esa sí se
 salta RLS por completo. No se usa en este proyecto, ni en frontend ni en scripts del
 repo.
@@ -78,14 +84,20 @@ Los roles viven en `profiles.role` y las políticas RLS los consultan.
 | Gestionar `practices` y `teachers` | ❌ | ❌ | ❌ | ✅ |
 | Gestionar `profiles` (altas, cambios de rol) | ❌ | ❌ | ❌ | ✅ |
 | Leer `audit_log` | ❌ | ✅ | ✅ | ✅ |
-| Escribir en `audit_log` a mano | ❌ | ❌ | ❌ | ❌ |
+| Añadir una entrada a `audit_log` | ❌ | ✅ | ✅ | ✅ |
+| Modificar o borrar `audit_log` | ❌ | ❌ | ❌ | ❌ |
 
 Notas:
 
-- **Nadie puede editar `audit_log`.** Se escribe desde las operaciones y no se modifica
-  ni se borra. Un registro que se puede alterar no sirve de nada.
+- **El historial de auditoría no se reescribe.** Se puede añadir (y solo con el propio
+  `actor_id`: la política impide firmar una entrada en nombre de otra persona), pero no
+  existe ninguna política de `UPDATE` ni de `DELETE` sobre `audit_log`. Un registro que
+  se puede alterar no sirve de nada.
 - **Nadie puede cambiar su propio rol.** Solo `owner` toca `profiles.role`. Si un
   `editor` pudiera ascenderse, la tabla de permisos sería decorativa.
+- **Un `owner` no puede borrarse a sí mismo** (`id <> auth.uid()` en la política de
+  borrado de `profiles`), para no dejar el sistema sin ninguna persona con permisos
+  completos.
 - **La interfaz oculta lo que no corresponde al rol, pero eso es comodidad, no
   seguridad.** La seguridad real está en las políticas. Toda operación nueva necesita su
   política; si no la tiene, no está protegida por mucho que el botón no se vea.

@@ -205,17 +205,21 @@ ananda-yoga/
 │                             No indexable, no enlazado desde el sitio público.
 ├─ js/
 │  ├─ shared/
-│  │  └─ schedule-core.js     Lógica pura: expansión, cierres, copia de semana,
-│  │                          construcción del snapshot, validaciones.
-│  │                          Sin DOM, sin red, sin estado global.
+│  │  ├─ schedule-core.js     Lógica pura: expansión, cierres, copia de semana,
+│  │  │                       construcción del snapshot, validaciones.
+│  │  │                       Sin DOM, sin red, sin estado global.
+│  │  └─ constants.js         Vocabularios cerrados del contrato: días, roles,
+│  │                          estados, tipos de excepción, intenciones.
 │  ├─ data/
 │  │  ├─ repository.js        Interfaz ScheduleRepository + selección de
 │  │  │                       implementación.
 │  │  ├─ supabase-repository.js   Implementación PostgREST autenticada.
 │  │  └─ local-repository.js      Implementación localStorage (demo).
 │  ├─ config/
-│  │  └─ supabase-config.js   URL + anon key. Público por diseño (ver SEGURIDAD).
-│  │                          NUNCA service_role aquí ni en ningún otro sitio.
+│  │  ├─ supabase-config.js   URL + anon key. Público por diseño (ver SEGURIDAD).
+│  │  │                       Vacío = modo demostración.
+│  │  │                       NUNCA service_role aquí ni en ningún otro sitio.
+│  │  └─ supabase-config.example.js   Plantilla de referencia. No se edita.
 │  ├─ public/
 │  │  └─ schedule-data.js     Lo único que usa index.html: lee el snapshot
 │  │                          publicado y, si falla, el JSON estático.
@@ -227,7 +231,10 @@ ananda-yoga/
 │                             o exportándolo desde el panel. Garantiza que el
 │                             sitio muestre horario aunque Supabase no responda.
 ├─ supabase/
-│  ├─ migrations/             Migraciones SQL, se aplican en orden alfabético.
+│  ├─ migrations/             SQL, se aplica en orden alfabético:
+│  │                            0001_schema.sql     tablas y restricciones
+│  │                            0002_rls.sql        políticas por rol
+│  │                            0003_functions.sql  triggers y publicación
 │  └─ seed.sql                Datos de demostración. Marcados como no validados.
 ├─ tests/                     Tests del núcleo puro y de las reglas de negocio.
 ├─ docs/                      Esta documentación.

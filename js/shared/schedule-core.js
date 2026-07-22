@@ -1148,7 +1148,8 @@ export function diffAgainstSnapshot(current, snapshot) {
   );
   // El motivo del cierre se muestra en la web («Vacaciones», «Obras»), así que
   // cambiarlo sin tocar las fechas también es un cambio pendiente de publicar.
-  compareCollection('closure', now.closures, published.closures, closureKey, closureLabel, ['reason']);
+  compareCollection('closure', now.closures, published.closures, closureKey, closureLabel,
+    [['reason', 'motivo']]);
   compareCollection(
     'event',
     now.events,

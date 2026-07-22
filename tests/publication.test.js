@@ -307,19 +307,19 @@ describe('buildSnapshot · qué entra y qué no', () => {
     assert.equal(JSON.stringify({ classes, events, closures }), antes);
   });
 
-  it(
-    'toda sesión publicada tiene su práctica en la lista de prácticas',
-        () => {
-      const snap = snapshot({
-        classes: [makeClass({ id: 'c-sonido', practice_id: 'p-retirada' })]
-      });
-      const publicadas = new Set(snap.practices.map((p) => p.slug));
-      const huerfanas = snap.sessions
-        .filter((s) => s.practiceSlug && !publicadas.has(s.practiceSlug))
-        .map((s) => `${s.id} → ${s.practiceSlug}`);
-      assert.deepEqual(huerfanas, []);
-    }
-  );
+  it('toda sesión publicada tiene su práctica en la lista de prácticas', () => {
+    // Una práctica retirada del catálogo (active=false) puede seguir teniendo
+    // clases activas: la instantánea no puede dejar sesiones huérfanas, porque
+    // la web pública solo lee la instantánea.
+    const snap = snapshot({
+      classes: [makeClass({ id: 'c-sonido', practice_id: 'p-retirada' })]
+    });
+    const publicadas = new Set(snap.practices.map((p) => p.slug));
+    const huerfanas = snap.sessions
+      .filter((s) => s.practiceSlug && !publicadas.has(s.practiceSlug))
+      .map((s) => `${s.id} → ${s.practiceSlug}`);
+    assert.deepEqual(huerfanas, []);
+  });
 });
 
 describe('diffAgainstSnapshot', () => {
@@ -418,14 +418,17 @@ describe('diffAgainstSnapshot', () => {
   });
 
   it('detecta los cierres añadidos y eliminados', () => {
-    const cierre = { start_date: '2026-07-22', end_date: '2026-07-24', reason: 'Formación' };
+    // Martes y miércoles: no pisa la sesión del jueves, así el único cambio
+    // posible es el del cierre.
+    const cierre = { start_date: '2026-07-21', end_date: '2026-07-22', reason: 'Formación' };
     const publicada = snapshot();
     const conCierre = snapshot({ closures: [cierre] });
 
     const añadido = diffAgainstSnapshot(conCierre, publicada);
     assert.equal(añadido.added.length, 1);
     assert.equal(añadido.added[0].kind, 'closure');
-    assert.equal(añadido.added[0].id, '2026-07-22|2026-07-24');
+    assert.equal(añadido.added[0].id, '2026-07-21|2026-07-22');
+    assert.deepEqual(añadido.changed, [], 'la sesión del jueves no cambia');
 
     const quitado = diffAgainstSnapshot(publicada, conCierre);
     assert.equal(quitado.removed.length, 1);
@@ -457,16 +460,31 @@ describe('diffAgainstSnapshot', () => {
     assert.equal(JSON.stringify({ publicada, actual }), antes);
   });
 
+  // Regresión: los cierres se comparaban con una lista plana ['reason'] mientras
+  // compareFields espera pares [clave, etiqueta]; de la cadena salía clave "r" y
+  // el cambio de motivo nunca se detectaba. Corregido a [['reason', 'motivo']].
   it(
     'detecta el cambio de motivo de un cierre que mantiene las fechas',
-        () => {
+    () => {
+      // El cierre va de martes a miércoles y la única sesión de la semana es del
+      // jueves: así el único cambio posible es el del propio cierre. Si el cierre
+      // pisara una sesión, el diff lo detectaría por el motivo de esa sesión y el
+      // test pasaría sin comprobar de verdad la comparación de cierres.
       const publicada = snapshot({
-        closures: [{ start_date: '2026-07-22', end_date: '2026-07-24', reason: 'Vacaciones' }]
+        closures: [{ start_date: '2026-07-21', end_date: '2026-07-22', reason: 'Vacaciones' }]
       });
       const actual = snapshot({
-        closures: [{ start_date: '2026-07-22', end_date: '2026-07-24', reason: 'Obras en la sala' }]
+        closures: [{ start_date: '2026-07-21', end_date: '2026-07-22', reason: 'Obras en la sala' }]
       });
-      assert.equal(diffAgainstSnapshot(actual, publicada).hasChanges, true);
+      const diff = diffAgainstSnapshot(actual, publicada);
+
+      assert.equal(diff.hasChanges, true);
+      assert.equal(diff.changed.length, 1);
+      assert.equal(diff.changed[0].kind, 'closure');
+      assert.deepEqual(
+        diff.changed[0].fields.map((f) => f.field),
+        ['reason']
+      );
     }
   );
 });

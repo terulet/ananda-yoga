@@ -38,10 +38,34 @@ de construir nada encima. No se rediseñó nada; es trabajo ya validado.
 | Núcleo lógico `schedule-core.js` (1.340 líneas) | ✅ probado con humo |
 | Repositorios (interfaz + Supabase + local + demo) | ✅ |
 | Web pública consumiendo horario publicado | ✅ commit `fd018be`, verificado en navegador |
-| Panel `/admin/` | ⏳ en construcción |
-| Capa `js/public/schedule-data.js` | ⏳ |
+| Capa `js/public/schedule-data.js` | ✅ verificada en navegador |
+| Panel: `ui.js`, `events.js`, `publications.js` | ✅ |
+| Panel: armazón y vistas de resumen/horarios/calendario | ⏳ rehaciéndose (ver incidencia) |
 | Tests | ⏳ |
 | CI | ⏳ |
+
+### Incidencia: tres agentes de construcción se cayeron
+
+En la primera tanda de construcción del panel, tres de los cuatro procesos
+terminaron sin entregar (el orquestador los resolvió como vacíos). Sobrevivieron
+`admin/js/ui.js`, `views/events.js` y `views/publications.js`; quedaron sin escribir
+el HTML, el CSS, el arranque, la sesión, el router y las vistas de resumen, horarios
+y calendario. Se relanzaron con alcances más pequeños (un archivo o dos por proceso).
+
+### Fallos de integración encontrados y corregidos
+
+Al revisar el código entregado aparecieron dos desajustes reales entre piezas
+escritas por procesos distintos, que habrían roto la publicación en producción:
+
+1. `supabase-repository.publish()` llamaba a `publish_schedule(p_note, p_from, p_to)`,
+   pero la función SQL recibe `(snapshot jsonb, nota text)` y espera que el cliente
+   construya la instantánea. Corregido: ahora la construye con el mismo núcleo que
+   el modo local.
+2. `rollback()` llamaba a `rollback_schedule(p_version_id)`; la función real es
+   `rollback_to_version(version_id)`. Corregido.
+
+Se verificó además que todas las tablas y RPC referenciadas desde JavaScript existen
+con ese nombre exacto en las migraciones.
 
 Prueba de humo del núcleo (ejecutada, salida real):
 
