@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ananda-repo",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["servidor-preview.js"],
+      "port": 4173
+    }
+  ]
+}
