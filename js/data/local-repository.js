@@ -26,6 +26,29 @@ const RE_HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 const ACTOR_DEMO = { id: null, email: 'demostracion@ananda.local', full_name: 'Modo demostración', role: 'owner' };
 
+/**
+ * Clave que lee la web pública (js/public/schedule-data.js) como caché local.
+ * En modo demostración es también el puente entre el panel y la web: al publicar
+ * aquí, el sitio público del MISMO navegador muestra el horario nuevo. Así se
+ * puede probar el ciclo completo sin haber configurado Supabase todavía.
+ */
+const CLAVE_WEB_PUBLICA = 'ananda.horario.publicado.v1';
+
+function publicarEnLaWeb(publicacion) {
+  try {
+    if (typeof localStorage === 'undefined' || !publicacion?.snapshot) return;
+    localStorage.setItem(CLAVE_WEB_PUBLICA, JSON.stringify({
+      snapshot: publicacion.snapshot,
+      version: publicacion.version,
+      publishedAt: publicacion.published_at,
+      guardadoEn: Date.now(),
+      origen: 'demo',
+    }));
+  } catch {
+    // almacenamiento lleno o en modo privado: la publicación no debe fallar por esto
+  }
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function slugify(texto) {
@@ -531,6 +554,7 @@ export class LocalScheduleRepository extends ScheduleRepository {
       return fila;
     });
     await this._audit('publish', ENTITIES.publication, publicada.id, `Versión ${version} publicada (${desde} → ${hasta})`);
+    publicarEnLaWeb(publicada);
     return publicada;
   }
 
@@ -574,6 +598,7 @@ export class LocalScheduleRepository extends ScheduleRepository {
       return fila;
     });
     await this._audit('rollback', ENTITIES.publication, restaurada.id, `Restaurada la versión ${origen.version}`);
+    publicarEnLaWeb(restaurada);
     return restaurada;
   }
 
