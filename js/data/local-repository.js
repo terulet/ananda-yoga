@@ -34,6 +34,15 @@ const ACTOR_DEMO = { id: null, email: 'demostracion@ananda.local', full_name: 'M
  */
 const CLAVE_WEB_PUBLICA = 'ananda.horario.publicado.v1';
 
+/** Lunes de la semana en curso, en ISO. */
+function lunesDeEstaSemana() {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  const diaISO = d.getDay() === 0 ? 7 : d.getDay();
+  d.setDate(d.getDate() - (diaISO - 1));
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 function publicarEnLaWeb(publicacion) {
   try {
     if (typeof localStorage === 'undefined' || !publicacion?.snapshot) return;
@@ -519,7 +528,9 @@ export class LocalScheduleRepository extends ScheduleRepository {
   async publish({ note = null, from = null, to = null } = {}) {
     const { buildSnapshot } = await this._core();
     const estado = this._read();
-    const desde = from || todayISO();
+    // Se publica desde el lunes de esta semana, no desde hoy: si no, la rejilla
+    // semanal de la web sale coja los días ya pasados de la semana en curso.
+    const desde = from || lunesDeEstaSemana();
     const hasta = to || addDaysISO(desde, VENTANA_PUBLICACION_DIAS);
     if (hasta < desde) throw new Error('El rango de publicación es incorrecto: la fecha final es anterior a la inicial.');
 

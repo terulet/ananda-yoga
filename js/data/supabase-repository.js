@@ -10,6 +10,27 @@
 
 import { ScheduleRepository, ENTITIES } from './repository.js';
 
+/** Ventana que se publica por defecto, en días. */
+const VENTANA_PUBLICACION_DIAS = 90;
+
+const isoDe = (d) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+/** Lunes de la semana en curso: publicar desde aquí deja la rejilla semanal completa. */
+function lunesDeEstaSemana() {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  const diaISO = d.getDay() === 0 ? 7 : d.getDay();
+  d.setDate(d.getDate() - (diaISO - 1));
+  return isoDe(d);
+}
+
+function sumaDias(iso, dias) {
+  const [a, m, dd] = iso.split('-').map(Number);
+  const d = new Date(a, m - 1, dd + dias);
+  return isoDe(d);
+}
+
 const T = Object.freeze({
   profiles: 'profiles',
   practices: 'practices',
@@ -238,14 +259,30 @@ export class SupabaseScheduleRepository extends ScheduleRepository {
    * instantánea y marca la versión actual dentro de una transacción.
    */
   async publish({ note = null, from = null, to = null } = {}) {
-    const { data, error } = await this.client.rpc('publish_schedule', {
-      p_note: note,
-      p_from: from,
-      p_to: to,
+    // La instantánea se construye en el cliente con el mismo núcleo que usa el
+    // modo local, y el servidor la guarda de forma atómica comprobando el rol.
+    const { buildSnapshot } = await import('../shared/schedule-core.js');
+    const desde = from || lunesDeEstaSemana();
+    const hasta = to || sumaDias(desde, VENTANA_PUBLICACION_DIAS);
+    if (hasta < desde) {
+      throw new Error('El rango de publicación es incorrecto: la fecha final es anterior a la inicial.');
+    }
+
+    const [practices, teachers, classes, exceptions, closures, events] = await Promise.all([
+      this.listPractices(), this.listTeachers(), this.listClasses(),
+      this.listExceptions(), this.listClosures(), this.listEvents(),
+    ]);
+
+    const snapshot = buildSnapshot({
+      practices, teachers, classes, exceptions, closures, events,
+      from: desde, to: hasta,
     });
+
+    // La firma de la función SQL es publish_schedule(snapshot jsonb, nota text).
+    const { data, error } = await this.client.rpc('publish_schedule', { snapshot, nota: note });
     if (error) throw traducirError(error, 'publicar el horario');
     const fila = Array.isArray(data) ? data[0] : data;
-    await this._audit('publish', ENTITIES.publication, fila?.id ?? null, `Versión ${fila?.version ?? '?'} publicada`);
+    // publish_schedule ya deja constancia en audit_log dentro de la transacción.
     return fila;
   }
 
@@ -271,7 +308,8 @@ export class SupabaseScheduleRepository extends ScheduleRepository {
    * copiando la instantánea a una versión nueva.
    */
   async rollback(versionId) {
-    const { data, error } = await this.client.rpc('rollback_schedule', { p_version_id: versionId });
+    // La firma de la función SQL es rollback_to_version(version_id uuid).
+    const { data, error } = await this.client.rpc('rollback_to_version', { version_id: versionId });
     if (!error) {
       const fila = Array.isArray(data) ? data[0] : data;
       await this._audit('rollback', ENTITIES.publication, fila?.id ?? versionId, `Restaurada la versión ${fila?.version ?? ''}`.trim());
