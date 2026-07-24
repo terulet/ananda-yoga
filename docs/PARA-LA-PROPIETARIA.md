@@ -92,9 +92,13 @@ Buscando tu centro he visto estos datos en fichas públicas. **No me fío del to
 porque vienen de webs que copian información de Google, y pueden estar
 desactualizados. Confírmame uno por uno:
 
-- [ ] **Valoración: 5,0 con 16 reseñas en Google.** Es lo que sale ahora en la web,
-      enlazando a tu ficha. ¿Es correcto?
-- [ ] **Teléfono 677 39 78 80** — coincide con el que me pasaron. ✔️
+- [x] **Valoración: 5,0 con 16 reseñas en Google.** ✔️ Confirmado. Es lo que sale
+      ahora en la web, enlazando a tu ficha.
+      *Aviso de mantenimiento:* esos dos números están escritos a mano en la web.
+      Cuando te lleguen más reseñas, avísame y los subo (es buena noticia). Y si
+      alguna vez la nota bajara de 5,0, hay que cambiarla: dejarla puesta sería
+      decir algo que ya no es cierto.
+- [x] **Teléfono 677 39 78 80** — coincide con el que me pasaron. ✔️
 - [ ] **Dirección: Carrer dels Pescadors, 13 · 17480 Roses.** ¿Correcta?
 - [ ] **Horario que aparece publicado.** Si es el bueno, me ahorras tener que
       inventar nada y lo cargo tal cual en el panel:
