@@ -1019,10 +1019,11 @@ html.quieto .velo{display:none}
     <div class="testimonio-caja reveal">
       <!-- Valoración pública de Google. Enlaza a la ficha para que las reseñas se lean
            allí, con su autoría intacta. NO se copian los textos a esta web.
-           PENDIENTE: confirmar nota y número con la propietaria, y pegar la URL real
-           de su ficha de Google en el href (ahora lleva una búsqueda que lleva a ella). -->
+           El enlace usa el identificador de ficha (CID) que Google da al negocio:
+           es estable y no arrastra parámetros de sesión ni de seguimiento.
+           PENDIENTE: confirmar la nota y el número de reseñas con la propietaria. -->
       <a class="google-val" id="valGoogle"
-         href="https://www.google.com/maps/search/?api=1&query=Ananda+Yoga+Roses%2C+Carrer+dels+Pescadors+13%2C+17480+Roses"
+         href="https://www.google.com/maps?cid=12081047201369085012"
          target="_blank" rel="noopener"
          aria-label="Valoración de 5 sobre 5 con 16 reseñas en Google. Se abre en Google Maps.">
         <span class="nota">5,0</span>
@@ -1247,7 +1248,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches
   ||document.documentElement.classList.contains('quieto');
 
 /* ══════════ VERSIÓN + DIAGNÓSTICO EN PANTALLA (?debug=1) ══════════ */
-const WEB_VERSION='v12';
+const WEB_VERSION='v13';
 console.log('Ananda Yoga Roses · '+WEB_VERSION);
 document.documentElement.dataset.version=WEB_VERSION;
 const DEBUG=_params.has('debug');
