@@ -109,11 +109,13 @@ section{position:relative;padding-block:clamp(72px,9vw,120px)}
   display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .55s}
 #menuRadial.abierto{opacity:1;pointer-events:auto}
 .radial{position:relative;width:min(88vmin,640px);aspect-ratio:1}
+/* entrada con scale y giro con rotate: propiedades independientes, sin parpadeo */
 .radial-mandala{position:absolute;inset:17%;width:66%;height:66%;object-fit:contain;
-  opacity:0;transform:scale(.55) rotate(-24deg);
-  transition:opacity .9s ease,transform 1.1s cubic-bezier(.22,.61,.21,1)}
-.abierto .radial-mandala{opacity:1;transform:none}
-.js #menuRadial.abierto .radial-mandala{animation:respirar 9s ease-in-out 1.2s infinite}
+  opacity:0;scale:.55;
+  transition:opacity .9s ease,scale 1.1s cubic-bezier(.22,.61,.21,1)}
+.abierto .radial-mandala{opacity:1;scale:1}
+.js #menuRadial.abierto .radial-mandala{animation:giraMenu 120s linear infinite}
+@keyframes giraMenu{from{rotate:0deg}to{rotate:360deg}}
 #petalosMenu a{position:absolute;translate:-50% -50%;white-space:nowrap;
   background:rgba(255,255,255,.94);border:1px solid rgba(2,89,174,.16);
   border-radius:22px 22px 22px 5px;padding:11px 20px;font-weight:700;font-size:14.5px;
@@ -122,6 +124,11 @@ section{position:relative;padding-block:clamp(72px,9vw,120px)}
   background .3s,color .3s}
 .abierto #petalosMenu a{opacity:1;scale:1}
 #petalosMenu a:hover{background:var(--azul);color:#fff}
+/* luz que recorre las opciones del menú, en el mismo sentido que gira el mandala */
+.js #petalosMenu a.brilla{animation:brillaMenu 1.6s ease}
+@keyframes brillaMenu{
+  45%{border-color:rgba(52,197,228,.75);color:var(--tinta);
+      box-shadow:0 6px 24px rgba(52,197,228,.45);scale:1.05}}
 #petalosMenu a::after{content:"";position:absolute;inset:0;border-radius:inherit}
 #petalosMenu a:hover::after{animation:ondaMenu .9s ease-out}
 @keyframes ondaMenu{from{box-shadow:0 0 0 0 rgba(52,197,228,.5)}to{box-shadow:0 0 0 22px rgba(52,197,228,0)}}
@@ -175,23 +182,59 @@ section{position:relative;padding-block:clamp(72px,9vw,120px)}
 /* mandala */
 .hero-mandala{position:relative;aspect-ratio:1;width:min(600px,100%,72svh);margin-inline:auto}
 .halo{position:absolute;inset:-12%;border-radius:50%;
-  background:radial-gradient(circle,rgba(192,239,247,.55),rgba(192,239,247,0) 65%);z-index:0}
+  background:radial-gradient(circle,rgba(192,239,247,.55),rgba(192,239,247,0) 65%);z-index:0;pointer-events:none}
 .respiro{position:relative;z-index:1;width:100%;height:100%;
-  filter:hue-rotate(var(--tinte,0deg)) saturate(var(--sat,1));transition:filter 1.2s}
+  filter:hue-rotate(var(--tinte,0deg)) saturate(var(--sat,1));transition:filter 1.2s;pointer-events:none}
 .js .respiro{animation:respirar 9s ease-in-out infinite}
 @keyframes respirar{50%{transform:scale(1.016)}}
-.mandala-svg{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.12)}
+.mandala-svg{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.05);pointer-events:none}
 .mandala-real{position:absolute;inset:3%;width:94%;height:94%;object-fit:contain;
-  opacity:0;transition:opacity 1.8s ease 1.2s}
+  opacity:0;transition:opacity 1.8s ease 1.2s;pointer-events:none}
 .hero-listo .mandala-real{opacity:1}
 #heroMandala.tiene-real .mandala-svg{opacity:.55}
-/* microvídeos dentro de pétalos: solo el pétalo activo se reproduce */
-.petalos-video{position:absolute;inset:0;z-index:2;pointer-events:none}
-.petalo-v{position:absolute;width:24%;height:44%;overflow:hidden;
-  clip-path:url(#clipPetalo);border-radius:50% 50% 50% 50%/54% 54% 46% 46%;
-  opacity:0;transition:opacity .9s ease;box-shadow:0 0 0 1px rgba(255,255,255,.0)}
-.petalo-v.activo{opacity:.96}
-.petalo-v video{width:100%;height:100%;object-fit:cover;display:block;background:transparent}
+/* capa del portal de vídeo: SIEMPRE cuadrada y pegada a la zona del mandala (.respiro).
+   En móvil #heroMandala crece en alto al entrar las etiquetas en el flujo — con inset:0
+   el portal dejaría de ser cuadrado y la flor saldría deformada y descentrada */
+.petalos-video{position:absolute;top:0;left:0;width:100%;aspect-ratio:1;z-index:2;pointer-events:none}
+/* portal de vídeo: el vídeo se pinta frame a frame en un <canvas> con forma de flor (ctx.clip).
+   Nada de clip-path/mask sobre el <video>: iOS Safari los compone mal y el vídeo desaparece.
+   El <video> fuente queda diminuto (2px, casi transparente) dentro del portal, en pantalla,
+   para que iOS no deje de decodificarlo. Apertura solo con opacidad (sin transform). */
+.mandala-portal{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;
+  transition:opacity .8s ease}
+.mandala-portal.abierto{opacity:1}
+/* Por defecto el portal no tapa nada: pointer-events:none. Con .abierto, lo activa */
+.mandala-portal{pointer-events:none}
+.mandala-portal.abierto{pointer-events:auto}
+.mandala-portal canvas{width:100%;height:100%;display:block}
+.portal-on .mandala-real{opacity:.05;transition:opacity .5s}
+/* con id para ganar a la regla #heroMandala.tiene-real .mandala-svg (más específica) */
+#heroMandala.portal-on .mandala-svg{opacity:.06}
+.portal-on .halo{opacity:.55}
+/* con el portal abierto, ninguna capa filtrada/animada debe solapar el vídeo (bugs de
+   composición en iOS) y la capa transparente de la pregunta sobra */
+.portal-on .respiro{filter:none;animation:none}
+.portal-on .hero-q{display:none}
+/* con el portal abierto, las 5 etiquetas siguen visibles para saltar entre vídeos;
+   la tarjeta de recomendación se fija al fondo de la pantalla, sin taparlas */
+/* tarjeta compacta mientras el portal está abierto (todas las anchuras) */
+.portal-on .recomienda{padding:13px 24px 15px}
+.portal-on .recomienda .eti,.portal-on .recomienda .alt{display:none}
+.portal-on .recomienda h3{font-size:1.1rem;margin:0 0 10px;line-height:1.22}
+.portal-on .recomienda h3 br{display:none}
+.portal-on .recomienda h3 b{color:var(--azul)}
+.portal-on .recomienda .btn{padding:10px 20px;font-size:13.5px}
+.portal-on .recomienda .otra{margin-top:9px;font-size:12px}
+/* en escritorio, además, la tarjeta se fija al fondo de la pantalla */
+@media(min-width:961px){
+ .portal-on .recomienda{position:fixed;left:50%;top:auto;bottom:16px;translate:-50% 0;
+   width:min(440px,90vw);z-index:65}
+}
+/* al alejarse de la portada la tarjeta se retira: si no, te sigue por toda la página */
+#hero.hero-lejos .recomienda{opacity:0;pointer-events:none}
+/* efecto de vuelta: el mandala "florece" de nuevo al cerrarse el portal */
+.hero-mandala.volviendo .mandala-real{animation:vuelveMandala 1.15s cubic-bezier(.22,.61,.21,1)}
+@keyframes vuelveMandala{0%{transform:scale(.9);opacity:.15}55%{transform:scale(1.035);opacity:1}100%{transform:scale(1);opacity:1}}
 .anillo{transform-box:view-box;transform-origin:50% 50%}
 .js .anillo{opacity:0;transform:scale(.25) rotate(-14deg);
   transition:transform 2.3s cubic-bezier(.19,.62,.2,1) var(--d,0s),opacity 1.9s ease var(--d,0s)}
@@ -447,6 +490,89 @@ section{position:relative;padding-block:clamp(72px,9vw,120px)}
 .vale-opciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .vale-opciones .chip{border-color:rgba(255,255,255,.35);color:#fff;font-size:12.5px;padding:7px 14px}
 .vale-opciones .chip.activa{background:#fff;border-color:#fff;color:var(--azul)}
+/* ── Regala calma: el mandala ES el selector, cada pétalo una opción ── */
+#regalo{position:relative;overflow:hidden}
+.regalo-grid{position:relative;z-index:1}
+@keyframes giraRegalo{from{rotate:0deg}to{rotate:360deg}}
+.vale-mandala{position:relative;aspect-ratio:1;width:min(470px,100%);margin-inline:auto}
+.vm-halo{position:absolute;inset:-4%;border-radius:50%;z-index:0;
+  background:radial-gradient(circle,rgba(52,197,228,.34),transparent 62%);
+  opacity:0;scale:.6;transition:opacity 1.5s ease,scale 1.7s cubic-bezier(.22,.61,.21,1)}
+#regalo.a-la-vista .vm-halo{opacity:1;scale:1}
+.vm-mandala{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain;z-index:1;
+  opacity:0;scale:.5;transition:opacity 1.6s ease,scale 1.9s cubic-bezier(.22,.61,.21,1)}
+#regalo.a-la-vista .vm-mandala{opacity:1;scale:1}
+.js #regalo.a-la-vista .vm-mandala{animation:giraRegalo 150s linear infinite}
+.vm-centro{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;
+  width:min(180px,52%);text-align:center;pointer-events:none}
+.vm-eti{display:block;font-size:10px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--agua);margin-bottom:6px}
+.vm-titulo{display:block;font-family:var(--serif);font-size:clamp(1.1rem,1.9vw,1.45rem);
+  line-height:1.16;color:var(--tinta);background:rgba(255,255,255,.78);
+  border-radius:16px 16px 16px 5px;padding:9px 13px;transition:.4s}
+.vm-opciones{position:absolute;inset:0;z-index:4}
+/* cada etiqueta es un pequeño mandala con su nombre debajo */
+.vm-opcion{position:absolute;translate:-50% -50%;display:flex;flex-direction:column;
+  align-items:center;gap:7px;background:none;border:0;box-shadow:none;padding:4px;
+  opacity:0;scale:.5;transition:opacity .5s ease var(--d,0s),
+   scale .5s cubic-bezier(.22,.61,.21,1) var(--d,0s)}
+#regalo.a-la-vista .vm-opcion{opacity:1;scale:1}
+.vm-mini{width:clamp(38px,4vw,50px);height:auto;display:block;
+  filter:saturate(.8) drop-shadow(0 4px 10px rgba(2,89,174,.18));
+  transition:filter .55s ease,scale .45s cubic-bezier(.22,.61,.21,1)}
+.vm-txt{font-size:12.5px;font-weight:700;white-space:nowrap;color:var(--azul);
+  background:rgba(255,255,255,.94);border:1px solid rgba(2,89,174,.12);
+  border-radius:999px;padding:4px 12px;box-shadow:var(--sombra-suave);
+  transition:background .3s,color .3s,border-color .3s}
+.vm-opcion:hover .vm-mini{scale:1.14;filter:saturate(1.15) drop-shadow(0 8px 20px rgba(1,152,206,.45))}
+.vm-opcion:hover .vm-txt{background:var(--azul);color:#fff;border-color:var(--azul)}
+.vm-opcion.activa .vm-mini{scale:1.18;filter:saturate(1.25) drop-shadow(0 8px 22px rgba(16,174,210,.6))}
+.vm-opcion.activa .vm-txt{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.vm-opcion.destello{animation:destello 1.1s ease}
+/* luz que recorre los mandalas en círculo, invitando a pulsar */
+.js .vm-opcion.brilla .vm-mini{animation:brillaMini 1.5s ease}
+.js .vm-opcion.brilla .vm-txt{animation:brillaTxt 1.5s ease}
+@keyframes brillaMini{
+  45%{filter:saturate(1.35) drop-shadow(0 6px 24px rgba(52,197,228,.85));scale:1.12}}
+@keyframes brillaTxt{
+  45%{border-color:rgba(52,197,228,.7);box-shadow:0 4px 18px rgba(52,197,228,.4)}}
+@media(max-width:960px){
+ .vale-mandala{aspect-ratio:auto;width:min(420px,94%)}
+ .vm-halo{display:none}
+ .vm-mandala{position:relative;inset:auto;width:64%;height:auto;margin-inline:auto;display:block}
+ .vm-centro{position:static;translate:none;width:auto;margin:16px auto 0}
+ .vm-opciones{position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+ .vm-opcion{position:static;translate:none;opacity:1;scale:1}
+}
+/* formulario del vale: se despliega al elegir el tipo y se envía por WhatsApp */
+#valeForm{display:grid;gap:11px;margin-top:26px;max-width:440px;
+  opacity:0;translate:0 10px;pointer-events:none;
+  transition:opacity .6s ease,translate .6s cubic-bezier(.22,.61,.21,1)}
+/* aparece al entrar la sección en pantalla (como el resto) y también al elegir un pétalo:
+   dos vías independientes, para que el formulario nunca quede inaccesible */
+#regalo.a-la-vista #valeForm,#valeForm.visible{opacity:1;translate:0 0;pointer-events:auto}
+.nojs #valeForm{opacity:1;translate:0 0;pointer-events:auto}
+#valeForm .vf-elegido{font-family:var(--serif);font-style:italic;font-size:1.12rem;
+  color:var(--azul);margin-bottom:2px}
+#valeForm .vf-elegido b{font-style:normal;font-weight:700}
+#valeForm .vf-dos{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#valeForm input,#valeForm textarea{width:100%;border:1.5px solid rgba(2,89,174,.18);
+  border-radius:14px;padding:12px 16px;font-family:inherit;font-size:14.5px;
+  color:var(--tinta);background:#fff;outline:none;transition:border-color .3s}
+#valeForm input:focus,#valeForm textarea:focus{border-color:var(--agua)}
+#valeForm textarea{resize:vertical;min-height:74px;line-height:1.5}
+#valeForm .vf-importe{display:none}
+#valeForm.pide-importe .vf-importe{display:block}
+.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:#25D366;color:#fff;border:0;border-radius:999px;padding:13px 24px;
+  font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;
+  box-shadow:0 10px 24px -10px rgba(37,211,102,.6);transition:.3s}
+.btn-wa:hover{background:#1EBE5A;box-shadow:0 14px 28px -10px rgba(37,211,102,.7)}
+.btn-wa svg{width:19px;height:19px;flex:none}
+#valeForm .vf-nota{font-size:11.5px;color:var(--texto-tenue);font-style:italic}
+@media(max-width:560px){#valeForm .vf-dos{grid-template-columns:1fr}}
+html.noche #valeForm input,html.noche #valeForm textarea{background:#07335C;
+  border-color:rgba(192,239,247,.25);color:#EAF7FC}
 
 /* ══════════ CONTACTO ══════════ */
 #contacto{background:var(--nube)}
@@ -536,13 +662,31 @@ footer .credito{font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.06em}
   background:rgba(255,255,255,.9);padding:4px 10px;border-radius:999px;box-shadow:var(--sombra-suave);
   opacity:0;pointer-events:none;transition:.3s}
 .dots-nav a:hover::before{opacity:1}
-#btnAmbiente{position:fixed;left:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:9px;
-  background:rgba(255,255,255,.94);border:1px solid rgba(2,89,174,.14);
-  border-radius:999px;padding:9px 16px;font-size:12px;font-weight:700;letter-spacing:.08em;
-  color:var(--texto-suave);box-shadow:var(--sombra-suave);transition:.3s}
-#btnAmbiente:hover{color:var(--azul);border-color:rgba(1,152,206,.4)}
-#btnAmbiente .oja{width:8px;height:8px;border-radius:50%;background:var(--texto-tenue);transition:.3s}
-#btnAmbiente.on .oja{background:var(--turquesa);box-shadow:0 0 0 4px rgba(16,174,210,.2)}
+/* control de ambiente: centrado en la barra superior, el mandala es el botón */
+#btnAmbiente{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;
+  display:flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.88);border:1px solid rgba(2,89,174,.14);
+  border-radius:999px;padding:5px 15px 5px 6px;
+  font-size:12.5px;font-weight:700;color:var(--texto-suave);
+  box-shadow:var(--sombra-suave);white-space:nowrap;transition:.35s}
+#btnAmbiente:hover{color:var(--azul);border-color:rgba(1,152,206,.45)}
+#btnAmbiente.on{color:var(--azul);border-color:rgba(16,174,210,.4)}
+.amb-mandala{width:26px;height:26px;flex:none;transition:filter .5s,scale .5s}
+/* apagado: late suavemente para invitar a pulsarlo */
+#btnAmbiente:not(.on) .amb-mandala{filter:saturate(.45) opacity(.8);
+  animation:latidoAmb 3.6s ease-in-out infinite}
+@keyframes latidoAmb{50%{scale:1.13;filter:saturate(.95) opacity(1)}}
+/* sonando: se ilumina y gira despacio */
+#btnAmbiente.on .amb-mandala{filter:saturate(1.15) drop-shadow(0 0 9px rgba(52,197,228,.75));
+  animation:giraAmb 26s linear infinite}
+@keyframes giraAmb{to{rotate:360deg}}
+@media(max-width:1080px){#btnAmbiente span{display:none}#btnAmbiente{padding:5px}}
+/* en pantallas muy estrechas el nav va justo: cedemos el lema para que quepa el mandala */
+@media(max-width:520px){
+ .marca-sub{display:none}
+ .amb-mandala{width:24px;height:24px}
+ #nav .btn-nav{padding:9px 12px;font-size:12.5px}
+}
 .wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:9px;
   background:var(--azul);color:#fff;border-radius:999px;padding:11px 18px;font-size:13px;
   font-weight:700;box-shadow:0 12px 30px -8px rgba(2,89,174,.5);transition:.3s}
@@ -580,8 +724,6 @@ footer .credito{font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.06em}
   section{padding-block:64px}
   .aviso-form{flex-direction:column}
   .capsula{font-size:12.5px}
-  #ambienteTexto{display:none}
-  #btnAmbiente{padding:12px;border-radius:50%}
   .wa span{display:none}
   .wa{padding:13px;border-radius:50%}
   .wa svg{width:20px;height:20px}
@@ -668,6 +810,10 @@ html.quieto .velo{display:none}
       <span class="marca-sub">YOGA · MASAJES · TERAPIAS</span></span>
   </a>
   <span class="chip-proto" title="Prototipo de diseño: contenidos de ejemplo pendientes de validar">prototipo</span>
+  <button id="btnAmbiente" aria-pressed="false" aria-label="Música de ambiente">
+    <img class="amb-mandala" src="ananda-assets/ananda-yoga-favicon-192.png" alt="" aria-hidden="true">
+    <span id="ambienteTexto">Pulsa el mandala para el ambiente</span>
+  </button>
   <div class="nav-acciones">
     <a class="btn btn-primario btn-nav" href="#horario">Reservar</a>
     <button id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuRadial">
@@ -677,7 +823,7 @@ html.quieto .velo{display:none}
 
 <div id="menuRadial" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="radial">
-    <img class="radial-mandala" id="imgMenuMandala" src="ananda-assets/ananda-yoga-mandala-web-1024.webp" alt="">
+    <img class="radial-mandala" id="imgMenuMandala" src="ananda-assets/ananda-yoga-mandala-v2-web-1024.webp" alt="">
     <nav id="petalosMenu" aria-label="Secciones"></nav>
   </div>
   <p class="radial-pie">ES · CA · FR · EN <span>— català · français · english, próximamente</span></p>
@@ -722,10 +868,10 @@ html.quieto .velo{display:none}
     <div class="hero-mandala" id="heroMandala">
       <div class="halo"></div>
       <div class="respiro">
-        <svg class="mandala-svg" id="mandalaHero" viewBox="-260 -260 520 520" aria-hidden="true"></svg>
+        <svg class="mandala-svg" id="mandalaHero" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
         <img class="mandala-real" id="mandalaReal" alt="Mandala de Ananda Yoga"
-             src="ananda-assets/ananda-yoga-mandala-web-1024.webp"
-             srcset="ananda-assets/ananda-yoga-mandala-web-1024.webp 1024w, ananda-assets/ananda-yoga-mandala-transparente-2048.png 2048w"
+             src="ananda-assets/ananda-yoga-mandala-v2-web-1024.webp"
+             srcset="ananda-assets/ananda-yoga-mandala-v2-web-1024.webp 1024w, ananda-assets/ananda-yoga-mandala-v2-transparente.png 1104w"
              sizes="(max-width:960px) 88vw, 600px">
       </div>
       <div class="petalos-video" id="petalosVideo" aria-hidden="true"></div>
@@ -904,20 +1050,46 @@ html.quieto .velo{display:none}
       <div style="margin-top:26px" class="reveal">
         <button class="btn btn-primario" id="btnVale">Crear un vale regalo</button>
       </div>
-    </div>
-    <div class="vale reveal" id="vale">
-      <div class="vale-carta">
-        <span class="vale-petalo" aria-hidden="true"></span>
-        <p class="eti">Vale regalo · Ananda</p>
-        <h3 id="valeTitulo">Una hora de calma</h3>
-        <p>Para: <b style="color:#fff">su nombre</b> · De: <b style="color:#fff">el tuyo</b></p>
-        <div class="vale-opciones" id="valeOpciones">
-          <button class="chip activa">Clase suelta</button>
-          <button class="chip">Bono 5 clases</button>
-          <button class="chip">Masaje</button>
-          <button class="chip">Baño de sonido</button>
-          <button class="chip">Importe libre</button>
+      <form id="valeForm" novalidate>
+        <p class="vf-elegido">Vale elegido: <b id="vfTipo">Clase suelta</b></p>
+        <div class="vf-dos">
+          <input type="text" id="vfPara" placeholder="Para (nombre)" autocomplete="off">
+          <input type="text" id="vfDe" placeholder="De parte de" autocomplete="off">
         </div>
+        <input type="text" id="vfImporte" class="vf-importe" inputmode="decimal" placeholder="Importe del vale (€)">
+        <textarea id="vfMensaje" placeholder="Mensaje para quien lo recibe (opcional)"></textarea>
+        <button type="submit" class="btn-wa" id="vfEnviar">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.31-1.96 1.36-.5.05-.98.23-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.28c.25-.27.54-.34.72-.34.18 0 .36 0 .52.01.17.01.39-.06.61.47.24.55.8 1.9.87 2.04.07.14.12.3.02.48-.09.18-.14.3-.28.46-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.27.72 1.18 1.54 1.92 1.06.94 1.95 1.23 2.23 1.37.27.14.43.12.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.22.61-.13.24.09 1.55.73 1.82.86.27.14.45.2.51.32.07.11.07.64-.17 1.31Z"/>
+          </svg>
+          Pedirlo por WhatsApp
+        </button>
+        <p class="vf-nota">Se abrirá WhatsApp con el mensaje escrito · concretamos pago y fecha por chat</p>
+      </form>
+    </div>
+    <div class="vale-mandala reveal" id="valeMandala">
+      <span class="vm-halo" aria-hidden="true"></span>
+      <img class="vm-mandala" src="ananda-assets/ananda-yoga-mandala-v2-web-1024.webp" alt="" aria-hidden="true">
+      <p class="vm-centro">
+        <span class="vm-eti">Vale regalo</span>
+        <span class="vm-titulo" id="valeTitulo">Una hora de calma</span>
+      </p>
+      <div class="vm-opciones" id="valeOpciones" role="group" aria-label="Tipo de vale regalo">
+        <button class="vm-opcion activa" data-t="Una hora de calma">
+          <img class="vm-mini" src="ananda-assets/ananda-yoga-favicon-192.png" alt="" aria-hidden="true">
+          <span class="vm-txt">Clase suelta</span></button>
+        <button class="vm-opcion" data-t="Cinco encuentros contigo">
+          <img class="vm-mini" src="ananda-assets/ananda-yoga-favicon-192.png" alt="" aria-hidden="true">
+          <span class="vm-txt">Bono 5 clases</span></button>
+        <button class="vm-opcion" data-t="Un masaje sin prisa">
+          <img class="vm-mini" src="ananda-assets/ananda-yoga-favicon-192.png" alt="" aria-hidden="true">
+          <span class="vm-txt">Masaje</span></button>
+        <button class="vm-opcion" data-t="Un baño de sonido">
+          <img class="vm-mini" src="ananda-assets/ananda-yoga-favicon-192.png" alt="" aria-hidden="true">
+          <span class="vm-txt">Baño de sonido</span></button>
+        <button class="vm-opcion" data-t="Lo que tú elijas">
+          <img class="vm-mini" src="ananda-assets/ananda-yoga-favicon-192.png" alt="" aria-hidden="true">
+          <span class="vm-txt">Importe libre</span></button>
       </div>
     </div>
   </div>
@@ -934,7 +1106,7 @@ html.quieto .velo{display:none}
           <span><b>Dirección</b><p>Carrer Pescadors, 13 · 17480 Roses, Girona</p>
           <a href="https://maps.google.com/?q=Carrer+Pescadors+13,+Roses,+Girona" target="_blank" rel="noopener">Cómo llegar</a></span></div>
         <div class="dato"><span class="ic"><span>✆</span></span>
-          <span><b>Teléfono y WhatsApp</b><p>+34 ··· ·· ·· ·· <em style="font-size:12px">(número real pendiente)</em></p></span></div>
+          <span><b>Teléfono y WhatsApp</b><p><a href="https://wa.me/34677397880" target="_blank" rel="noopener">677 39 78 80</a></p></span></div>
         <div class="dato"><span class="ic"><span>◷</span></span>
           <span><b>Horario de atención</b><p>Según horario de clases · Masajes y terapias con cita previa</p></span></div>
         <div class="dato"><span class="ic"><span>❋</span></span>
@@ -972,7 +1144,7 @@ html.quieto .velo{display:none}
     <p class="legal"><span>© <span id="anio"></span> Ananda Yoga Roses</span>
       <span>Aviso legal</span><span>Privacidad</span><span>Cookies</span>
       <span>ES · CA · FR · EN</span></p>
-    <p class="credito">Prototipo v1 · Dirección creativa «Mandala Viva» · contenidos de ejemplo pendientes de validación</p>
+    <p class="credito">Prototipo v1 · <span id="versionWeb">v6</span> · Dirección creativa «Mandala Viva» · contenidos de ejemplo pendientes de validación</p>
   </div>
 </footer>
 
@@ -1026,8 +1198,7 @@ html.quieto .velo{display:none}
   <img class="t-mandala" id="transImg" src="ananda-assets/ananda-yoga-favicon-192.png" alt=""></div>
 
 <!-- ═══════ FLOTANTES ═══════ -->
-<button id="btnAmbiente" aria-pressed="false"><span class="oja"></span><span id="ambienteTexto">Activar ambiente</span></button>
-<a class="wa" href="https://wa.me/34000000000" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp (número pendiente)">
+<a class="wa" href="https://wa.me/34677397880" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-4-.9L3 20l1-4.7a8.4 8.4 0 1 1 17-3.8Z"/>
   </svg>
@@ -1040,6 +1211,33 @@ if(_params.has('quieto'))document.documentElement.classList.add('quieto');
 if(_params.has('noche'))document.documentElement.classList.add('noche');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches
   ||document.documentElement.classList.contains('quieto');
+
+/* ══════════ VERSIÓN + DIAGNÓSTICO EN PANTALLA (?debug=1) ══════════ */
+const WEB_VERSION='v11';
+console.log('Ananda Yoga Roses · '+WEB_VERSION);
+document.documentElement.dataset.version=WEB_VERSION;
+const DEBUG=_params.has('debug');
+const _dbgLineas=[];
+function dbg(m){
+ if(!DEBUG)return;
+ _dbgLineas.push(new Date().toISOString().slice(11,19)+' '+m);
+ let p=document.getElementById('dbgPanel');
+ if(!p&&document.body){p=document.createElement('pre');p.id='dbgPanel';
+  p.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:45vh;overflow:auto;margin:0;'
+   +'background:rgba(0,0,0,.88);color:#7CFC9A;font:10.5px/1.5 monospace;z-index:2147483647;'
+   +'padding:8px 10px;white-space:pre-wrap';
+  document.body.appendChild(p);}
+ if(p){p.textContent=_dbgLineas.join('\n');p.scrollTop=p.scrollHeight;}
+}
+window.addEventListener('error',e=>dbg('ERROR JS: '+e.message+' @'+(e.lineno||'?')));
+window.addEventListener('unhandledrejection',e=>dbg('PROMESA RECHAZADA: '+((e.reason&&e.reason.message)||e.reason)));
+dbg(WEB_VERSION+' · RM='+RM+' · '+navigator.userAgent);
+// en modo debug, registrar cada toque con su destino para ver dónde muere el flujo
+if(DEBUG)document.addEventListener('pointerdown',e=>{
+ const t=(e.target.closest&&e.target.closest('button,a'))||e.target;
+ const nom=(t.className&&typeof t.className==='string'&&t.className.split(' ')[0])||t.tagName;
+ dbg('tap → '+nom+(t.dataset&&t.dataset.int?'['+t.dataset.int+']':''));
+},{capture:true,passive:true});
 
 /* ══════════ DATOS ══════════
    El horario real llega de la capa de datos (js/public/schedule-data.js), que lee
@@ -1263,69 +1461,170 @@ conFallo($('#imgMenuMandala'),()=>{const p=$('#menuRadial .radial');
 conFallo($('#logoHero'),()=>{$('#logoHero').remove();$('#kickerFallback').hidden=false;});
 conFallo($('#transImg'),()=>{const t=$('#transImg');if(t)t.remove();});
 
-/* ══════════ MICROVÍDEOS EN PÉTALOS (solo el activo se reproduce) ══════════ */
-const PETALOS_VIDEO=[
- {int:'soltar',ang:0,base:'the-first-drop'},     // pétalo este  → agua que suelta
- {int:'descansar',ang:135,base:'breath'},        // pétalo SO    → respiración
- {int:'calmar',ang:180,base:'master-bowl'}       // pétalo oeste → cuenco
-];
-const contPV=$('#petalosVideo');
-const MAX_ACTIVOS=matchMedia('(pointer:coarse)').matches?2:3; // móvil: máx. 2
-let colaPlay=[];
-PETALOS_VIDEO.forEach(cfg=>{
- const d=document.createElement('div');
- d.className='petalo-v';d.dataset.int=cfg.int;
- const rad=Math.PI*cfg.ang/180;
- d.style.left=(50+29*Math.cos(rad)).toFixed(1)+'%';
- d.style.top=(50+29*Math.sin(rad)).toFixed(1)+'%';
- d.style.transform='translate(-50%,-50%) rotate('+(cfg.ang+90)+'deg)';
- d.innerHTML='<video muted playsinline loop preload="none" '+
-  'poster="ananda-assets/videos/'+cfg.base+'-poster.jpg">'+
-  '<source src="ananda-assets/videos/'+cfg.base+'.webm" type="video/webm">'+
-  '<source src="ananda-assets/videos/'+cfg.base+'.mp4" type="video/mp4"></video>';
- const v=d.querySelector('video');
- // si ningún formato carga, el pétalo desaparece y queda el mandala acuarela
- v.querySelectorAll('source')[1].addEventListener('error',()=>d.remove(),{once:true});
- v.addEventListener('error',()=>{if(!v.currentSrc)d.remove();},{once:true});
- contPV.appendChild(d);
+/* ══════════ PORTAL DE VÍDEO · el mandala se abre y el vídeo toma su forma ══════════ */
+// cada intención tiene su vídeo (dentro del contorno de flor del mandala)
+const VIDMAP={activar:'activate-light',soltar:'the-first-drop',cuidar:'activation',
+ descansar:'breath',calmar:'master-bowl'};
+// puntos de la flor de 8 pétalos (curvas bezier muestreadas), en coordenadas 0..1
+function puntosFlor(){
+ const cx=.5,cy=.5,N=9; // puntos por medio-pétalo → curva suave
+ const A1=[.34,.34],A2=[.40,.10],TIP=[.5,.02],B1=[.60,.10],B2=[.66,.34];
+ const rot=(x,y,a)=>[cx+(x-cx)*Math.cos(a)-(y-cy)*Math.sin(a),
+                     cy+(x-cx)*Math.sin(a)+(y-cy)*Math.cos(a)];
+ const bez=(p0,p1,p2,p3,t)=>{const m=1-t,a=m*m*m,b=3*m*m*t,c=3*m*t*t,d=t*t*t;
+  return[a*p0[0]+b*p1[0]+c*p2[0]+d*p3[0],a*p0[1]+b*p1[1]+c*p2[1]+d*p3[1]];};
+ const pts=[];
+ for(let i=0;i<8;i++){const a=i*Math.PI/4;
+  const c=[cx,cy],p1=rot(...A1,a),p2=rot(...A2,a),tip=rot(...TIP,a),p3=rot(...B1,a),p4=rot(...B2,a);
+  for(let s=1;s<=N;s++)pts.push(bez(c,p1,p2,tip,s/N));
+  for(let s=1;s<=N;s++)pts.push(bez(tip,p3,p4,c,s/N));
+ }
+ return pts;
+}
+// El vídeo NO se muestra directamente: se pinta frame a frame en un <canvas> recortado con
+// ctx.clip() — recortar un <video> con clip-path/mask falla en iOS (la capa del vídeo
+// desaparece); pintar sus frames en canvas es la técnica fiable en todos los motores.
+const contPortal=$('#petalosVideo');
+const portal=document.createElement('div');
+portal.className='mandala-portal';portal.setAttribute('aria-hidden','true');
+portal.innerHTML='<canvas></canvas>';
+contPortal.appendChild(portal);
+const portalCv=portal.querySelector('canvas'), portalCtx=portalCv.getContext('2d');
+// El <video> fuente vive en <body>, FUERA del subárbol del mandala (que se funde/filtra):
+// diminuto y casi transparente pero técnicamente visible, para que iOS no pare de decodificarlo.
+// Ni display:none ni opacity:0 — iOS deja de decodificar vídeos completamente invisibles.
+const portalVid=document.createElement('video');
+portalVid.muted=true;portalVid.playsInline=true;portalVid.loop=true;portalVid.preload='none';
+portalVid.setAttribute('muted','');portalVid.setAttribute('playsinline','');
+portalVid.setAttribute('webkit-playsinline','');portalVid.setAttribute('aria-hidden','true');
+portalVid.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.015;pointer-events:none';
+document.body.appendChild(portalVid);
+// MP4 (H.264) para TODOS: es el único formato garantizado en iPhone. El sniff canPlayType
+// de WebM devolvía "maybe" en Safari iOS moderno y hacía que el iPhone pidiera un .webm VP9
+// que quizá no decodifica — con fallo silencioso. El .webm queda solo de reserva ante error.
+['loadstart','loadedmetadata','loadeddata','canplay','playing','pause','waiting','stalled','ended']
+ .forEach(ev=>portalVid.addEventListener(ev,()=>dbg('video '+ev+' t='+portalVid.currentTime.toFixed(1))));
+portalVid.addEventListener('error',()=>{
+ const e=portalVid.error;
+ dbg('video ERROR code='+(e&&e.code)+' src='+(portalVid.currentSrc||'').split('/').pop());
+ if(portalInt&&/\.mp4($|\?)/.test(portalVid.currentSrc||'')){
+  dbg('reintento con .webm');
+  portalVid.src=portalVid.currentSrc.replace(/\.mp4($|\?)/,'.webm$1');
+  intentaPlay();
+ }
 });
-function reproducePetalo(pv){
- const v=pv.querySelector('video');if(!v)return;
- if(RM)return; // movimiento reducido o ?quieto: solo el póster estático
- colaPlay=colaPlay.filter(x=>x!==v);colaPlay.push(v);
- while(colaPlay.length>MAX_ACTIVOS){colaPlay.shift().pause();}
- if(v.preload==='none'){v.preload='auto';v.load();}
- v.play().catch(()=>{});
+let cvAncho=1,cvAlto=1,cvDpr=1,florPath=null;
+function preparaCanvas(){
+ cvAncho=Math.max(1,portalCv.clientWidth||contPortal.clientWidth);
+ cvAlto=Math.max(1,portalCv.clientHeight||contPortal.clientHeight);
+ cvDpr=Math.min(devicePixelRatio||1,2); // >2 no aporta y dispara la memoria GPU en móvil
+ const pw=Math.round(cvAncho*cvDpr),ph=Math.round(cvAlto*cvDpr);
+ if(portalCv.width!==pw||portalCv.height!==ph){portalCv.width=pw;portalCv.height=ph;}
+ const pts=puntosFlor();
+ florPath=new Path2D();
+ florPath.moveTo(pts[0][0]*cvAncho,pts[0][1]*cvAlto);
+ for(let i=1;i<pts.length;i++)florPath.lineTo(pts[i][0]*cvAncho,pts[i][1]*cvAlto);
+ florPath.closePath();
 }
-function activaPetalo(int){
- $$('.petalo-v').forEach(pv=>{
-  const on=pv.dataset.int===int;
-  pv.classList.toggle('activo',on);
-  const v=pv.querySelector('video');
-  if(on)reproducePetalo(pv);
-  else if(v)v.pause();
- });
+if('ResizeObserver'in window)new ResizeObserver(preparaCanvas).observe(portalCv);
+function dibujaCover(src,w,h){ // equivalente a object-fit:cover
+ if(!w||!h)return;
+ const rSrc=w/h,rDst=cvAncho/cvAlto;
+ let sx=0,sy=0,sw=w,sh=h;
+ if(rSrc>rDst){sw=h*rDst;sx=(w-sw)/2;}else{sh=w/rDst;sy=(h-sh)/2;}
+ portalCtx.drawImage(src,sx,sy,sw,sh,0,0,cvAncho,cvAlto);
 }
-function apagaPetalos(){$$('.petalo-v').forEach(pv=>{pv.classList.remove('activo');
- const v=pv.querySelector('video');if(v)v.pause();});}
-/* en escritorio, el pétalo despierta ya al pasar por la opción */
-if(matchMedia('(pointer:fine)').matches){
- ops.forEach(o=>{
-  o.addEventListener('mouseenter',()=>activaPetalo(o.dataset.int));
-  o.addEventListener('mouseleave',()=>{momentoActivo?activaPetalo(momentoActivo):apagaPetalos();});
- });
+let portalPoster=null,pintaGen=0;
+function pintaFrame(){
+ if(!florPath)preparaCanvas();
+ portalCtx.setTransform(1,0,0,1,0,0);
+ portalCtx.clearRect(0,0,portalCv.width,portalCv.height);
+ portalCtx.setTransform(cvDpr,0,0,cvDpr,0,0);
+ portalCtx.save();portalCtx.clip(florPath);
+ if(portalVid.readyState>=2&&portalVid.videoWidth)
+  dibujaCover(portalVid,portalVid.videoWidth,portalVid.videoHeight);
+ else if(portalPoster&&portalPoster.complete&&portalPoster.naturalWidth)
+  dibujaCover(portalPoster,portalPoster.naturalWidth,portalPoster.naturalHeight); // póster hasta el primer frame
+ portalCtx.restore();
 }
-/* pestaña oculta: pausar; al volver, reanudar solo el momento elegido */
+let pintaTimer=null;
+function buclePinta(){
+ const gen=++pintaGen;
+ clearInterval(pintaTimer);
+ // intervalo de seguridad (~30fps): garantiza el repintado aunque rAF esté estrangulado
+ // (ventana tapada, ahorro de energía…); rAF da la suavidad cuando está disponible
+ pintaTimer=setInterval(()=>{if(gen===pintaGen)pintaFrame();else clearInterval(pintaTimer);},33);
+ (function paso(){
+  if(gen!==pintaGen)return;
+  pintaFrame();
+  requestAnimationFrame(paso);
+ })();
+}
+function paraBucle(){pintaGen++;clearInterval(pintaTimer);}
+let portalInt=null,portalTimer=null;
+const PORTAL_IDLE=14000; // ms de inactividad antes de volver al mandala
+function portalReinicia(){
+ clearTimeout(portalTimer);
+ if(portalInt)portalTimer=setTimeout(()=>cierraMomento(),PORTAL_IDLE);
+}
+// El vídeo lo pide el usuario tocando una etiqueta → se reproduce SIEMPRE, también con
+// «reducir movimiento» activado (es contenido solicitado, no decoración). Antes un guard
+// !RM hacía que en iPhone con esa opción de accesibilidad el vídeo no arrancara jamás.
+function intentaPlay(){
+ const p=portalVid.play();
+ if(p&&p.then)p.then(()=>dbg('play() OK'),err=>dbg('play() rechazado: '+(err&&err.name)));
+}
+function portalAbre(int){
+ const base=VIDMAP[int];if(!base){portalCierra();return;}
+ portalInt=int;
+ dbg('portalAbre('+int+') → '+base+'.mp4');
+ portalPoster=new Image();
+ portalPoster.src='ananda-assets/videos/'+base+'-poster.jpg';
+ portalPoster.onload=()=>{if(portalInt)pintaFrame();};
+ portalVid.muted=true;portalVid.playsInline=true;portalVid.preload='auto';
+ if(portalVid.currentSrc&&portalVid.currentSrc.indexOf('/'+base+'.')!==-1){
+  intentaPlay(); // mismo vídeo que ya estaba cargado: no re-descargar
+ }else{
+  portalVid.src='ananda-assets/videos/'+base+'.mp4';
+  intentaPlay();
+  portalVid.addEventListener('loadeddata',intentaPlay,{once:true});
+ }
+ // sin transform en ningún ancestro del portal mientras esté abierto (higiene iOS)
+ wrapMandala.style.transform='none';wrapMandala.style.opacity='1';
+ wrapMandala.classList.remove('volviendo');
+ wrapMandala.classList.add('portal-on');
+ portal.classList.add('abierto');
+ preparaCanvas();buclePinta();
+ portalReinicia();
+}
+function portalCierra(){
+ clearTimeout(portalTimer);
+ if(!portalInt&&!portal.classList.contains('abierto'))return;
+ portalInt=null;
+ wrapMandala.classList.remove('portal-on');
+ wrapMandala.style.removeProperty('transform');wrapMandala.style.removeProperty('opacity');
+ portal.classList.remove('abierto');
+ portalVid.pause();
+ setTimeout(paraBucle,900); // el último frame se queda mientras el portal se funde
+ wrapMandala.classList.add('volviendo'); // efecto de floración al volver
+ setTimeout(()=>wrapMandala.classList.remove('volviendo'),1200);
+}
+// la presencia del cursor sobre el mandala reinicia el temporizador de vuelta
+wrapMandala.addEventListener('pointermove',()=>{if(portalInt)portalReinicia();});
+// si iOS bloqueó el play() (p.ej. modo de bajo consumo), el siguiente toque lo relanza
+document.addEventListener('pointerdown',()=>{if(portalInt&&portalVid.paused)intentaPlay();},{passive:true});
+/* pestaña oculta o hero fuera de pantalla: pausar; al volver, reanudar el vídeo elegido */
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){$$('.petalo-v video').forEach(v=>v.pause());}
- else if(momentoActivo)activaPetalo(momentoActivo);
+ if(document.hidden)portalVid.pause();
+ else if(portalInt)intentaPlay();
 });
 
 /* ══════════ SELECTOR EMOCIONAL ══════════ */
 const rec=$('#recomienda'), heroQ=$('#heroQ'), mandalaSvg=$('#mandalaHero');
 let momentoActivo=null;
 function eligeIntencion(int){
- const cfg=INTENCIONES[int]; if(!cfg)return;
+ dbg('eligeIntencion('+int+')');
+ const cfg=INTENCIONES[int]; if(!cfg){dbg('SIN CONFIG para '+int);return;}
  momentoActivo=int;
  ops.forEach(o=>o.classList.toggle('activa',o.dataset.int===int));
  heroQ.classList.add('oculta');
@@ -1334,17 +1633,19 @@ function eligeIntencion(int){
  $('#recAlt').textContent=alt?('También podría encajarte '+alt.n+(cfg.extra?' o '+cfg.extra:'')+'.')
    :(cfg.extra?'También podría encajarte '+cfg.extra+'.':'');
  wrapMandala.style.setProperty('--tinte',cfg.tinte);
- activaPetalo(int);
+ portalAbre(int);
  rec.classList.add('visible');
  tañe(.15);
 }
-ops.forEach(o=>o.addEventListener('click',()=>eligeIntencion(o.dataset.int)));
-$('#btnRecOtra').addEventListener('click',()=>{
+ops.forEach(o=>o.addEventListener('click',()=>{dbg('click etiqueta ['+o.dataset.int+']');eligeIntencion(o.dataset.int);}));
+dbg('etiquetas registradas: '+ops.length);
+function cierraMomento(){
  rec.classList.remove('visible'); heroQ.classList.remove('oculta');
  ops.forEach(o=>o.classList.remove('activa'));
  wrapMandala.style.setProperty('--tinte','0deg'); momentoActivo=null;
- apagaPetalos();
-});
+ portalCierra();
+}
+$('#btnRecOtra').addEventListener('click',cierraMomento);
 $('#btnRecVer').addEventListener('click',()=>{
  if(momentoActivo)aplicaMomento(momentoActivo);
  rec.classList.remove('visible');
@@ -1556,24 +1857,86 @@ $('#formReserva').addEventListener('submit',e=>{
 $('#terapiasGrid').innerHTML=TERAPIAS.map(t=>
  '<article class="terapia reveal">'+(t.conf?'<span class="eti-confirmar">Por confirmar</span>':'')+
  '<h3>'+t.n+'</h3><div class="datos"><span>'+t.dur+'</span><span>'+t.pr+'</span><span>Cita previa</span></div>'+
- '<p>'+t.d+'</p><button class="cta">Pedir cita por WhatsApp →</button></article>').join('');
+ '<p>'+t.d+'</p><button class="cta" data-terapia="'+t.n.replace(/"/g,'&quot;')+
+ '">Pedir cita por WhatsApp →</button></article>').join('');
+// cada terapia abre WhatsApp con su nombre ya escrito
+$('#terapiasGrid').addEventListener('click',e=>{
+ const b=e.target.closest('[data-terapia]');if(!b)return;
+ abreWA('¡Hola! Me gustaría pedir cita para '+b.dataset.terapia+'. ¿Qué disponibilidad tenéis?');
+ tañe(.15);
+});
 $('#videos').innerHTML=VIDEOS.map(v=>
  '<div class="video reveal"><span class="eti-socios">Incluido para socios</span>'+
  '<div class="miniatura"><span class="play">▶</span></div><h4>'+v.t+'</h4>'+
  '<div class="video-meta"><span>'+v.dur+'</span><span>'+v.niv+'</span></div></div>').join('');
 
+/* ══════════ WHATSAPP ══════════ */
+const WA_TEL='34677397880'; // +34 677 39 78 80
+const waLink=texto=>'https://wa.me/'+WA_TEL+'?text='+encodeURIComponent(texto);
+function abreWA(texto){window.open(waLink(texto),'_blank','noopener');}
+
 /* ══════════ VALE REGALO ══════════ */
+const vmOps=$$('#valeOpciones .vm-opcion');
+/* cada pétalo del mandala es una opción de vale */
+function colocaVale(){
+ if(innerWidth<=960){vmOps.forEach(o=>{o.style.left=o.style.top='';});return;}
+ vmOps.forEach((o,i)=>{const a=(-90+i*(360/vmOps.length))*Math.PI/180;
+  o.style.left=(50+50*Math.cos(a)).toFixed(1)+'%';
+  o.style.top=(50+50*Math.sin(a)).toFixed(1)+'%';
+  o.style.setProperty('--d',(0.2+i*0.09).toFixed(2)+'s');});
+}
+colocaVale(); addEventListener('resize',colocaVale);
+const valeForm=$('#valeForm');
+// al elegir un pétalo se despliega el formulario, ya con ese vale seleccionado
+function eligeVale(c){
+ vmOps.forEach(x=>x.classList.toggle('activa',x===c));
+ $('#valeTitulo').textContent=c.dataset.t||'Una hora de calma';
+ $('#vfTipo').textContent=c.querySelector('.vm-txt').textContent.trim();
+ // "Importe libre" es el único que necesita que digan cuánto
+ valeForm.classList.toggle('pide-importe',/importe/i.test(c.querySelector('.vm-txt').textContent));
+ valeForm.classList.add('visible');
+}
 $('#valeOpciones').addEventListener('click',e=>{
- const c=e.target.closest('.chip');if(!c)return;
- $$('#valeOpciones .chip').forEach(x=>x.classList.toggle('activa',x===c));
- $('#valeTitulo').textContent={'Clase suelta':'Una hora de calma','Bono 5 clases':'Cinco encuentros contigo',
-  'Masaje':'Un masaje sin prisa','Baño de sonido':'Un baño de sonido','Importe libre':'Lo que tú elijas'}[c.textContent.trim()]||'Una hora de calma';
+ const c=e.target.closest('.vm-opcion');if(!c)return;
+ eligeVale(c);
+ tañe(.12);
 });
 $('#btnVale').addEventListener('click',()=>{
- $('#vale').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
- $$('#valeOpciones .chip').forEach((c,i)=>setTimeout(()=>{c.classList.add('destello');
+ $('#valeMandala').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+ vmOps.forEach((c,i)=>setTimeout(()=>{c.classList.add('destello');
   setTimeout(()=>c.classList.remove('destello'),1100);},i*90));
 });
+valeForm.addEventListener('submit',e=>{
+ e.preventDefault();
+ const activa=$('#valeOpciones .vm-opcion.activa')||vmOps[0];
+ const tipo=activa.querySelector('.vm-txt').textContent.trim();
+ const lema=activa.dataset.t||'';
+ const para=$('#vfPara').value.trim(), de=$('#vfDe').value.trim();
+ const imp=$('#vfImporte').value.trim(), msj=$('#vfMensaje').value.trim();
+ if(!para){$('#vfPara').focus();return;}
+ if(valeForm.classList.contains('pide-importe')&&!imp){$('#vfImporte').focus();return;}
+ let t='¡Hola! Me gustaría regalar un vale de Ananda Yoga 🌸\n\n';
+ t+='• Vale: '+tipo+(lema?' («'+lema+'»)':'')+'\n';
+ if(valeForm.classList.contains('pide-importe')&&imp)t+='• Importe: '+imp+' €\n';
+ t+='• Para: '+para+'\n';
+ if(de)t+='• De parte de: '+de+'\n';
+ if(msj)t+='• Mensaje: '+msj+'\n';
+ t+='\n¿Cómo lo hacemos?';
+ abreWA(t);
+ tañe(.2);
+});
+/* los mandalitas se van iluminando de uno en uno, suavemente */
+let vmBrilloTimer=null,vmBrilloIdx=0;
+function vmCicloBrillo(){
+ const o=vmOps[vmBrilloIdx++%vmOps.length]; // recorre el círculo en orden, en sentido horario
+ if(o.classList.contains('activa'))return;  // salta el elegido sin romper el recorrido
+ o.classList.add('brilla');
+ setTimeout(()=>o.classList.remove('brilla'),1500);
+}
+function vmBrilloOn(){if(!RM&&!vmBrilloTimer)vmBrilloTimer=setInterval(vmCicloBrillo,1050);}
+function vmBrilloOff(){clearInterval(vmBrilloTimer);vmBrilloTimer=null;}
+document.addEventListener('visibilitychange',()=>{document.hidden?vmBrilloOff():
+ ($('#regalo').classList.contains('a-la-vista')&&vmBrilloOn());});
 
 /* ══════════ AVÍSAME (ONLINE) ══════════ */
 $('#formAviso').addEventListener('submit',e=>{
@@ -1589,6 +1952,12 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{
 }),{threshold:.12,rootMargin:'0px 0px -40px'});
 $$('.reveal').forEach(el=>io.observe(el));
 ioListo=true;
+// la sección de vales "florece" al entrar en vista y sus mandalitas se iluminan por turnos
+const _regalo=$('#regalo');
+if(_regalo)new IntersectionObserver(es=>es.forEach(x=>{
+ if(x.isIntersecting){_regalo.classList.add('a-la-vista');vmBrilloOn();}
+ else vmBrilloOff();
+}),{threshold:.22}).observe(_regalo);
 const dots=$$('.dots-nav a');
 const ioSec=new IntersectionObserver(es=>es.forEach(x=>{
  if(x.isIntersecting)dots.forEach(d=>d.classList.toggle('activo',d.getAttribute('href')==='#'+x.target.id));
@@ -1597,8 +1966,8 @@ dots.forEach(d=>{const s=$(d.getAttribute('href'));if(s)ioSec.observe(s);});
 // el mandala deja de «respirar» y los vídeos se pausan cuando el hero sale de pantalla
 new IntersectionObserver(es=>es.forEach(x=>{
  hero.classList.toggle('dormido',!x.isIntersecting);
- if(!x.isIntersecting){$$('.petalo-v video').forEach(v=>v.pause());}
- else if(momentoActivo)activaPetalo(momentoActivo);
+ if(!x.isIntersecting){portalVid.pause();}
+ else if(portalInt)intentaPlay();
 })).observe(hero);
 
 /* ══════════ NAV + RECESO DEL MANDALA ══════════ */
@@ -1609,7 +1978,8 @@ addEventListener('scroll',()=>{
  requestAnimationFrame(()=>{
   const y=scrollY;
   nav.classList.toggle('compacta',y>40);
-  if(!RM&&y<innerHeight){
+  hero.classList.toggle('hero-lejos',y>140&&!portalInt); // retira la tarjeta al bajar (no con vídeo abierto)
+  if(!RM&&y<innerHeight&&!portalInt){ // no aplicar el parallax con un vídeo abierto (rompería iOS)
    const t=Math.min(1,y/innerHeight);
    wrapMandala.style.transform='translateY('+(y*.16)+'px) scale('+(1-t*.24)+')';
    wrapMandala.style.opacity=String(1-t*.85);
@@ -1641,8 +2011,9 @@ document.addEventListener('click',e=>{
  b.appendChild(o);setTimeout(()=>o.remove(),850);
 });
 
-/* ══════════ AMBIENTE SONORO (cuenco, WebAudio, sin archivos) ══════════ */
-let audioCtx=null,sonidoOn=false;
+/* ══════════ AMBIENTE SONORO GENERATIVO (WebAudio: sin archivos ni licencias) ══════════ */
+let audioCtx=null,sonidoOn=false,ambMaster=null,ambTimer=null,ambCreado=false,ambArrancado=false;
+const AMB_KEY='ananda-ambiente';
 function tañe(vol){
  if(!sonidoOn)return;
  try{
@@ -1660,13 +2031,99 @@ function tañe(vol){
   });
  }catch(err){}
 }
-$('#btnAmbiente').addEventListener('click',function(){
- sonidoOn=!sonidoOn;
- this.classList.toggle('on',sonidoOn);
- this.setAttribute('aria-pressed',String(sonidoOn));
- $('#ambienteTexto').textContent=sonidoOn?'Ambiente activado':'Activar ambiente';
- if(sonidoOn)tañe(.25);
-});
+/* colchón sonoro continuo: drone modal en Sol (sin tercera → sereno) que respira */
+function creaAmbiente(){
+ if(ambCreado)return; ambCreado=true;
+ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+ const t=audioCtx.currentTime;
+ ambMaster=audioCtx.createGain(); ambMaster.gain.setValueAtTime(0,t);
+ const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1100; lp.Q.value=.5;
+ ambMaster.connect(lp); lp.connect(audioCtx.destination);
+ // [frecuencia, volumen, velocidad del LFO] · fundamental, quintas y octavas
+ [[98,.50,.031],[146.83,.30,.043],[196,.24,.026],[293.66,.13,.038],[392,.07,.047]]
+  .forEach(([f,g,vel])=>{
+   const capa=audioCtx.createGain(); capa.gain.value=g; capa.connect(ambMaster);
+   [-6,6].forEach(d=>{ // dos osciladores desafinados → batido lento y cálido
+    const o=audioCtx.createOscillator();
+    o.type='sine'; o.frequency.value=f; o.detune.value=d;
+    o.connect(capa); o.start(t);
+   });
+   const l=audioCtx.createOscillator(),lg=audioCtx.createGain(); // cada capa respira a su ritmo
+   l.type='sine'; l.frequency.value=vel; lg.gain.value=g*.5;
+   l.connect(lg); lg.connect(capa.gain); l.start(t);
+  });
+ const golpe=()=>{tañe(.09);ambTimer=setTimeout(golpe,20000+Math.random()*22000);};
+ ambTimer=setTimeout(golpe,12000); // cuencos que aparecen de vez en cuando
+}
+/* música ambiental por WebAudio: en iPhone es estable (no la corta el vídeo) y permite volumen;
+   el drone generativo queda de reserva si el archivo fallara */
+const AMB_VOL=.42, AMB_MP3='ananda-assets/audio/ambiente-ananda.mp3';
+let ambBuffer=null,ambCargando=null,ambSource=null,ambGain=null,ambFalla=false;
+function ctxAudio(){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();return audioCtx;}
+function cargaBuffer(){
+ if(ambBuffer)return Promise.resolve(ambBuffer);
+ if(ambCargando)return ambCargando;
+ ambCargando=fetch(AMB_MP3).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
+  .then(a=>new Promise((res,rej)=>ctxAudio().decodeAudioData(a,b=>{ambBuffer=b;res(b);},rej)));
+ return ambCargando;
+}
+function droneOn(){
+ creaAmbiente();
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ const t=audioCtx.currentTime;
+ ambMaster.gain.cancelScheduledValues(t);
+ ambMaster.gain.setValueAtTime(ambMaster.gain.value,t);
+ ambMaster.gain.linearRampToValueAtTime(.085,t+4);
+}
+function droneOff(){
+ if(!ambMaster)return;
+ const t=audioCtx.currentTime;
+ ambMaster.gain.cancelScheduledValues(t);
+ ambMaster.gain.setValueAtTime(ambMaster.gain.value,t);
+ ambMaster.gain.linearRampToValueAtTime(0,t+1.4);
+}
+function ponAmbiente(on){
+ sonidoOn=on;
+ const b=$('#btnAmbiente');
+ b.classList.toggle('on',on);
+ b.setAttribute('aria-pressed',String(on));
+ $('#ambienteTexto').textContent=on?'Ambiente sonando · silenciar':'Pulsa el mandala para el ambiente';
+ try{localStorage.setItem(AMB_KEY,on?'on':'off');}catch(e){}
+ const c=ctxAudio();
+ if(on){
+  if(c.state==='suspended')c.resume(); // desbloqueo del audio dentro del gesto (iOS)
+  if(ambFalla){droneOn();return;}
+  cargaBuffer().then(buf=>{
+   if(!sonidoOn)return; // por si lo silenció mientras cargaba
+   if(ambSource){try{ambSource.stop()}catch(e){}}
+   ambSource=c.createBufferSource(); ambSource.buffer=buf; ambSource.loop=true;
+   ambGain=c.createGain();
+   ambGain.gain.setValueAtTime(0,c.currentTime);
+   ambGain.gain.linearRampToValueAtTime(AMB_VOL,c.currentTime+4); // entra despacio
+   ambSource.connect(ambGain); ambGain.connect(c.destination);
+   ambSource.start();
+  }).catch(()=>{ambFalla=true;if(sonidoOn)droneOn();});
+ }else{
+  if(ambGain){
+   ambGain.gain.cancelScheduledValues(c.currentTime);
+   ambGain.gain.setValueAtTime(ambGain.gain.value||AMB_VOL,c.currentTime);
+   ambGain.gain.linearRampToValueAtTime(0,c.currentTime+1.4);
+   const s=ambSource; ambSource=null;
+   setTimeout(()=>{if(s)try{s.stop()}catch(e){}},1500);
+  }
+  droneOff();
+ }
+}
+$('#btnAmbiente').addEventListener('click',()=>ponAmbiente(!sonidoOn));
+/* arranca en el primer gesto del visitante (los navegadores no permiten sonido antes);
+   si alguna vez lo silenció, se respeta su decisión en las siguientes visitas */
+function arrancaAmbiente(){
+ if(ambArrancado)return; ambArrancado=true;
+ let prev=null; try{prev=localStorage.getItem(AMB_KEY);}catch(e){}
+ if(prev!=='off')ponAmbiente(true);
+}
+['pointerdown','keydown','touchstart'].forEach(ev=>
+ addEventListener(ev,arrancaAmbiente,{once:true,passive:true}));
 
 /* ══════════ MENÚ RADIAL · el mandala ES el menú ══════════ */
 const menu=$('#menuRadial'),btnMenu=$('#btnMenu'),petalos=$('#petalosMenu');
@@ -1689,11 +2146,33 @@ function pintaPetalosMenu(){
  }).join('');
 }
 pintaPetalosMenu(); addEventListener('resize',pintaPetalosMenu);
+/* las opciones se van iluminando en círculo mientras el menú está abierto */
+let menuBrilloTimer=null,menuBrilloIdx=0,menuBrilloEspera=null;
+function pasoBrilloMenu(){
+ const as=petalos.querySelectorAll('a'); if(!as.length)return;
+ const a=as[menuBrilloIdx++%as.length];
+ a.classList.add('brilla');
+ setTimeout(()=>a.classList.remove('brilla'),1600);
+}
+function menuBrilloOn(){
+ if(RM||menuBrilloTimer)return;
+ clearTimeout(menuBrilloEspera);
+ // espera a que termine la entrada escalonada de los pétalos
+ menuBrilloEspera=setTimeout(()=>{
+  if(menu.classList.contains('abierto')&&!menuBrilloTimer)
+   menuBrilloTimer=setInterval(pasoBrilloMenu,1100);
+ },900);
+}
+function menuBrilloOff(){
+ clearTimeout(menuBrilloEspera); clearInterval(menuBrilloTimer); menuBrilloTimer=null;
+ petalos.querySelectorAll('a').forEach(a=>a.classList.remove('brilla'));
+}
 function toggleMenu(abrir){
  menu.classList.toggle('abierto',abrir);
  menu.setAttribute('aria-hidden',String(!abrir));
  btnMenu.setAttribute('aria-expanded',String(abrir));
  document.body.style.overflow=abrir?'hidden':'';
+ abrir?menuBrilloOn():menuBrilloOff();
 }
 btnMenu.addEventListener('click',()=>toggleMenu(!menu.classList.contains('abierto')));
 menu.addEventListener('click',e=>{
