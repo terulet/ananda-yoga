@@ -61,9 +61,14 @@ esto no se puede publicar.
 - [ ] **Fotos del centro y tuyas.** Hoy hay dos huecos descritos: un retrato
       natural tuyo y la sala con luz de mañana. Si no hay fotos buenas, merece
       la pena una sesión: es lo que más cambia la percepción de un centro.
-- [ ] **Testimonios reales de alumnas y alumnos**, con su permiso por escrito.
-      Hay un hueco preparado. **No voy a inventarme ninguno**, así que hasta que
-      no me pases reales, ese espacio se queda con un texto neutro o lo quitamos.
+- [ ] **Testimonios.** De momento la web **no copia ninguna reseña**: muestra tu
+      valoración de Google y enlaza a tu ficha, para que se lean allí. Es la forma
+      correcta, porque cada reseña la escribió una persona concreta y republicarla
+      con su nombre en una web comercial necesita su permiso (protección de datos),
+      además de ir contra las condiciones de Google.
+      Si quieres frases dentro de la web, es fácil: escribe a tres o cuatro alumnas
+      de las que ya te dejaron reseña y pídeles permiso para usar sus palabras. Con
+      un «sí» por WhatsApp guardado basta. Pásamelas y las pongo con su nombre.
 - [ ] **Vídeos que faltan**: uno de masaje y uno de la sala. Estos tienen que
       ser del centro real, no de banco de imágenes: se nota mucho.
 
@@ -76,6 +81,34 @@ esto no se puede publicar.
 - [ ] **Los vales regalo**: ahora mismo, cuando alguien pide uno, te llega un
       WhatsApp con los datos y tú lo gestionas a mano. ¿Te sirve así para
       empezar, o prefieres cobrarlo online desde la web?
+
+---
+
+---
+
+## 2 bis. Datos tuyos que he encontrado publicados (confírmame si son correctos)
+
+Buscando tu centro he visto estos datos en fichas públicas. **No me fío del todo**
+porque vienen de webs que copian información de Google, y pueden estar
+desactualizados. Confírmame uno por uno:
+
+- [ ] **Valoración: 5,0 con 16 reseñas en Google.** Es lo que sale ahora en la web,
+      enlazando a tu ficha. ¿Es correcto?
+- [ ] **Teléfono 677 39 78 80** — coincide con el que me pasaron. ✔️
+- [ ] **Dirección: Carrer dels Pescadors, 13 · 17480 Roses.** ¿Correcta?
+- [ ] **Horario que aparece publicado.** Si es el bueno, me ahorras tener que
+      inventar nada y lo cargo tal cual en el panel:
+      - Lunes: 19:15 – 20:30
+      - Martes: 9:30 – 12:00 y 18:30 – 22:00
+      - Miércoles: 9:30 – 12:00 y 18:45 – 22:00
+      - Jueves: 18:30 – 21:30
+      - Viernes: 18:30 – 19:30
+
+      Me faltaría saber **qué clase es cada hora** (Hatha, Yin, Vinyasa…) y
+      **cuántas plazas** tiene cada una.
+- [ ] También he visto que ofreces **clases online** y **actividades al aire libre**.
+      ¿Sigue siendo así? Hay una sección de «Ananda Online» en la web que puedo
+      ajustar a lo que hagas de verdad.
 
 ---
 
