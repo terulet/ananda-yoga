@@ -74,8 +74,14 @@ esto no se puede publicar.
 
 ### Cosas que decidir
 
+- [ ] **Con qué correo quieres entrar al panel.** Vale cualquiera que ya uses
+      (el de Google, Hotmail, el que sea): es solo para identificarte al entrar.
+      No hace falta crear ninguno nuevo. Tú pones la contraseña la primera vez
+      que entres, y solo la sabrás tú.
 - [ ] **El dominio**: ¿tienes uno ya (anandayogaroses.com o parecido)? Si no,
       hay que registrarlo. Cuesta unos 12-15 € al año.
+      *(Si lo registramos, de paso puedes tener una dirección tipo
+      hola@anandayogaroses.com que te llegue al correo de siempre.)*
 - [ ] **El teléfono**: he puesto el 677 39 78 80 en toda la web y en el botón de
       WhatsApp. Confírmame que es el bueno y que quieres que salga público.
 - [ ] **Los vales regalo**: ahora mismo, cuando alguien pide uno, te llega un
