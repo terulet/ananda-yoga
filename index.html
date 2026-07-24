@@ -470,6 +470,21 @@ section{position:relative;padding-block:clamp(72px,9vw,120px)}
   font-size:clamp(1.4rem,3vw,2rem);color:var(--texto-suave);line-height:1.45;margin:18px 0}
 .testimonio-caja .quien{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--agua)}
 .nota-testimonio{margin-top:18px;font-size:12.5px;color:var(--texto-tenue)}
+/* Valoración de Google: el dato es público y verificable, y al enlazar a la ficha
+   el visitante lee las reseñas EN Google. No se copian aquí: cada texto es de quien
+   lo escribió y su nombre es un dato personal (RGPD). */
+.google-val{display:inline-flex;flex-direction:column;align-items:center;gap:9px;
+  background:#fff;border-radius:26px;padding:26px 40px;box-shadow:var(--sombra-suave);
+  text-decoration:none;transition:transform .4s cubic-bezier(.22,.61,.21,1),box-shadow .4s}
+.google-val:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(2,89,174,.4)}
+.google-val .nota{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--tinta)}
+.google-val .estrellas{color:#F5A623;font-size:21px;letter-spacing:3px}
+.google-val .cuantas{font-size:13.5px;color:var(--texto-suave)}
+.google-val .en-google{display:inline-flex;align-items:center;gap:7px;margin-top:3px;
+  font-size:12.5px;font-weight:700;color:var(--azul);letter-spacing:.03em}
+.google-val .en-google svg{width:15px;height:15px;flex:none}
+html.noche .google-val{background:#07335C}
+html.noche .google-val .nota{color:#EAF7FC}
 
 /* ══════════ REGALA CALMA ══════════ */
 .regalo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:center}
@@ -1002,11 +1017,30 @@ html.quieto .velo{display:none}
 <section id="testimonio">
   <div class="contenedor">
     <div class="testimonio-caja reveal">
-      <div class="comillas" aria-hidden="true">“</div>
-      <blockquote>Aquí vivirá un testimonio real de una alumna o alumno del centro,
-        con su nombre y su permiso. Nunca opiniones inventadas.</blockquote>
-      <p class="quien">— Reservado para una voz real</p>
-      <p class="nota-testimonio">Se mostrará un testimonio grande cada vez, con una fotografía del espacio de fondo.</p>
+      <!-- Valoración pública de Google. Enlaza a la ficha para que las reseñas se lean
+           allí, con su autoría intacta. NO se copian los textos a esta web.
+           PENDIENTE: confirmar nota y número con la propietaria, y pegar la URL real
+           de su ficha de Google en el href (ahora lleva una búsqueda que lleva a ella). -->
+      <a class="google-val" id="valGoogle"
+         href="https://www.google.com/maps/search/?api=1&query=Ananda+Yoga+Roses%2C+Carrer+dels+Pescadors+13%2C+17480+Roses"
+         target="_blank" rel="noopener"
+         aria-label="Valoración de 5 sobre 5 con 16 reseñas en Google. Se abre en Google Maps.">
+        <span class="nota">5,0</span>
+        <span class="estrellas" aria-hidden="true">★★★★★</span>
+        <span class="cuantas">16 reseñas de alumnas y alumnos</span>
+        <span class="en-google">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9Z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.4a12 12 0 0 0 0 10.8l4-3.1Z"/>
+            <path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8Z"/>
+          </svg>
+          Ver las reseñas en Google
+        </span>
+      </a>
+      <p class="nota-testimonio">Las reseñas se leen en Google, donde cada persona
+        las escribió y firmó. Si alguna alumna quiere que su frase salga aquí, basta
+        con que nos dé permiso.</p>
     </div>
   </div>
 </section>
@@ -1213,7 +1247,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches
   ||document.documentElement.classList.contains('quieto');
 
 /* ══════════ VERSIÓN + DIAGNÓSTICO EN PANTALLA (?debug=1) ══════════ */
-const WEB_VERSION='v11';
+const WEB_VERSION='v12';
 console.log('Ananda Yoga Roses · '+WEB_VERSION);
 document.documentElement.dataset.version=WEB_VERSION;
 const DEBUG=_params.has('debug');
