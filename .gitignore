@@ -1,0 +1,34 @@
+# ============================================================================
+# Ananda Yoga · archivos que nunca se versionan
+# ============================================================================
+
+# Dependencias (el proyecto no tiene ninguna, pero por si alguien instala algo)
+node_modules/
+
+# Variables de entorno. El .env real no se sube jamás; la plantilla vacía sí.
+.env
+.env.*
+!.env.example
+
+# Copia local de la configuración de Supabase con credenciales reales.
+# La versionada es js/config/supabase-config.js y va SIEMPRE con valores vacíos.
+js/config/supabase-config.local.js
+
+# Claves y certificados: aquí no pinta nada ninguno.
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Registros
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
